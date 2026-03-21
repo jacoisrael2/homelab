@@ -29,8 +29,12 @@ async def create_destination(
     dest = Destination(id=str(uuid.uuid4()), trip_id=trip_id, **body.model_dump())
     db.add(dest)
     await db.flush()
-    await db.refresh(dest)
-    return dest
+    result = await db.execute(
+        select(Destination)
+        .where(Destination.id == dest.id)
+        .options(selectinload(Destination.activities))
+    )
+    return result.scalar_one()
 
 
 @router.get("/destinations/{dest_id}", response_model=DestinationRead)
@@ -59,8 +63,12 @@ async def update_destination(
         setattr(dest, field, value)
 
     await db.flush()
-    await db.refresh(dest)
-    return dest
+    result = await db.execute(
+        select(Destination)
+        .where(Destination.id == dest.id)
+        .options(selectinload(Destination.activities))
+    )
+    return result.scalar_one()
 
 
 @router.delete("/destinations/{dest_id}", status_code=204)
