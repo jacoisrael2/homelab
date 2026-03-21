@@ -1,0 +1,12 @@
+streamlit==1.45.0
+sqlalchemy==2.0.39
+psycopg2-binary==2.9.10
+pandas==2.2.3
+plotly==6.0.1
+requests==2.32.3
+pydantic==2.10.6
+pydantic-settings==2.8.1
+fastapi==0.115.12
+uvicorn==0.34.0
+folium==0.19.5
+streamlit-folium==0.24.0

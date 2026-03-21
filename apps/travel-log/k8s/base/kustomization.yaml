@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: travel-log
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secret.yaml
+  - pvc-postgres.yaml
+  - pvc-app.yaml
+  - postgres-statefulset.yaml
+  - postgres-service.yaml
+  - deployment-backend.yaml
+  - service-backend.yaml
+  - deployment-frontend.yaml
+  - service-frontend.yaml
+  - ingress-traefik.yaml

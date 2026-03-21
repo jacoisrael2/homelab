@@ -1,0 +1,143 @@
+export interface Currency {
+  code: string
+  name: string
+  symbol: string
+  type: 'fiat' | 'stablecoin'
+  is_active: boolean
+  peg_to?: string
+}
+
+export interface Trip {
+  id: string
+  name: string
+  description?: string
+  start_date: string
+  end_date: string
+  total_budget: number
+  base_currency_code: string
+  created_at: string
+  updated_at: string
+}
+
+export interface Destination {
+  id: string
+  trip_id: string
+  city: string
+  country: string
+  arrival_date: string
+  departure_date: string
+  accommodation_name?: string
+  accommodation_address?: string
+  transport_type?: string
+  notes?: string
+  status: 'upcoming' | 'current' | 'completed'
+  sort_order: number
+  activities?: Activity[]
+  created_at: string
+}
+
+export interface Activity {
+  id: string
+  destination_id: string
+  name: string
+  activity_date?: string
+  activity_time?: string
+  description?: string
+  estimated_cost?: number
+  currency_code?: string
+  created_at: string
+}
+
+export interface ExpenseCategory {
+  id: number
+  name: string
+  icon: string
+  color: string
+  is_default: boolean
+}
+
+export interface Expense {
+  id: string
+  trip_id: string
+  destination_id?: string
+  category_id: number
+  category?: ExpenseCategory
+  amount: number
+  currency_code: string
+  amount_in_base: number
+  exchange_rate_used?: number
+  description?: string
+  expense_date: string
+  receipt_url?: string
+  created_at: string
+  updated_at: string
+}
+
+export interface DestinationBudget {
+  destination_id: string
+  city: string
+  country: string
+  total_spent: number
+}
+
+export interface CategoryBudget {
+  category_id: number
+  category_name: string
+  icon: string
+  color: string
+  total_spent: number
+}
+
+export interface CurrencyBudget {
+  currency_code: string
+  symbol: string
+  total_original: number
+  total_in_base: number
+}
+
+export interface BudgetSummary {
+  trip_id: string
+  trip_name: string
+  total_budget: number
+  total_spent: number
+  remaining: number
+  base_currency_code: string
+  percent_spent: number
+  by_destination: DestinationBudget[]
+  by_category: CategoryBudget[]
+  by_currency: CurrencyBudget[]
+}
+
+export interface ExchangeRate {
+  id: number
+  base_currency: string
+  target_currency: string
+  rate: number
+  source?: string
+  fetched_at: string
+}
+
+export interface TripCurrencySettings {
+  trip_id: string
+  base_currency_code: string
+  auto_convert: boolean
+  custom_usdc_rate?: number
+  custom_usdt_rate?: number
+}
+
+export interface ConvertResponse {
+  amount: number
+  from_currency: string
+  to_currency: string
+  converted_amount: number
+  rate_used: number
+  is_stablecoin_peg: boolean
+}
+
+export interface DailySummary {
+  trip_id: string
+  destination_id?: string
+  expense_date: string
+  total_in_base: number
+  total_by_category: Record<string, number>
+}

@@ -1,0 +1,17 @@
+# GitRepository: tells FluxCD where to find your Git repo.
+# FluxCD polls this every `interval` for new commits.
+# Why interval: 1m? Quick feedback during development. In production you can
+# increase to 5m to reduce API calls to GitHub.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: homelab
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/jacoisrael2/homelab
+  ref:
+    branch: main
+  # secretRef points to a K8s secret with your GitHub token (for private repos)
+  # secretRef:
+  #   name: github-token

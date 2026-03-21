@@ -1,0 +1,20 @@
+# ImageRepository: FluxCD Image Reflector polls GHCR for new tags of this image.
+# interval: 1m means it checks for new tags every minute.
+# This is the "sensor" — it watches GHCR and stores the tag list in the cluster.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: travel-log-backend
+  namespace: flux-system
+spec:
+  image: ghcr.io/jacoisrael2/travel-log-backend
+  interval: 1m
+  # ghcr-auth: a K8s secret with your GHCR credentials.
+  # Create it with:
+  #   kubectl create secret docker-registry ghcr-auth \
+  #     --docker-server=ghcr.io \
+  #     --docker-username=jacoisrael2 \
+  #     --docker-password=YOUR_GITHUB_PAT \
+  #     -n flux-system
+  secretRef:
+    name: ghcr-auth

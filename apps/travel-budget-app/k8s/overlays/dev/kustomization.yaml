@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+patches:
+  - target:
+      kind: Deployment
+      name: travel-budget-app
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: ghcr.io/your-user/travel-budget-app:dev
+  - target:
+      kind: Ingress
+      name: travel-budget-ingress
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: travel-budget-dev.local

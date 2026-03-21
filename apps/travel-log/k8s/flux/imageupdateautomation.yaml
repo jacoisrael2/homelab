@@ -1,0 +1,38 @@
+# ImageUpdateAutomation: when an ImagePolicy selects a new tag, this resource
+# tells FluxCD to:
+#   1. Clone the Git repo
+#   2. Find files with image policy markers (# {"$imagepolicy": "..."})
+#   3. Update the image tag in those files
+#   4. Commit and push back to Git
+#
+# This closes the GitOps loop: the cluster's desired state in Git is always
+# updated automatically — you never manually edit image tags in manifests.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageUpdateAutomation
+metadata:
+  name: travel-log
+  namespace: flux-system
+spec:
+  interval: 5m
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      author:
+        email: fluxcdbot@users.noreply.github.com
+        name: fluxcdbot
+      messageTemplate: |
+        chore: update travel-log images
+
+        {{range .Updated.Images -}}
+        - {{.}}
+        {{end -}}
+    push:
+      branch: main
+  update:
+    path: ./apps/travel-log/k8s/base
+    strategy: Setters

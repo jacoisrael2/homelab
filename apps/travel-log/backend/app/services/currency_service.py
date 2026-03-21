@@ -1,0 +1,164 @@
+"""
+Currency Service
+================
+High-level currency operations: conversion, budget summaries.
+Wraps the exchange_rate_service with trip-aware logic (custom rates).
+"""
+
+from typing import Optional
+from sqlalchemy import select, func
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from app.models.currency import Currency, TripCurrencySettings
+from app.models.expense import Expense, ExpenseCategory
+from app.models.destination import Destination
+from app.models.trip import Trip
+from app.schemas.trip import BudgetSummary, DestinationBudget, CategoryBudget, CurrencyBudget
+from app.services import exchange_rate_service
+
+
+async def get_active_currencies(db: AsyncSession) -> list[Currency]:
+    result = await db.execute(
+        select(Currency).where(Currency.is_active == True).order_by(Currency.type, Currency.code)
+    )
+    return list(result.scalars().all())
+
+
+async def convert_amount(
+    db: AsyncSession,
+    amount: float,
+    from_currency: str,
+    to_currency: str,
+    trip_id: Optional[str] = None,
+) -> tuple[float, float]:
+    """
+    Convert amount from from_currency to to_currency.
+
+    If trip_id is provided, checks trip_currency_settings for custom stablecoin rates.
+
+    Returns (converted_amount, rate_used).
+    """
+    custom_rate: Optional[float] = None
+
+    if trip_id:
+        result = await db.execute(
+            select(TripCurrencySettings).where(TripCurrencySettings.trip_id == trip_id)
+        )
+        settings_row = result.scalar_one_or_none()
+        if settings_row:
+            if from_currency == "USDC" and settings_row.custom_usdc_rate:
+                custom_rate = settings_row.custom_usdc_rate
+            elif from_currency == "USDT" and settings_row.custom_usdt_rate:
+                custom_rate = settings_row.custom_usdt_rate
+
+    rate = await exchange_rate_service.get_rate(db, from_currency, to_currency, custom_rate)
+    return round(amount * rate, 2), rate
+
+
+async def get_budget_summary(db: AsyncSession, trip_id: str) -> BudgetSummary:
+    """
+    Build a complete budget breakdown for a trip:
+    - Total spent vs budget (in base currency)
+    - Breakdown by destination city
+    - Breakdown by expense category
+    - Breakdown by original currency (to see fiat vs stablecoin split)
+    """
+    # Fetch the trip
+    trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
+    trip = trip_result.scalar_one_or_none()
+    if not trip:
+        raise ValueError(f"Trip {trip_id} not found")
+
+    # Total spent
+    total_result = await db.execute(
+        select(func.coalesce(func.sum(Expense.amount_in_base), 0.0))
+        .where(Expense.trip_id == trip_id)
+    )
+    total_spent = float(total_result.scalar())
+
+    # By destination
+    dest_result = await db.execute(
+        select(
+            Destination.id,
+            Destination.city,
+            Destination.country,
+            func.coalesce(func.sum(Expense.amount_in_base), 0.0).label("total_spent"),
+        )
+        .join(Expense, Expense.destination_id == Destination.id, isouter=True)
+        .where(Destination.trip_id == trip_id)
+        .group_by(Destination.id, Destination.city, Destination.country)
+        .order_by(Destination.sort_order)
+    )
+    by_destination = [
+        DestinationBudget(
+            destination_id=row.id,
+            city=row.city,
+            country=row.country,
+            total_spent=float(row.total_spent),
+        )
+        for row in dest_result.fetchall()
+    ]
+
+    # By category
+    cat_result = await db.execute(
+        select(
+            ExpenseCategory.id,
+            ExpenseCategory.name,
+            ExpenseCategory.icon,
+            ExpenseCategory.color,
+            func.coalesce(func.sum(Expense.amount_in_base), 0.0).label("total_spent"),
+        )
+        .join(Expense, Expense.category_id == ExpenseCategory.id, isouter=True)
+        .where(Expense.trip_id == trip_id)
+        .group_by(ExpenseCategory.id, ExpenseCategory.name, ExpenseCategory.icon, ExpenseCategory.color)
+        .order_by(func.sum(Expense.amount_in_base).desc())
+    )
+    by_category = [
+        CategoryBudget(
+            category_id=row.id,
+            category_name=row.name,
+            icon=row.icon or "",
+            color=row.color or "#6b7280",
+            total_spent=float(row.total_spent),
+        )
+        for row in cat_result.fetchall()
+    ]
+
+    # By original currency
+    cur_result = await db.execute(
+        select(
+            Expense.currency_code,
+            Currency.symbol,
+            func.sum(Expense.amount).label("total_original"),
+            func.sum(Expense.amount_in_base).label("total_in_base"),
+        )
+        .join(Currency, Currency.code == Expense.currency_code)
+        .where(Expense.trip_id == trip_id)
+        .group_by(Expense.currency_code, Currency.symbol)
+    )
+    by_currency = [
+        CurrencyBudget(
+            currency_code=row.currency_code,
+            symbol=row.symbol,
+            total_original=float(row.total_original),
+            total_in_base=float(row.total_in_base),
+        )
+        for row in cur_result.fetchall()
+    ]
+
+    total_budget = float(trip.total_budget)
+    remaining = total_budget - total_spent
+    percent_spent = round((total_spent / total_budget * 100), 1) if total_budget > 0 else 0.0
+
+    return BudgetSummary(
+        trip_id=trip_id,
+        trip_name=trip.name,
+        total_budget=total_budget,
+        total_spent=total_spent,
+        remaining=remaining,
+        base_currency_code=trip.base_currency_code,
+        percent_spent=percent_spent,
+        by_destination=by_destination,
+        by_category=by_category,
+        by_currency=by_currency,
+    )

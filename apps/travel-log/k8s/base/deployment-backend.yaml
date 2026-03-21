@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: travel-log
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          # FluxCD Image Automation updates this tag automatically on new GHCR pushes.
+          # The comment is the marker FluxCD uses to find this field.
+          image: ghcr.io/jacoisrael2/travel-log-backend:0.1.0 # {"$imagepolicy": "flux-system:travel-log-backend"}
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: travel-log-secret
+                  key: DATABASE_URL
+            - name: EXCHANGE_RATE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: travel-log-secret
+                  key: EXCHANGE_RATE_API_KEY
+            - name: CORS_ORIGINS
+              valueFrom:
+                configMapKeyRef:
+                  name: travel-log-config
+                  key: CORS_ORIGINS
+            - name: EXCHANGE_RATE_CACHE_HOURS
+              valueFrom:
+                configMapKeyRef:
+                  name: travel-log-config
+                  key: EXCHANGE_RATE_CACHE_HOURS
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/uploads
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: app-uploads

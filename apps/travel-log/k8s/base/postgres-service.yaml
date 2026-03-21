@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: travel-log
+spec:
+  # ClusterIP: only reachable inside the cluster. PostgreSQL should never be
+  # exposed externally — it's only called by the backend pod.
+  type: ClusterIP
+  selector:
+    app: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

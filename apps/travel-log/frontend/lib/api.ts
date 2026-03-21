@@ -1,0 +1,94 @@
+import type {
+  Trip, Destination, Activity, Expense, ExpenseCategory,
+  Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
+} from './types'
+
+// Server components run inside the pod — use internal cluster DNS.
+// Client components run in the browser — use the public ingress URL (baked at build time).
+const BASE =
+  typeof window === 'undefined'
+    ? (process.env.INTERNAL_API_URL || 'http://backend.travel-log.svc.cluster.local:8000/api')
+    : (process.env.NEXT_PUBLIC_API_URL || 'http://travel-log.jaco.lab/api')
+
+async function req<T>(path: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  })
+  if (!res.ok) {
+    const error = await res.text()
+    throw new Error(`API error ${res.status}: ${error}`)
+  }
+  if (res.status === 204) return undefined as T
+  return res.json()
+}
+
+// ── Trips ──────────────────────────────────────────────────────────────────
+export const getTrips = () => req<Trip[]>('/trips', { cache: 'no-store' })
+export const getTrip = (id: string) => req<Trip>(`/trips/${id}`, { cache: 'no-store' })
+export const createTrip = (data: Partial<Trip>) =>
+  req<Trip>('/trips', { method: 'POST', body: JSON.stringify(data) })
+export const updateTrip = (id: string, data: Partial<Trip>) =>
+  req<Trip>(`/trips/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteTrip = (id: string) =>
+  req<void>(`/trips/${id}`, { method: 'DELETE' })
+
+// ── Budget ─────────────────────────────────────────────────────────────────
+export const getBudgetSummary = (tripId: string) =>
+  req<BudgetSummary>(`/trips/${tripId}/budget-summary`, { cache: 'no-store' })
+export const getDailySummaries = (tripId: string) =>
+  req<DailySummary[]>(`/trips/${tripId}/daily-summaries`, { cache: 'no-store' })
+
+// ── Destinations ───────────────────────────────────────────────────────────
+export const getDestinations = (tripId: string) =>
+  req<Destination[]>(`/trips/${tripId}/destinations`, { cache: 'no-store' })
+export const createDestination = (tripId: string, data: Partial<Destination>) =>
+  req<Destination>(`/trips/${tripId}/destinations`, { method: 'POST', body: JSON.stringify(data) })
+export const updateDestination = (id: string, data: Partial<Destination>) =>
+  req<Destination>(`/destinations/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteDestination = (id: string) =>
+  req<void>(`/destinations/${id}`, { method: 'DELETE' })
+
+// ── Activities ─────────────────────────────────────────────────────────────
+export const getActivities = (destId: string) =>
+  req<Activity[]>(`/destinations/${destId}/activities`, { cache: 'no-store' })
+export const createActivity = (destId: string, data: Partial<Activity>) =>
+  req<Activity>(`/destinations/${destId}/activities`, { method: 'POST', body: JSON.stringify(data) })
+export const updateActivity = (id: string, data: Partial<Activity>) =>
+  req<Activity>(`/activities/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteActivity = (id: string) =>
+  req<void>(`/activities/${id}`, { method: 'DELETE' })
+
+// ── Expenses ───────────────────────────────────────────────────────────────
+export const getExpenses = (tripId: string, destId?: string) => {
+  const params = destId ? `?destination_id=${destId}` : ''
+  return req<Expense[]>(`/trips/${tripId}/expenses${params}`, { cache: 'no-store' })
+}
+export const createExpense = (tripId: string, data: Partial<Expense>) =>
+  req<Expense>(`/trips/${tripId}/expenses`, { method: 'POST', body: JSON.stringify(data) })
+export const updateExpense = (id: string, data: Partial<Expense>) =>
+  req<Expense>(`/expenses/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteExpense = (id: string) =>
+  req<void>(`/expenses/${id}`, { method: 'DELETE' })
+export const getExpenseCategories = () =>
+  req<ExpenseCategory[]>('/expense-categories', { cache: 'force-cache' })
+
+// ── Currencies ─────────────────────────────────────────────────────────────
+export const getCurrencies = () =>
+  req<Currency[]>('/currencies', { cache: 'force-cache' })
+
+// ── Exchange Rates ─────────────────────────────────────────────────────────
+export const getExchangeRates = () =>
+  req<ExchangeRate[]>('/exchange-rates', { cache: 'no-store' })
+export const convertAmount = (
+  amount: number,
+  from_currency: string,
+  to_currency: string,
+  trip_id?: string,
+) =>
+  req<ConvertResponse>('/exchange-rates/convert', {
+    method: 'POST',
+    body: JSON.stringify({ amount, from_currency, to_currency, trip_id }),
+  })
+export const refreshExchangeRates = () =>
+  req('/exchange-rates/refresh', { method: 'POST' })

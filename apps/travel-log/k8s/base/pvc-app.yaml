@@ -1,0 +1,16 @@
+# App uploads volume (receipt images, future exports).
+# Uses synology-nfs (RWX) — multiple pods can read/write simultaneously.
+# This is correct for app-level file storage that may need to be accessed
+# from multiple backend replicas (if you scale up later).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-uploads
+  namespace: travel-log
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: synology-nfs
+  resources:
+    requests:
+      storage: 5Gi

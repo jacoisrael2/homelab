@@ -1,0 +1,88 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+import { Trash2, MapPin, Calendar } from 'lucide-react'
+import { deleteTrip } from '@/lib/api'
+import { formatDateRange, progressColor } from '@/lib/utils'
+import type { Trip } from '@/lib/types'
+
+interface TripCardProps {
+  trip: Trip
+  spent?: number
+  onDeleted?: () => void
+}
+
+export default function TripCard({ trip, spent = 0, onDeleted }: TripCardProps) {
+  const [deleting, setDeleting] = useState(false)
+  const pct = Math.min((spent / trip.total_budget) * 100, 100)
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (!confirm(`Delete trip "${trip.name}"? This cannot be undone.`)) return
+    setDeleting(true)
+    try {
+      await deleteTrip(trip.id)
+      onDeleted?.()
+    } catch {
+      alert('Failed to delete trip')
+      setDeleting(false)
+    }
+  }
+
+  return (
+    <div className="group bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-primary-300 dark:hover:border-primary-700 transition-colors overflow-hidden">
+      <Link href={`/trips/${trip.id}`} className="block p-5">
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <div className="min-w-0">
+            <h3 className="font-semibold text-gray-900 dark:text-white truncate">{trip.name}</h3>
+            {trip.description && (
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">
+                {trip.description}
+              </p>
+            )}
+          </div>
+          <span className="shrink-0 text-xs font-medium px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full">
+            {trip.base_currency_code}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <Calendar size={12} />
+          {formatDateRange(trip.start_date, trip.end_date)}
+        </div>
+
+        {/* Budget progress */}
+        <div className="space-y-1.5">
+          <div className="flex justify-between text-xs">
+            <span className="text-gray-500 dark:text-gray-400">
+              Spent: {trip.base_currency_code} {spent.toLocaleString()}
+            </span>
+            <span className="font-medium text-gray-700 dark:text-gray-300">
+              Budget: {trip.base_currency_code} {trip.total_budget.toLocaleString()}
+            </span>
+          </div>
+          <div className="h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+            <div
+              className={`h-full rounded-full transition-all ${progressColor(pct)}`}
+              style={{ width: `${pct}%` }}
+            />
+          </div>
+          <p className="text-xs text-gray-400 dark:text-gray-500 text-right">{pct.toFixed(1)}% used</p>
+        </div>
+      </Link>
+
+      {/* Actions */}
+      <div className="px-5 pb-4">
+        <button
+          onClick={handleDelete}
+          disabled={deleting}
+          className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+        >
+          <Trash2 size={12} />
+          {deleting ? 'Deleting…' : 'Delete'}
+        </button>
+      </div>
+    </div>
+  )
+}

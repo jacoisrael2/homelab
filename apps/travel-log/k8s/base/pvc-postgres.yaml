@@ -1,0 +1,17 @@
+# PostgreSQL data volume.
+# Uses local-path (RWO) — single-node access, which is correct for a StatefulSet
+# with 1 replica. local-path stores data on the node's local disk and is fast.
+# Why NOT synology-nfs for the DB? NFS adds network latency on every write.
+# PostgreSQL is extremely write-sensitive — local storage is strongly preferred.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: travel-log
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 10Gi

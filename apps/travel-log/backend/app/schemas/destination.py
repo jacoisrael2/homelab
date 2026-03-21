@@ -1,0 +1,49 @@
+from datetime import date, datetime
+from typing import Optional, List
+from pydantic import BaseModel
+from app.schemas.activity import ActivityRead
+
+
+class DestinationCreate(BaseModel):
+    city: str
+    country: str
+    arrival_date: date
+    departure_date: date
+    accommodation_name: Optional[str] = None
+    accommodation_address: Optional[str] = None
+    transport_type: Optional[str] = None
+    notes: Optional[str] = None
+    status: str = "upcoming"
+    sort_order: int = 0
+
+
+class DestinationUpdate(BaseModel):
+    city: Optional[str] = None
+    country: Optional[str] = None
+    arrival_date: Optional[date] = None
+    departure_date: Optional[date] = None
+    accommodation_name: Optional[str] = None
+    accommodation_address: Optional[str] = None
+    transport_type: Optional[str] = None
+    notes: Optional[str] = None
+    status: Optional[str] = None
+    sort_order: Optional[int] = None
+
+
+class DestinationRead(BaseModel):
+    id: str
+    trip_id: str
+    city: str
+    country: str
+    arrival_date: date
+    departure_date: date
+    accommodation_name: Optional[str] = None
+    accommodation_address: Optional[str] = None
+    transport_type: Optional[str] = None
+    notes: Optional[str] = None
+    status: str
+    sort_order: int
+    created_at: datetime
+    activities: List[ActivityRead] = []
+
+    model_config = {"from_attributes": True}
