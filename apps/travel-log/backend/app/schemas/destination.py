@@ -13,6 +13,8 @@ class DestinationCreate(BaseModel):
     accommodation_address: Optional[str] = None
     transport_type: Optional[str] = None
     notes: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
     status: str = "upcoming"
     sort_order: int = 0
 
@@ -26,6 +28,8 @@ class DestinationUpdate(BaseModel):
     accommodation_address: Optional[str] = None
     transport_type: Optional[str] = None
     notes: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
     status: Optional[str] = None
     sort_order: Optional[int] = None
 
@@ -41,6 +45,8 @@ class DestinationRead(BaseModel):
     accommodation_address: Optional[str] = None
     transport_type: Optional[str] = None
     notes: Optional[str] = None
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
     status: str
     sort_order: int
     created_at: datetime

@@ -30,10 +30,27 @@ export interface Destination {
   accommodation_address?: string
   transport_type?: string
   notes?: string
+  latitude?: number
+  longitude?: number
   status: 'upcoming' | 'current' | 'completed'
   sort_order: number
   activities?: Activity[]
   created_at: string
+}
+
+export interface WorldCountry {
+  code: string
+  name: string
+  emoji: string
+}
+
+export interface WorldCity {
+  city: string
+  country: string
+  country_code: string
+  emoji: string
+  latitude: number | null
+  longitude: number | null
 }
 
 export interface Activity {

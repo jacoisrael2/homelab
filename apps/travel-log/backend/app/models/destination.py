@@ -1,6 +1,6 @@
 from datetime import datetime, date
 from typing import Optional, List
-from sqlalchemy import String, Text, Date, Integer, ForeignKey
+from sqlalchemy import String, Text, Date, Integer, Float, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
 from app.database.session import Base
@@ -24,6 +24,8 @@ class Destination(Base):
     # How the traveller arrived to this city (flight, train, bus, car, ferry, other)
     transport_type: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    latitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    longitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     # upcoming → current → completed (drives UI color badge)
     status: Mapped[str] = mapped_column(String(20), default="upcoming", nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)

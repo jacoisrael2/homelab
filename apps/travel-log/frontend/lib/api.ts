@@ -1,7 +1,7 @@
 import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
-  TripBudget, Reservation,
+  TripBudget, Reservation, WorldCountry, WorldCity,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -96,6 +96,14 @@ export const updateTripBudget = (tripId: string, currencyCode: string, amount: n
   })
 export const deleteTripBudget = (tripId: string, currencyCode: string) =>
   req<void>(`/trips/${tripId}/budgets/${currencyCode}`, { method: 'DELETE' })
+
+// ── World Cities / Countries ────────────────────────────────────────────────
+export const getWorldCountries = () =>
+  req<WorldCountry[]>('/world/countries', { cache: 'force-cache' })
+export const searchWorldCities = (countryCode: string, q: string, limit = 10) =>
+  req<WorldCity[]>(`/world/cities?country_code=${encodeURIComponent(countryCode)}&q=${encodeURIComponent(q)}&limit=${limit}`)
+export const searchWorldGlobal = (q: string, limit = 15) =>
+  req<WorldCity[]>(`/world/search?q=${encodeURIComponent(q)}&limit=${limit}`)
 
 // ── Currencies ─────────────────────────────────────────────────────────────
 export const getCurrencies = () =>
