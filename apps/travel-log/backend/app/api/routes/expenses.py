@@ -131,8 +131,12 @@ async def update_expense(
         setattr(expense, field, value)
 
     await db.flush()
-    await db.refresh(expense)
-    return expense
+    result = await db.execute(
+        select(Expense)
+        .where(Expense.id == expense.id)
+        .options(selectinload(Expense.category))
+    )
+    return result.scalar_one()
 
 
 @router.delete("/expenses/{expense_id}", status_code=204)
