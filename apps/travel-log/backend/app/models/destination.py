@@ -1,5 +1,5 @@
 from datetime import datetime, date
-from typing import Optional
+from typing import Optional, List
 from sqlalchemy import String, Text, Date, Integer, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
@@ -33,8 +33,8 @@ class Destination(Base):
 
     # Relationships
     trip: Mapped[object] = relationship("Trip", back_populates="destinations")
-    activities: Mapped[list] = relationship(
+    activities: Mapped[List["Activity"]] = relationship(
         "Activity", back_populates="destination", cascade="all, delete-orphan",
         order_by="Activity.activity_date"
     )
-    expenses: Mapped[list] = relationship("Expense", back_populates="destination")
+    expenses: Mapped[List["Expense"]] = relationship("Expense", back_populates="destination")
