@@ -42,3 +42,6 @@ class Trip(Base):
     budgets: Mapped[list] = relationship(
         "TripBudget", back_populates="trip", cascade="all, delete-orphan"
     )
+    reservations: Mapped[list] = relationship(
+        "Reservation", back_populates="trip", cascade="all, delete-orphan"
+    )

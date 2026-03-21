@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.api.routes import trips, destinations, activities, expenses, currencies, exchange_rates, budgets
+from app.api.routes import trips, destinations, activities, expenses, currencies, exchange_rates, budgets, reservations
 
 app = FastAPI(
     title="TravelLog API",
@@ -31,6 +31,7 @@ app.include_router(expenses.router, prefix="/api")
 app.include_router(currencies.router, prefix="/api")
 app.include_router(exchange_rates.router, prefix="/api")
 app.include_router(budgets.router, prefix="/api")
+app.include_router(reservations.router, prefix="/api")
 
 
 @app.get("/api/health")
