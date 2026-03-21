@@ -42,10 +42,10 @@ spec:
                 configMapKeyRef:
                   name: travel-log-config
                   key: EXCHANGE_RATE_CACHE_HOURS
-            - name: ANTHROPIC_API_KEY
+            - name: OPENAI_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: anthropic-api-key
+                  name: openai-api-key
                   key: key
                   optional: true
           volumeMounts:

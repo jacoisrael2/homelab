@@ -1,7 +1,7 @@
 """
 AI Routes
 =========
-Claude-powered features:
+GPT-4o-powered features:
 - POST /ai/optimize-day/{daily_plan_id}   - Route optimizer
 - POST /ai/spiritual-guide/{dest_id}       - Spiritual guide per city
 - POST /ai/chat/{trip_id}                  - General trip assistant chat
@@ -24,45 +24,32 @@ from app.models.reservation import Reservation
 
 router = APIRouter(prefix="/ai", tags=["ai"])
 
-ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
-ANTHROPIC_VERSION = "2023-06-01"
-CLAUDE_MODEL = "claude-sonnet-4-20250514"
 
-
-def get_api_key() -> str:
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not key or key == "PLACEHOLDER":
+async def call_openai(system: str, user: str, max_tokens: int = 1500) -> str:
+    api_key = os.getenv("OPENAI_API_KEY", "")
+    if not api_key or api_key == "PLACEHOLDER":
         raise HTTPException(
             status_code=503,
-            detail="Anthropic API key not configured. Set ANTHROPIC_API_KEY secret.",
+            detail="AI service not configured — add OPENAI_API_KEY secret",
         )
-    return key
-
-
-async def call_claude(prompt: str, max_tokens: int = 1500) -> str:
-    """Call Claude API and return raw text response."""
-    key = get_api_key()
-    async with httpx.AsyncClient(timeout=60.0) as client:
+    async with httpx.AsyncClient(timeout=30.0) as client:
         resp = await client.post(
-            ANTHROPIC_API_URL,
+            "https://api.openai.com/v1/chat/completions",
             headers={
-                "x-api-key": key,
-                "anthropic-version": ANTHROPIC_VERSION,
-                "content-type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
             },
             json={
-                "model": CLAUDE_MODEL,
+                "model": "gpt-4o",
                 "max_tokens": max_tokens,
-                "messages": [{"role": "user", "content": prompt}],
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user},
+                ],
             },
         )
-        if resp.status_code != 200:
-            raise HTTPException(
-                status_code=502,
-                detail=f"Claude API error {resp.status_code}: {resp.text[:300]}",
-            )
-        data = resp.json()
-        return data["content"][0]["text"]
+        resp.raise_for_status()
+        return resp.json()["choices"][0]["message"]["content"]
 
 
 # ── Route Optimizer ──────────────────────────────────────────────────────────
@@ -77,7 +64,6 @@ class OptimizeResponse(BaseModel):
 
 @router.post("/optimize-day/{plan_id}", response_model=OptimizeResponse)
 async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
-    # Fetch plan with visits
     result = await db.execute(
         select(DailyPlan)
         .where(DailyPlan.id == plan_id)
@@ -87,13 +73,11 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
     if not plan:
         raise HTTPException(status_code=404, detail="Daily plan not found")
 
-    # Fetch destination
     dest_result = await db.execute(
         select(Destination).where(Destination.id == plan.destination_id)
     )
     dest = dest_result.scalar_one_or_none()
 
-    # Fetch reservations linked to visits
     reservation_ids = [v.reservation_id for v in plan.visits if v.reservation_id]
     reservations: dict[str, Reservation] = {}
     if reservation_ids:
@@ -103,7 +87,6 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
         for r in res_result.scalars().all():
             reservations[r.id] = r
 
-    # Build visits section of prompt
     visits_text = ""
     for v in sorted(plan.visits, key=lambda x: x.visit_order):
         r = reservations.get(v.reservation_id or "")
@@ -111,7 +94,11 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
         hours = ""
         if v.opening_time or v.closing_time:
             hours = f" (open {v.opening_time or '?'}–{v.closing_time or '?'})"
-        ticket = f" [ticket {v.ticket_currency} {v.ticket_price}]" if v.ticket_required and v.ticket_price else (" [ticket required]" if v.ticket_required else "")
+        ticket = (
+            f" [ticket {v.ticket_currency} {v.ticket_price}]"
+            if v.ticket_required and v.ticket_price
+            else (" [ticket required]" if v.ticket_required else "")
+        )
         dur = f" ~{v.estimated_duration_minutes}min" if v.estimated_duration_minutes else ""
         visits_text += f"  {v.visit_order}. [{v.category or 'other'}] {v.name}{hours}{dur}{ticket}{fixed_time}\n"
         if v.address:
@@ -119,8 +106,8 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
 
     city = dest.city if dest else "unknown city"
     country = dest.country if dest else ""
-    hotel = dest.accommodation_name or "hotel" if dest else "hotel"
-    hotel_address = dest.accommodation_address or "" if dest else ""
+    hotel = (dest.accommodation_name or "hotel") if dest else "hotel"
+    hotel_address = (dest.accommodation_address or "") if dest else ""
 
     travel_day_note = ""
     if plan.is_travel_day and plan.transport_note:
@@ -128,9 +115,12 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
     elif plan.is_travel_day:
         travel_day_note = "\n⚠️ TRAVEL DAY — schedule all activities to finish before early afternoon to allow checkout and travel.\n"
 
-    prompt = f"""You are a travel route optimizer for a Catholic pilgrimage couple visiting {city}, {country}.
+    system_prompt = (
+        f"You are a travel route optimizer for a Catholic pilgrimage couple visiting {city}, {country}. "
+        "Return ONLY valid JSON with no markdown fences or explanation."
+    )
 
-Hotel: {hotel}{(' at ' + hotel_address) if hotel_address else ''}
+    user_prompt = f"""Hotel: {hotel}{(' at ' + hotel_address) if hotel_address else ''}
 Date: {plan.plan_date} (Day {plan.day_number or '?'} of stay in {city}){travel_day_note}
 
 Visits planned:
@@ -152,7 +142,7 @@ OPTIMIZATION RULES:
 - Flag any visit that seems impossible given time constraints
 - End near hotel (or train/bus station if travel day)
 
-Return ONLY valid JSON (no markdown, no explanation):
+Return ONLY valid JSON:
 {{
   "optimized_order": [
     {{
@@ -168,9 +158,8 @@ Return ONLY valid JSON (no markdown, no explanation):
   "summary": "string (2-3 sentences overview)"
 }}"""
 
-    raw = await call_claude(prompt, max_tokens=1500)
+    raw = await call_openai(system_prompt, user_prompt, max_tokens=1500)
 
-    # Strip any markdown code fences if Claude added them
     text = raw.strip()
     if text.startswith("```"):
         text = text.split("```")[1]
@@ -181,7 +170,7 @@ Return ONLY valid JSON (no markdown, no explanation):
     try:
         parsed = json.loads(text)
     except json.JSONDecodeError:
-        raise HTTPException(status_code=502, detail=f"Claude returned invalid JSON: {text[:300]}")
+        raise HTTPException(status_code=502, detail=f"AI returned invalid JSON: {text[:300]}")
 
     return OptimizeResponse(**parsed)
 
@@ -204,11 +193,9 @@ async def spiritual_guide(
     if not dest:
         raise HTTPException(status_code=404, detail="Destination not found")
 
-    # Return cached unless force_refresh
     if dest.spiritual_guide and not force_refresh:
         return SpiritualGuideResponse(content=dest.spiritual_guide, cached=True)
 
-    # Fetch all church/basilica/sanctuary visits across all daily plans for this destination
     plans_result = await db.execute(
         select(DailyPlan)
         .where(DailyPlan.destination_id == dest_id)
@@ -216,22 +203,35 @@ async def spiritual_guide(
     )
     plans = plans_result.scalars().all()
 
-    spiritual_visits = []
-    for p in plans:
-        for v in p.visits:
-            if v.category in ("church", "museum", "monument"):
-                spiritual_visits.append(v.name)
+    spiritual_visits = [
+        v.name
+        for p in plans
+        for v in p.visits
+        if v.category in ("church", "museum", "monument")
+    ]
 
     stay_days = 0
     try:
         from datetime import date
-        stay_days = (date.fromisoformat(str(dest.departure_date)) - date.fromisoformat(str(dest.arrival_date))).days
+        stay_days = (
+            date.fromisoformat(str(dest.departure_date))
+            - date.fromisoformat(str(dest.arrival_date))
+        ).days
     except Exception:
         pass
 
-    sites_text = "\n".join(f"  - {s}" for s in spiritual_visits) if spiritual_visits else "  (no spiritual sites planned yet)"
+    sites_text = (
+        "\n".join(f"  - {s}" for s in spiritual_visits)
+        if spiritual_visits
+        else "  (no spiritual sites planned yet)"
+    )
 
-    prompt = f"""Provide a spiritual guide for a Catholic pilgrimage couple spending {stay_days} days in {dest.city}, {dest.country}.
+    system_prompt = (
+        "You are a knowledgeable Catholic spiritual director and travel guide. "
+        "Provide warm, faith-filled, practical guidance for Catholic pilgrims."
+    )
+
+    user_prompt = f"""Provide a spiritual guide for a Catholic pilgrimage couple spending {stay_days} days in {dest.city}, {dest.country}.
 
 Spiritual sites they will visit:
 {sites_text}
@@ -256,9 +256,8 @@ One practical tip for deepening the spiritual experience (e.g. arrival time for 
 **Scripture or Blessing**
 A fitting Scripture verse or blessing for their time in {dest.city}."""
 
-    content = await call_claude(prompt, max_tokens=1200)
+    content = await call_openai(system_prompt, user_prompt, max_tokens=1200)
 
-    # Cache in DB
     dest.spiritual_guide = content
     await db.flush()
 
@@ -282,7 +281,6 @@ async def trip_chat(trip_id: str, body: ChatRequest, db: AsyncSession = Depends(
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
 
-    # Fetch destinations for context
     dests_result = await db.execute(
         select(Destination)
         .where(Destination.trip_id == trip_id)
@@ -294,19 +292,14 @@ async def trip_chat(trip_id: str, body: ChatRequest, db: AsyncSession = Depends(
         for d in dests
     )
 
-    prompt = f"""You are a helpful Catholic pilgrimage travel assistant for a couple on their trip "{trip.name}".
+    system_prompt = (
+        f'You are a helpful Catholic pilgrimage travel assistant for a couple on their trip "{trip.name}". '
+        f"Trip dates: {trip.start_date} to {trip.end_date}. "
+        f"Budget: {trip.base_currency_code} {trip.total_budget:,.2f}. "
+        f"Destinations:\n{dest_text if dest_text else '(none yet)'}\n\n"
+        "The couple is Catholic and values spiritual experiences — churches, Mass, pilgrimage sites. "
+        "Answer helpfully and concisely. Include Mass times or spiritual tips where relevant."
+    )
 
-Trip dates: {trip.start_date} to {trip.end_date}
-Budget: {trip.base_currency_code} {trip.total_budget:,.2f}
-
-Destinations:
-{dest_text if dest_text else '  (no destinations yet)'}
-
-The couple is Catholic and values spiritual experiences, visiting churches, attending Mass, and pilgrimage sites alongside regular tourism.
-
-User question: {body.message}
-
-Answer helpfully and concisely. If asked about specific churches, sanctuaries, or shrines, provide practical information including Mass times if you know them. Keep the faith dimension in mind."""
-
-    reply = await call_claude(prompt, max_tokens=800)
+    reply = await call_openai(system_prompt, body.message, max_tokens=800)
     return ChatResponse(reply=reply)
