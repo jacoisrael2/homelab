@@ -1,100 +1,90 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
-import { searchWorldCities, searchWorldGlobal } from '@/lib/api'
-import type { WorldCity } from '@/lib/types'
+import { useState, useEffect, useRef } from 'react'
+
+interface CityResult {
+  city: string
+  country: string
+  country_code: string
+  emoji: string
+  latitude: number | null
+  longitude: number | null
+}
 
 interface Props {
-  countryCode: string   // empty string = global search
+  countryCode: string
   value: string
-  onChange: (city: string) => void
-  onSelect: (result: WorldCity) => void
-  placeholder?: string
-  required?: boolean
+  onChange: (city: string, lat: number | null, lng: number | null) => void
+  disabled?: boolean
   className?: string
 }
 
-export default function CityAutocomplete({
-  countryCode,
-  value,
-  onChange,
-  onSelect,
-  placeholder = 'Search city…',
-  required,
-  className,
-}: Props) {
-  const [results, setResults] = useState<WorldCity[]>([])
+export default function CityAutocomplete({ countryCode, value, onChange, disabled, className }: Props) {
+  const [query, setQuery] = useState(value || '')
+  const [results, setResults] = useState<CityResult[]>([])
   const [open, setOpen] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>()
 
-  const search = useCallback(async (q: string) => {
+  useEffect(() => {
+    setQuery(value || '')
+  }, [value])
+
+  const search = (q: string) => {
     if (q.length < 2) { setResults([]); setOpen(false); return }
-    setLoading(true)
-    try {
-      const data = countryCode
-        ? await searchWorldCities(countryCode, q)
-        : await searchWorldGlobal(q)
-      setResults(data)
-      setOpen(data.length > 0)
-    } catch {
-      setResults([])
-    } finally {
-      setLoading(false)
-    }
-  }, [countryCode])
-
-  const handleInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const q = e.target.value
-    onChange(q)
-    if (timerRef.current) clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => search(q), 280)
+    const base = process.env.NEXT_PUBLIC_API_URL
+    const url = countryCode
+      ? `${base}/world/cities?country_code=${countryCode}&q=${encodeURIComponent(q)}&limit=10`
+      : `${base}/world/search?q=${encodeURIComponent(q)}&limit=10`
+    fetch(url)
+      .then(r => r.json())
+      .then((data: CityResult[]) => { setResults(data); setOpen(data.length > 0) })
+      .catch(console.error)
   }
 
-  const handleSelect = (city: WorldCity) => {
-    onSelect(city)
-    setOpen(false)
-    setResults([])
-  }
+  useEffect(() => {
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => search(query), 300)
+    return () => clearTimeout(timer.current)
+  }, [query, countryCode])
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false)
-      }
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={ref} className="relative">
       <input
         type="text"
-        required={required}
-        value={value}
-        onChange={handleInput}
-        onFocus={() => results.length > 0 && setOpen(true)}
-        placeholder={placeholder}
+        value={query}
+        disabled={disabled}
+        placeholder={disabled ? 'Select a country first…' : 'Search city…'}
         autoComplete="off"
-        className={className}
+        className={`${className ?? ''} disabled:opacity-50 disabled:cursor-not-allowed`}
+        onChange={e => setQuery(e.target.value)}
+        onFocus={() => query.length >= 2 && setOpen(true)}
       />
-      {loading && (
-        <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-gray-400">…</span>
-      )}
       {open && results.length > 0 && (
-        <ul className="absolute z-50 mt-1 w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg max-h-52 overflow-y-auto text-sm">
+        <ul className="absolute z-50 w-full mt-1 max-h-60 overflow-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg text-sm">
           {results.map((r, i) => (
             <li key={i}>
               <button
                 type="button"
-                onMouseDown={() => handleSelect(r)}
-                className="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="w-full text-left px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white"
+                onMouseDown={() => {
+                  setQuery(r.city)
+                  setOpen(false)
+                  onChange(r.city, r.latitude, r.longitude)
+                }}
               >
-                <span className="font-medium text-gray-900 dark:text-white">{r.city}</span>
-                <span className="ml-1.5 text-xs text-gray-400">{r.emoji} {r.country}</span>
+                <span className="font-medium">{r.city}</span>
+                {!countryCode && (
+                  <span className="text-gray-400 text-xs ml-2">{r.emoji} {r.country}</span>
+                )}
               </button>
             </li>
           ))}

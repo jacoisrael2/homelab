@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { createDestination, updateDestination, getWorldCountries } from '@/lib/api'
-import type { Destination, WorldCountry, WorldCity } from '@/lib/types'
+import { useState } from 'react'
+import { createDestination, updateDestination } from '@/lib/api'
+import type { Destination } from '@/lib/types'
+import CountrySelector from './CountrySelector'
 import CityAutocomplete from './CityAutocomplete'
 
 const TRANSPORT_OPTIONS = ['flight', 'train', 'bus', 'car', 'ferry', 'other']
@@ -18,7 +19,6 @@ interface DestinationFormProps {
 export default function DestinationForm({ tripId, destination, onSaved, onCancel }: DestinationFormProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [countries, setCountries] = useState<WorldCountry[]>([])
   const [form, setForm] = useState({
     city:                  destination?.city                  ?? '',
     country:               destination?.country               ?? '',
@@ -35,37 +35,9 @@ export default function DestinationForm({ tripId, destination, onSaved, onCancel
     longitude:             destination?.longitude             ?? null as number | null,
   })
 
-  useEffect(() => {
-    getWorldCountries().then(setCountries).catch(() => {})
-  }, [])
-
   const set = (key: keyof typeof form) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => setForm(prev => ({ ...prev, [key]: e.target.value }))
-
-  const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const code = e.target.value
-    const found = countries.find(c => c.code === code)
-    setForm(prev => ({
-      ...prev,
-      country_code: code,
-      country: found?.name ?? prev.country,
-      city: '',
-      latitude: null,
-      longitude: null,
-    }))
-  }
-
-  const handleCitySelect = (result: WorldCity) => {
-    setForm(prev => ({
-      ...prev,
-      city: result.city,
-      country: result.country,
-      country_code: result.country_code,
-      latitude: result.latitude,
-      longitude: result.longitude,
-    }))
-  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -77,7 +49,7 @@ export default function DestinationForm({ tripId, destination, onSaved, onCancel
         country:               form.country,
         arrival_date:          form.arrival_date,
         departure_date:        form.departure_date,
-        accommodation_name:    form.accommodation_name   || undefined,
+        accommodation_name:    form.accommodation_name    || undefined,
         accommodation_address: form.accommodation_address || undefined,
         transport_type:        form.transport_type        || undefined,
         notes:                 form.notes                 || undefined,
@@ -107,35 +79,26 @@ export default function DestinationForm({ tripId, destination, onSaved, onCancel
         <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">{error}</p>
       )}
 
-      {/* Country selector */}
+      {/* Country — searchable autocomplete */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
           Country <span className="text-red-500">*</span>
         </label>
-        {countries.length > 0 ? (
-          <select
-            value={form.country_code}
-            onChange={handleCountryChange}
-            className={inputCls}
-          >
-            <option value="">— select country —</option>
-            {countries.map(c => (
-              <option key={c.code} value={c.code}>{c.emoji} {c.name}</option>
-            ))}
-          </select>
-        ) : (
-          <input
-            type="text"
-            required
-            value={form.country}
-            onChange={set('country')}
-            placeholder="Country name"
-            className={inputCls}
-          />
-        )}
+        <CountrySelector
+          value={form.country}
+          className={inputCls}
+          onChange={(code, name) => setForm(f => ({
+            ...f,
+            country: name,
+            country_code: code,
+            city: '',
+            latitude: null,
+            longitude: null,
+          }))}
+        />
       </div>
 
-      {/* City autocomplete */}
+      {/* City — autocomplete filtered by country */}
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
           City <span className="text-red-500">*</span>
@@ -143,17 +106,15 @@ export default function DestinationForm({ tripId, destination, onSaved, onCancel
         <CityAutocomplete
           countryCode={form.country_code}
           value={form.city}
-          onChange={city => setForm(prev => ({ ...prev, city }))}
-          onSelect={handleCitySelect}
-          required
-          placeholder={form.country_code ? 'Type city name…' : 'Type to search globally…'}
+          disabled={!form.country_code}
           className={inputCls}
+          onChange={(city, lat, lng) => setForm(f => ({
+            ...f,
+            city,
+            latitude: lat,
+            longitude: lng,
+          }))}
         />
-        {form.latitude && form.longitude && (
-          <p className="text-xs text-gray-400 mt-0.5">
-            {form.latitude.toFixed(4)}, {form.longitude.toFixed(4)}
-          </p>
-        )}
       </div>
 
       {/* Dates */}
