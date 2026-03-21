@@ -42,8 +42,7 @@ jobs:
           tags: |
             ${{ env.BACKEND_IMAGE }}:${{ env.VERSION }}
             ${{ env.BACKEND_IMAGE }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          no-cache: true
 
   build-frontend:
     runs-on: ubuntu-latest
