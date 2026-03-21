@@ -73,6 +73,7 @@ class DestinationRead(BaseModel):
     longitude: Optional[float] = None
     status: str
     sort_order: int
+    spiritual_guide: Optional[str] = None
     created_at: datetime
     activities: List[ActivityRead] = []
 

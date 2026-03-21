@@ -34,6 +34,7 @@ class Destination(Base):
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     latitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     longitude: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    spiritual_guide: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     # upcoming → current → completed (drives UI color badge)
     status: Mapped[str] = mapped_column(String(20), default="upcoming", nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
