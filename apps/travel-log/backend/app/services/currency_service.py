@@ -5,6 +5,7 @@ High-level currency operations: conversion, budget summaries.
 Wraps the exchange_rate_service with trip-aware logic (custom rates).
 """
 
+from datetime import date as date_type
 from typing import Optional
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,7 +16,7 @@ from app.models.expense import Expense, ExpenseCategory
 from app.models.destination import Destination
 from app.models.trip import Trip
 from app.schemas.budget import BudgetAllocationSummary
-from app.schemas.trip import BudgetSummary, DestinationBudget, CategoryBudget, CurrencyBudget
+from app.schemas.trip import BudgetSummary, DestinationBudget, CategoryBudget, CurrencyBudget, DailyAlert
 from app.services import exchange_rate_service
 
 
@@ -190,4 +191,55 @@ async def get_budget_summary(db: AsyncSession, trip_id: str) -> BudgetSummary:
         by_category=by_category,
         by_currency=by_currency,
         by_budget=by_budget,
+    )
+
+
+async def get_daily_alert(db: AsyncSession, trip_id: str) -> DailyAlert:
+    """
+    Compute today's spending status vs the safe daily limit.
+    safe_daily_limit = remaining_budget / days_remaining_in_trip
+    status: ok | warning (>100% limit) | danger (>120% limit)
+    """
+    trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
+    trip = trip_result.scalar_one_or_none()
+    if not trip:
+        raise ValueError(f"Trip {trip_id} not found")
+
+    # Total spent (all time)
+    total_result = await db.execute(
+        select(func.coalesce(func.sum(Expense.amount_in_base), 0.0))
+        .where(Expense.trip_id == trip_id)
+    )
+    total_spent = float(total_result.scalar())
+    remaining = float(trip.total_budget) - total_spent
+
+    today = date_type.today()
+    days_remaining = max(0, (trip.end_date - today).days)
+
+    safe_daily_limit = (remaining / days_remaining) if days_remaining > 0 else 0.0
+
+    # Today's spending
+    today_result = await db.execute(
+        select(func.coalesce(func.sum(Expense.amount_in_base), 0.0))
+        .where(Expense.trip_id == trip_id, Expense.expense_date == today)
+    )
+    today_spent = float(today_result.scalar())
+
+    if days_remaining <= 0 or safe_daily_limit <= 0:
+        status = "ok"
+    elif today_spent > safe_daily_limit * 1.2:
+        status = "danger"
+    elif today_spent > safe_daily_limit:
+        status = "warning"
+    else:
+        status = "ok"
+
+    return DailyAlert(
+        status=status,
+        safe_daily_limit=round(safe_daily_limit, 2),
+        today_spent=round(today_spent, 2),
+        remaining=round(remaining, 2),
+        days_remaining=days_remaining,
+        base_currency_code=trip.base_currency_code,
+        trip_end_date=trip.end_date,
     )

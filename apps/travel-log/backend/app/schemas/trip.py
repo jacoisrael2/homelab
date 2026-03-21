@@ -71,3 +71,13 @@ class BudgetSummary(BaseModel):
     by_category: List[CategoryBudget]
     by_currency: List[CurrencyBudget]
     by_budget: List[BudgetAllocationSummary]
+
+
+class DailyAlert(BaseModel):
+    status: str           # "ok" | "warning" | "danger"
+    safe_daily_limit: float
+    today_spent: float
+    remaining: float
+    days_remaining: int
+    base_currency_code: str
+    trip_end_date: date

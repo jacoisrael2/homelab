@@ -1,7 +1,7 @@
 import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
-  TripBudget, Reservation, WorldCountry, WorldCity,
+  TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -39,6 +39,8 @@ export const getBudgetSummary = (tripId: string) =>
   req<BudgetSummary>(`/trips/${tripId}/budget-summary`, { cache: 'no-store' })
 export const getDailySummaries = (tripId: string) =>
   req<DailySummary[]>(`/trips/${tripId}/daily-summaries`, { cache: 'no-store' })
+export const getDailyAlert = (tripId: string) =>
+  req<DailyAlert>(`/trips/${tripId}/daily-alert`, { cache: 'no-store' })
 
 // ── Destinations ───────────────────────────────────────────────────────────
 export const getDestinations = (tripId: string) =>

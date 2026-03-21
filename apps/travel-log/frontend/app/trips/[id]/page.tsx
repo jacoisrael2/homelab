@@ -1,17 +1,19 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getTrip, getDestinations, getBudgetSummary, getReservations } from '@/lib/api'
+import { getTrip, getDestinations, getBudgetSummary, getReservations, getDailyAlert } from '@/lib/api'
 import { formatDateRange, getStatusColor, progressColor } from '@/lib/utils'
 import { ArrowLeft, MapPin, Wallet, Calendar, PlusCircle, Ticket } from 'lucide-react'
+import DailyAlertBanner from '@/components/budget/DailyAlertBanner'
 
 export default async function TripDetailPage({ params }: { params: { id: string } }) {
-  let trip, destinations, summary, reservations
+  let trip, destinations, summary, reservations, alert
   try {
-    ;[trip, destinations, summary, reservations] = await Promise.all([
+    ;[trip, destinations, summary, reservations, alert] = await Promise.all([
       getTrip(params.id),
       getDestinations(params.id),
       getBudgetSummary(params.id),
       getReservations(params.id),
+      getDailyAlert(params.id),
     ])
   } catch {
     notFound()
@@ -25,6 +27,9 @@ export default async function TripDetailPage({ params }: { params: { id: string 
       <Link href="/trips" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
         <ArrowLeft size={14} /> All trips
       </Link>
+
+      {/* Daily alert banner — only shown when status != ok */}
+      <DailyAlertBanner alert={alert} />
 
       {/* Header */}
       <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5">
@@ -68,10 +73,10 @@ export default async function TripDetailPage({ params }: { params: { id: string 
       {/* Quick nav */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { href: `/trips/${params.id}/destinations`,  label: 'Itinerary',     icon: MapPin, count: `${destinations.length} stops` },
-          { href: `/trips/${params.id}/reservations`,  label: 'Reservations',  icon: Ticket, count: `${reservations.length} saved` },
-          { href: `/trips/${params.id}/expenses`,      label: 'Expenses',      icon: Wallet, count: null },
-          { href: `/trips/${params.id}/budget`,        label: 'Budget',        icon: Wallet, count: null },
+          { href: `/trips/${params.id}/destinations`,  label: 'Itinerary',     icon: MapPin,   count: `${destinations.length} stops` },
+          { href: `/trips/${params.id}/reservations`,  label: 'Reservations',  icon: Ticket,   count: `${reservations.length} saved` },
+          { href: `/trips/${params.id}/expenses`,      label: 'Expenses',      icon: Wallet,   count: null },
+          { href: `/trips/${params.id}/budget`,        label: 'Budget',        icon: Wallet,   count: null },
         ].map(item => (
           <Link key={item.href} href={item.href}
             className="flex flex-col items-center gap-1 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-primary-300 dark:hover:border-primary-700 transition-colors">

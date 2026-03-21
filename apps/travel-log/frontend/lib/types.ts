@@ -203,3 +203,13 @@ export interface DailySummary {
   total_in_base: number
   total_by_category: Record<string, number>
 }
+
+export interface DailyAlert {
+  status: 'ok' | 'warning' | 'danger'
+  safe_daily_limit: number
+  today_spent: number
+  remaining: number
+  days_remaining: number
+  base_currency_code: string
+  trip_end_date: string
+}

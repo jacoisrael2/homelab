@@ -1,25 +1,28 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { getTrip, getBudgetSummary, getDailySummaries, getExchangeRates } from '@/lib/api'
+import { getTrip, getBudgetSummary, getDailySummaries, getExchangeRates, getDailyAlert } from '@/lib/api'
 import BudgetChart from '@/components/expenses/BudgetChart'
 import BudgetAllocationManager from '@/components/budget/BudgetAllocationManager'
+import DailyAlertBanner from '@/components/budget/DailyAlertBanner'
 import { progressColor } from '@/lib/utils'
 
 export default async function BudgetPage({ params }: { params: { id: string } }) {
-  let trip, summary, daily, rates
+  let trip, summary, daily, rates, alert
   try {
-    ;[trip, summary, daily, rates] = await Promise.all([
+    ;[trip, summary, daily, rates, alert] = await Promise.all([
       getTrip(params.id),
       getBudgetSummary(params.id),
       getDailySummaries(params.id),
       getExchangeRates(),
+      getDailyAlert(params.id),
     ])
   } catch {
     notFound()
   }
 
   const pct = Math.min(summary.percent_spent, 100)
+  const fmt = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2 })
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
@@ -28,6 +31,9 @@ export default async function BudgetPage({ params }: { params: { id: string } })
       </Link>
 
       <h1 className="text-xl font-bold text-gray-900 dark:text-white">Budget Analytics — {trip.name}</h1>
+
+      {/* Daily alert */}
+      <DailyAlertBanner alert={alert} />
 
       {/* Overview cards */}
       <div className="grid grid-cols-3 gap-4">
@@ -55,6 +61,35 @@ export default async function BudgetPage({ params }: { params: { id: string } })
           <div className={`h-full rounded-full ${progressColor(pct)}`} style={{ width: `${pct}%` }} />
         </div>
       </div>
+
+      {/* Daily limit indicator */}
+      {alert.days_remaining > 0 && (
+        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide mb-3">Daily Limit</h2>
+          <div className="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Safe / Day</p>
+              <p className="text-base font-bold text-emerald-600 dark:text-emerald-400">
+                {summary.base_currency_code} {fmt(alert.safe_daily_limit)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Spent Today</p>
+              <p className={`text-base font-bold ${
+                alert.status === 'danger' ? 'text-red-600 dark:text-red-400' :
+                alert.status === 'warning' ? 'text-amber-600 dark:text-amber-400' :
+                'text-gray-900 dark:text-white'
+              }`}>
+                {summary.base_currency_code} {fmt(alert.today_spent)}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Days Left</p>
+              <p className="text-base font-bold text-gray-900 dark:text-white">{alert.days_remaining}</p>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Per-currency budget allocations */}
       <BudgetAllocationManager tripId={params.id} allocations={summary.by_budget} />

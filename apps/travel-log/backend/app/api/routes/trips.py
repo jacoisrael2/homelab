@@ -6,8 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.session import get_db
 from app.models.trip import Trip
 from app.models.currency import TripCurrencySettings
-from app.schemas.trip import TripCreate, TripUpdate, TripRead, BudgetSummary
-from app.services.currency_service import get_budget_summary
+from app.schemas.trip import TripCreate, TripUpdate, TripRead, BudgetSummary, DailyAlert
+from app.services.currency_service import get_budget_summary, get_daily_alert
 
 router = APIRouter(prefix="/trips", tags=["trips"])
 
@@ -83,6 +83,15 @@ async def budget_summary(trip_id: str, db: AsyncSession = Depends(get_db)):
     """Full budget breakdown: total, by destination, by category, by currency."""
     try:
         return await get_budget_summary(db, trip_id)
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/{trip_id}/daily-alert", response_model=DailyAlert)
+async def daily_alert(trip_id: str, db: AsyncSession = Depends(get_db)):
+    """Daily spending alert: compares today's spend vs safe daily limit."""
+    try:
+        return await get_daily_alert(db, trip_id)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
