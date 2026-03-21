@@ -95,6 +95,26 @@ export interface CurrencyBudget {
   total_in_base: number
 }
 
+export interface Reservation {
+  id: string
+  trip_id: string
+  destination_id?: string
+  type: 'flight' | 'hotel' | 'transport' | 'ticket' | 'other'
+  name: string
+  location?: string
+  address?: string
+  date: string
+  time?: string
+  confirmation_code?: string
+  amount?: number
+  currency_code?: string
+  card_charge_date?: string
+  notes?: string
+  url?: string
+  status: 'BOOKED' | 'PENDING' | 'REQUIRED' | 'CANCELLED'
+  created_at: string
+}
+
 export interface TripBudget {
   trip_id: string
   currency_code: string
