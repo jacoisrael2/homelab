@@ -100,7 +100,7 @@ async def fetch_and_cache_rates(db: AsyncSession, base: str) -> dict[str, float]
             source=source,
             fetched_at=now,
         ).on_conflict_do_update(
-            constraint="uq_rate_pair",
+            index_elements=["base_currency", "target_currency"],
             set_={"rate": rate, "source": source, "fetched_at": now},
         )
         await db.execute(stmt)
@@ -148,9 +148,25 @@ async def get_rate(
     if cached:
         return float(cached.rate)
 
-    # Cache miss or stale: fetch from API
-    rates = await fetch_and_cache_rates(db, effective_base)
-    return float(rates.get(effective_target, 1.0))
+    # Cache miss or stale: fetch from API, fall back to hardcoded approximations
+    FALLBACK_TO_EUR = {
+        "USD": 0.92, "BRL": 0.17, "GBP": 1.17, "JPY": 0.0063,
+        "CHF": 1.07, "CAD": 0.68, "AUD": 0.59, "MXN": 0.047,
+    }
+    try:
+        rates = await fetch_and_cache_rates(db, effective_base)
+        rate = rates.get(effective_target)
+        if rate is not None:
+            return float(rate)
+    except Exception:
+        pass  # fall through to fallback
+
+    # Fallback: base→EUR or EUR→base
+    if effective_target == "EUR" and effective_base in FALLBACK_TO_EUR:
+        return FALLBACK_TO_EUR[effective_base]
+    if effective_base == "EUR" and effective_target in FALLBACK_TO_EUR:
+        return round(1.0 / FALLBACK_TO_EUR[effective_target], 6)
+    return 1.0
 
 
 async def refresh_all_rates(db: AsyncSession) -> dict:
