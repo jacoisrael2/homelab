@@ -11,6 +11,14 @@ class DestinationCreate(BaseModel):
     departure_date: date
     accommodation_name: Optional[str] = None
     accommodation_address: Optional[str] = None
+    accommodation_checkin_date: Optional[date] = None
+    accommodation_checkin_time: Optional[str] = None
+    accommodation_checkout_date: Optional[date] = None
+    accommodation_checkout_time: Optional[str] = None
+    accommodation_confirmation: Optional[str] = None
+    accommodation_url: Optional[str] = None
+    accommodation_price: Optional[float] = None
+    accommodation_currency: Optional[str] = "EUR"
     transport_type: Optional[str] = None
     notes: Optional[str] = None
     latitude: Optional[float] = None
@@ -26,6 +34,14 @@ class DestinationUpdate(BaseModel):
     departure_date: Optional[date] = None
     accommodation_name: Optional[str] = None
     accommodation_address: Optional[str] = None
+    accommodation_checkin_date: Optional[date] = None
+    accommodation_checkin_time: Optional[str] = None
+    accommodation_checkout_date: Optional[date] = None
+    accommodation_checkout_time: Optional[str] = None
+    accommodation_confirmation: Optional[str] = None
+    accommodation_url: Optional[str] = None
+    accommodation_price: Optional[float] = None
+    accommodation_currency: Optional[str] = None
     transport_type: Optional[str] = None
     notes: Optional[str] = None
     latitude: Optional[float] = None
@@ -43,6 +59,14 @@ class DestinationRead(BaseModel):
     departure_date: date
     accommodation_name: Optional[str] = None
     accommodation_address: Optional[str] = None
+    accommodation_checkin_date: Optional[date] = None
+    accommodation_checkin_time: Optional[str] = None
+    accommodation_checkout_date: Optional[date] = None
+    accommodation_checkout_time: Optional[str] = None
+    accommodation_confirmation: Optional[str] = None
+    accommodation_url: Optional[str] = None
+    accommodation_price: Optional[float] = None
+    accommodation_currency: Optional[str] = None
     transport_type: Optional[str] = None
     notes: Optional[str] = None
     latitude: Optional[float] = None

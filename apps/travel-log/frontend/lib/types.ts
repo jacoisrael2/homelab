@@ -28,6 +28,14 @@ export interface Destination {
   departure_date: string
   accommodation_name?: string
   accommodation_address?: string
+  accommodation_checkin_date?: string
+  accommodation_checkin_time?: string
+  accommodation_checkout_date?: string
+  accommodation_checkout_time?: string
+  accommodation_confirmation?: string
+  accommodation_url?: string
+  accommodation_price?: number
+  accommodation_currency?: string
   transport_type?: string
   notes?: string
   latitude?: number

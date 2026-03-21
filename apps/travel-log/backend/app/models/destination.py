@@ -1,6 +1,6 @@
 from datetime import datetime, date
 from typing import Optional, List
-from sqlalchemy import String, Text, Date, Integer, Float, ForeignKey
+from sqlalchemy import String, Text, Date, Integer, Float, Numeric, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
 from app.database.session import Base
@@ -21,6 +21,14 @@ class Destination(Base):
     departure_date: Mapped[date] = mapped_column(Date, nullable=False)
     accommodation_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     accommodation_address: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    accommodation_checkin_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    accommodation_checkin_time: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
+    accommodation_checkout_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    accommodation_checkout_time: Mapped[Optional[str]] = mapped_column(String(10), nullable=True)
+    accommodation_confirmation: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
+    accommodation_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    accommodation_price: Mapped[Optional[float]] = mapped_column(Numeric(15, 2), nullable=True)
+    accommodation_currency: Mapped[Optional[str]] = mapped_column(String(10), nullable=True, default="EUR")
     # How the traveller arrived to this city (flight, train, bus, car, ferry, other)
     transport_type: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
