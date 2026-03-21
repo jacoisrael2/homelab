@@ -9,10 +9,12 @@ from typing import Optional
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.models.budget import TripBudget
 from app.models.currency import Currency, TripCurrencySettings
 from app.models.expense import Expense, ExpenseCategory
 from app.models.destination import Destination
 from app.models.trip import Trip
+from app.schemas.budget import BudgetAllocationSummary
 from app.schemas.trip import BudgetSummary, DestinationBudget, CategoryBudget, CurrencyBudget
 from app.services import exchange_rate_service
 
@@ -146,6 +148,32 @@ async def get_budget_summary(db: AsyncSession, trip_id: str) -> BudgetSummary:
         for row in cur_result.fetchall()
     ]
 
+    # Per-currency budget allocations vs actual spend
+    budget_result = await db.execute(
+        select(
+            TripBudget.currency_code,
+            TripBudget.amount,
+            Currency.symbol,
+        )
+        .join(Currency, Currency.code == TripBudget.currency_code)
+        .where(TripBudget.trip_id == trip_id)
+        .order_by(TripBudget.currency_code)
+    )
+    spent_by_currency = {c.currency_code: c.total_original for c in by_currency}
+    by_budget = [
+        BudgetAllocationSummary(
+            currency_code=row.currency_code,
+            symbol=row.symbol,
+            allocated=float(row.amount),
+            spent=spent_by_currency.get(row.currency_code, 0.0),
+            remaining=float(row.amount) - spent_by_currency.get(row.currency_code, 0.0),
+            percent_spent=round(
+                spent_by_currency.get(row.currency_code, 0.0) / float(row.amount) * 100, 1
+            ) if float(row.amount) > 0 else 0.0,
+        )
+        for row in budget_result.fetchall()
+    ]
+
     total_budget = float(trip.total_budget)
     remaining = total_budget - total_spent
     percent_spent = round((total_spent / total_budget * 100), 1) if total_budget > 0 else 0.0
@@ -161,4 +189,5 @@ async def get_budget_summary(db: AsyncSession, trip_id: str) -> BudgetSummary:
         by_destination=by_destination,
         by_category=by_category,
         by_currency=by_currency,
+        by_budget=by_budget,
     )

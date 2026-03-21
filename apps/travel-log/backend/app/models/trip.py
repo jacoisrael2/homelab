@@ -39,3 +39,6 @@ class Trip(Base):
         "TripCurrencySettings", uselist=False,
         foreign_keys="TripCurrencySettings.trip_id"
     )
+    budgets: Mapped[list] = relationship(
+        "TripBudget", back_populates="trip", cascade="all, delete-orphan"
+    )

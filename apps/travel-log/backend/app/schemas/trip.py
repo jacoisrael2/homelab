@@ -2,6 +2,7 @@ from datetime import date, datetime
 from typing import Optional, List
 from pydantic import BaseModel
 from app.schemas.currency import CurrencyRead
+from app.schemas.budget import BudgetAllocationSummary
 
 
 class TripCreate(BaseModel):
@@ -69,3 +70,4 @@ class BudgetSummary(BaseModel):
     by_destination: List[DestinationBudget]
     by_category: List[CategoryBudget]
     by_currency: List[CurrencyBudget]
+    by_budget: List[BudgetAllocationSummary]
