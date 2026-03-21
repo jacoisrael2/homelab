@@ -77,7 +77,7 @@ export default function TripCard({ trip, spent = 0, onDeleted }: TripCardProps) 
         <button
           onClick={handleDelete}
           disabled={deleting}
-          className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+          className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1"
         >
           <Trash2 size={12} />
           {deleting ? 'Deleting…' : 'Delete'}

@@ -76,7 +76,7 @@ export default function DestinationCard({ destination: dest, onEdit, onDeleted }
       </div>
 
       {/* Actions */}
-      <div className="flex gap-3 mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="flex gap-3 mt-3">
         <button
           onClick={onEdit}
           className="flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400 hover:underline"

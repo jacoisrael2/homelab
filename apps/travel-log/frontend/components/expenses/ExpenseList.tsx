@@ -71,7 +71,7 @@ export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted 
           </div>
 
           {/* Actions */}
-          <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+          <div className="flex gap-1 shrink-0">
             <button onClick={() => onEdit(exp)}
               className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-primary-600">
               <Edit2 size={13} />
