@@ -204,6 +204,39 @@ export interface DailySummary {
   total_by_category: Record<string, number>
 }
 
+export interface PlanVisit {
+  id: string
+  daily_plan_id: string
+  name: string
+  category?: string
+  address?: string
+  latitude?: number
+  longitude?: number
+  visit_order: number
+  estimated_duration_minutes?: number
+  opening_time?: string
+  closing_time?: string
+  ticket_required: boolean
+  ticket_price?: number
+  ticket_currency?: string
+  reservation_id?: string
+  notes?: string
+  created_at: string
+}
+
+export interface DailyPlan {
+  id: string
+  destination_id: string
+  trip_id: string
+  plan_date: string
+  day_number?: number
+  notes?: string
+  transport_note?: string
+  is_travel_day: boolean
+  created_at: string
+  visits: PlanVisit[]
+}
+
 export interface DailyAlert {
   status: 'ok' | 'warning' | 'danger'
   safe_daily_limit: number

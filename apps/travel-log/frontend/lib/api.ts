@@ -2,6 +2,7 @@ import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
   TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
+  DailyPlan, PlanVisit,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -98,6 +99,24 @@ export const updateTripBudget = (tripId: string, currencyCode: string, amount: n
   })
 export const deleteTripBudget = (tripId: string, currencyCode: string) =>
   req<void>(`/trips/${tripId}/budgets/${currencyCode}`, { method: 'DELETE' })
+
+// ── Daily Plans ─────────────────────────────────────────────────────────────
+export const getDailyPlans = (destId: string) =>
+  req<DailyPlan[]>(`/destinations/${destId}/daily-plans`, { cache: 'no-store' })
+export const createDailyPlan = (destId: string, data: Partial<DailyPlan>) =>
+  req<DailyPlan>(`/destinations/${destId}/daily-plans`, { method: 'POST', body: JSON.stringify(data) })
+export const updateDailyPlan = (planId: string, data: Partial<DailyPlan>) =>
+  req<DailyPlan>(`/daily-plans/${planId}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteDailyPlan = (planId: string) =>
+  req<void>(`/daily-plans/${planId}`, { method: 'DELETE' })
+export const addVisit = (planId: string, data: Partial<PlanVisit>) =>
+  req<PlanVisit>(`/daily-plans/${planId}/visits`, { method: 'POST', body: JSON.stringify(data) })
+export const updateVisit = (visitId: string, data: Partial<PlanVisit>) =>
+  req<PlanVisit>(`/visits/${visitId}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteVisit = (visitId: string) =>
+  req<void>(`/visits/${visitId}`, { method: 'DELETE' })
+export const reorderVisits = (planId: string, items: { visit_id: string; new_order: number }[]) =>
+  req<void>(`/daily-plans/${planId}/reorder`, { method: 'POST', body: JSON.stringify(items) })
 
 // ── World Cities / Countries ────────────────────────────────────────────────
 export const getWorldCountries = () =>

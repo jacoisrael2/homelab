@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Trash2, Edit2, Calendar, Activity, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react'
+import Link from 'next/link'
+import { Trash2, Edit2, Calendar, Activity, ChevronDown, ChevronUp, ExternalLink, MapPin } from 'lucide-react'
 import { deleteDestination } from '@/lib/api'
 import { formatDateRange, getStatusColor, getStatusDot } from '@/lib/utils'
 import { cn } from '@/lib/utils'
@@ -13,11 +14,12 @@ const TRANSPORT_ICONS: Record<string, string> = {
 
 interface DestinationCardProps {
   destination: Destination
+  tripId: string
   onEdit: () => void
   onDeleted: () => void
 }
 
-export default function DestinationCard({ destination: dest, onEdit, onDeleted }: DestinationCardProps) {
+export default function DestinationCard({ destination: dest, tripId, onEdit, onDeleted }: DestinationCardProps) {
   const [deleting, setDeleting] = useState(false)
   const [expanded, setExpanded] = useState(false)
 
@@ -86,8 +88,12 @@ export default function DestinationCard({ destination: dest, onEdit, onDeleted }
         {/* Actions */}
         <div className="flex items-center justify-between mt-3">
           <div className="flex gap-3">
-            <button onClick={onEdit}
+            <Link href={`/trips/${tripId}/destinations/${dest.id}`}
               className="flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400 hover:underline">
+              <MapPin size={11} /> Plans
+            </Link>
+            <button onClick={onEdit}
+              className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:underline">
               <Edit2 size={11} /> Edit
             </button>
             <button onClick={handleDelete} disabled={deleting}

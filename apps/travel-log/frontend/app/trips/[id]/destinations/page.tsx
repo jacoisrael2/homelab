@@ -74,6 +74,7 @@ export default function DestinationsPage({ params }: { params: { id: string } })
             <DestinationCard
               key={dest.id}
               destination={dest}
+              tripId={tripId}
               onEdit={() => setEditing(dest)}
               onDeleted={load}
             />
