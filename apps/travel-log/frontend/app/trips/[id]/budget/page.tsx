@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { getTrip, getBudgetSummary, getDailySummaries, getExchangeRates } from '@/lib/api'
 import BudgetChart from '@/components/expenses/BudgetChart'
+import BudgetAllocationManager from '@/components/budget/BudgetAllocationManager'
 import { progressColor } from '@/lib/utils'
 
 export default async function BudgetPage({ params }: { params: { id: string } }) {
@@ -54,6 +55,9 @@ export default async function BudgetPage({ params }: { params: { id: string } })
           <div className={`h-full rounded-full ${progressColor(pct)}`} style={{ width: `${pct}%` }} />
         </div>
       </div>
+
+      {/* Per-currency budget allocations */}
+      <BudgetAllocationManager tripId={params.id} allocations={summary.by_budget} />
 
       {/* Charts */}
       <BudgetChart summary={summary} dailySummaries={daily} />

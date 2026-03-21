@@ -1,6 +1,7 @@
 import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
+  TripBudget,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -72,6 +73,19 @@ export const deleteExpense = (id: string) =>
   req<void>(`/expenses/${id}`, { method: 'DELETE' })
 export const getExpenseCategories = () =>
   req<ExpenseCategory[]>('/expense-categories', { cache: 'force-cache' })
+
+// ── Trip Budgets ────────────────────────────────────────────────────────────
+export const getTripBudgets = (tripId: string) =>
+  req<TripBudget[]>(`/trips/${tripId}/budgets`, { cache: 'no-store' })
+export const createTripBudget = (tripId: string, data: { currency_code: string; amount: number }) =>
+  req<TripBudget>(`/trips/${tripId}/budgets`, { method: 'POST', body: JSON.stringify(data) })
+export const updateTripBudget = (tripId: string, currencyCode: string, amount: number) =>
+  req<TripBudget>(`/trips/${tripId}/budgets/${currencyCode}`, {
+    method: 'PUT',
+    body: JSON.stringify({ amount }),
+  })
+export const deleteTripBudget = (tripId: string, currencyCode: string) =>
+  req<void>(`/trips/${tripId}/budgets/${currencyCode}`, { method: 'DELETE' })
 
 // ── Currencies ─────────────────────────────────────────────────────────────
 export const getCurrencies = () =>

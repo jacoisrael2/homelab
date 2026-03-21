@@ -95,6 +95,22 @@ export interface CurrencyBudget {
   total_in_base: number
 }
 
+export interface TripBudget {
+  trip_id: string
+  currency_code: string
+  amount: number
+  created_at: string
+}
+
+export interface BudgetAllocationSummary {
+  currency_code: string
+  symbol: string
+  allocated: number
+  spent: number
+  remaining: number
+  percent_spent: number
+}
+
 export interface BudgetSummary {
   trip_id: string
   trip_name: string
@@ -106,6 +122,7 @@ export interface BudgetSummary {
   by_destination: DestinationBudget[]
   by_category: CategoryBudget[]
   by_currency: CurrencyBudget[]
+  by_budget: BudgetAllocationSummary[]
 }
 
 export interface ExchangeRate {
