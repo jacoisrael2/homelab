@@ -83,8 +83,8 @@ export default function DestinationForm({ tripId, destination, onSaved, onCancel
         notes:                 form.notes                 || undefined,
         status:                form.status,
         sort_order:            Number(form.sort_order),
-        latitude:              form.latitude,
-        longitude:             form.longitude,
+        latitude:              form.latitude  ?? undefined,
+        longitude:             form.longitude ?? undefined,
       }
       if (destination) {
         await updateDestination(destination.id, payload)
