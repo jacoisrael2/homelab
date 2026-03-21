@@ -17,13 +17,14 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # Download world data at build time (pods have no internet access).
-# countries.json  → iso2, name, emoji per country
-# cities.json     → city name, country_code, latitude, longitude
-# Falls back to empty arrays so the app still starts if the download fails.
+# countries.json        → iso2, name, emoji per country  (~700 KB)
+# countries+cities.json → country name + city name list  (~4 MB, no LFS)
+# cities.json is stored in Git LFS so it cannot be fetched via raw URLs.
+# Lat/lng will be null until a non-LFS cities source is added.
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && BASE="https://raw.githubusercontent.com/dr5hn/countries-states-cities-database/master/json" \
-    && curl -fsSL "${BASE}/countries.json" -o /countries.json || echo "[]" > /countries.json \
-    && curl -fsSL "${BASE}/cities.json"    -o /cities.json    || echo "[]" > /cities.json \
+    && curl -fsSL "${BASE}/countries.json"          -o /countries.json          || echo "[]" > /countries.json \
+    && curl -fsSL "${BASE}/countries+cities.json"   -o /countries_cities.json   || echo "[]" > /countries_cities.json \
     && apt-get purge -y curl && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
 
@@ -44,8 +45,8 @@ COPY --chown=app:app . .
 
 # Copy world data downloaded at build time
 RUN mkdir -p app/data
-COPY --from=deps --chown=app:app /countries.json app/data/countries.json
-COPY --from=deps --chown=app:app /cities.json    app/data/cities.json
+COPY --from=deps --chown=app:app /countries.json         app/data/countries.json
+COPY --from=deps --chown=app:app /countries_cities.json  app/data/countries_cities.json
 
 # Make startup script executable
 RUN chmod +x init.sh
