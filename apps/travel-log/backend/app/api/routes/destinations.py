@@ -29,7 +29,7 @@ async def create_destination(
     dest = Destination(id=str(uuid.uuid4()), trip_id=trip_id, **body.model_dump())
     db.add(dest)
     await db.flush()
-    await db.expire(dest)
+    db.expire(dest)
     result = await db.execute(
         select(Destination)
         .where(Destination.id == dest.id)
@@ -64,7 +64,7 @@ async def update_destination(
         setattr(dest, field, value)
 
     await db.flush()
-    await db.expire(dest)
+    db.expire(dest)
     result = await db.execute(
         select(Destination)
         .where(Destination.id == dest.id)
