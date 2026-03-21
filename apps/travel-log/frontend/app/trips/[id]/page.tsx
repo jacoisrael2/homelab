@@ -4,6 +4,7 @@ import { getTrip, getDestinations, getBudgetSummary, getReservations, getDailyAl
 import { formatDateRange, getStatusColor, progressColor } from '@/lib/utils'
 import { ArrowLeft, MapPin, Wallet, Calendar, PlusCircle, Ticket } from 'lucide-react'
 import DailyAlertBanner from '@/components/budget/DailyAlertBanner'
+import TripChatWidget from '@/components/ai/TripChatWidget'
 
 export default async function TripDetailPage({ params }: { params: { id: string } }) {
   let trip, destinations, summary, reservations, alert
@@ -133,5 +134,7 @@ export default async function TripDetailPage({ params }: { params: { id: string 
         )}
       </div>
     </div>
+
+    <TripChatWidget tripId={params.id} tripName={trip.name} />
   )
 }

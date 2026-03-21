@@ -7,6 +7,7 @@ import { getDestinations, getDailyPlans, createDailyPlan } from '@/lib/api'
 import { formatDateRange } from '@/lib/utils'
 import type { Destination, DailyPlan } from '@/lib/types'
 import DayPlanCard from '@/components/daily-plans/DayPlanCard'
+import SpiritualGuideCard from '@/components/ai/SpiritualGuideCard'
 
 interface Props {
   params: { id: string; dest_id: string }
@@ -208,6 +209,11 @@ export default function DestinationDetailPage({ params }: Props) {
       {/* Tab content */}
       {tab === 'overview' && (
         <div className="space-y-4">
+          <SpiritualGuideCard
+            destId={destId}
+            cityName={dest.city}
+            cachedGuide={dest.spiritual_guide}
+          />
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               { label: 'Stay duration', value: `${stayDays} days` },

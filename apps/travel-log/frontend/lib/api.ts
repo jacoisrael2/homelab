@@ -2,7 +2,7 @@ import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
   TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
-  DailyPlan, PlanVisit,
+  DailyPlan, PlanVisit, OptimizeResponse, SpiritualGuideResponse, ChatResponse,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -117,6 +117,14 @@ export const deleteVisit = (visitId: string) =>
   req<void>(`/visits/${visitId}`, { method: 'DELETE' })
 export const reorderVisits = (planId: string, items: { visit_id: string; new_order: number }[]) =>
   req<void>(`/daily-plans/${planId}/reorder`, { method: 'POST', body: JSON.stringify(items) })
+
+// ── AI ──────────────────────────────────────────────────────────────────────
+export const optimizeDay = (planId: string) =>
+  req<OptimizeResponse>(`/ai/optimize-day/${planId}`, { method: 'POST' })
+export const getSpiritualGuide = (destId: string, forceRefresh = false) =>
+  req<SpiritualGuideResponse>(`/ai/spiritual-guide/${destId}${forceRefresh ? '?force_refresh=true' : ''}`, { method: 'POST' })
+export const tripChat = (tripId: string, message: string) =>
+  req<ChatResponse>(`/ai/chat/${tripId}`, { method: 'POST', body: JSON.stringify({ message }) })
 
 // ── World Cities / Countries ────────────────────────────────────────────────
 export const getWorldCountries = () =>

@@ -1,0 +1,140 @@
+'use client'
+
+import { useState } from 'react'
+import { Sparkles, AlertTriangle, Check, X } from 'lucide-react'
+import { optimizeDay, reorderVisits } from '@/lib/api'
+import type { DailyPlan, OptimizeResponse, OptimizedVisit } from '@/lib/types'
+
+interface Props {
+  plan: DailyPlan
+  onApplied: (reorderedVisitIds: { visit_id: string; new_order: number }[], spiritualIntention: string) => void
+}
+
+export default function OptimizeDayButton({ plan, onApplied }: Props) {
+  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState<OptimizeResponse | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [applying, setApplying] = useState(false)
+
+  const handleOptimize = async () => {
+    setLoading(true)
+    setError(null)
+    setResult(null)
+    try {
+      const res = await optimizeDay(plan.id)
+      setResult(res)
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : 'Failed to optimize'
+      if (msg.includes('not configured')) {
+        setError('AI not configured — contact admin to set up API key.')
+      } else {
+        setError(msg)
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleApply = async () => {
+    if (!result) return
+    setApplying(true)
+    try {
+      const reorderPayload = result.optimized_order.map((item, idx) => ({
+        visit_id: item.visit_id,
+        new_order: idx + 1,
+      }))
+      await reorderVisits(plan.id, reorderPayload)
+      onApplied(reorderPayload, result.spiritual_intention)
+      setResult(null)
+    } catch {
+      alert('Failed to apply order')
+    } finally {
+      setApplying(false)
+    }
+  }
+
+  const visitById = Object.fromEntries(plan.visits.map(v => [v.id, v]))
+
+  return (
+    <div>
+      {!result && !loading && (
+        <button
+          onClick={handleOptimize}
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-violet-700 dark:text-violet-400 border border-violet-200 dark:border-violet-800 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-colors"
+        >
+          <Sparkles size={13} /> Optimize Day
+        </button>
+      )}
+
+      {loading && (
+        <div className="flex items-center gap-2 text-xs text-violet-600 dark:text-violet-400 animate-pulse">
+          <Sparkles size={13} className="animate-spin" />
+          Claude is planning your day...
+        </div>
+      )}
+
+      {error && (
+        <div className="flex items-center gap-1.5 text-xs text-red-500">
+          <AlertTriangle size={12} /> {error}
+          <button onClick={() => setError(null)} className="ml-1 text-gray-400 hover:text-gray-600"><X size={10} /></button>
+        </div>
+      )}
+
+      {result && (
+        <div className="mt-3 rounded-lg border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-900/10 p-3 space-y-3">
+          {/* Spiritual intention */}
+          <p className="text-xs text-violet-700 dark:text-violet-300 italic">
+            🙏 {result.spiritual_intention}
+          </p>
+
+          {/* Summary */}
+          <p className="text-xs text-gray-600 dark:text-gray-400">{result.summary}</p>
+
+          {/* Warnings */}
+          {result.warnings.length > 0 && (
+            <div className="space-y-1">
+              {result.warnings.map((w, i) => (
+                <div key={i} className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
+                  <AlertTriangle size={11} className="mt-0.5 shrink-0" /> {w}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Optimized order preview */}
+          <div className="space-y-1">
+            <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Suggested order:</p>
+            {result.optimized_order.map((item: OptimizedVisit, idx) => {
+              const visit = visitById[item.visit_id]
+              return (
+                <div key={item.visit_id} className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300">
+                  <span className="w-5 h-5 rounded-full bg-violet-200 dark:bg-violet-800 flex items-center justify-center text-xs font-bold text-violet-700 dark:text-violet-300 shrink-0">
+                    {idx + 1}
+                  </span>
+                  <span className="font-medium">{visit?.name ?? item.visit_id}</span>
+                  <span className="text-gray-400">{item.suggested_time}</span>
+                  {item.travel_time_from_previous && (
+                    <span className="text-gray-400 text-xs">({item.travel_time_from_previous})</span>
+                  )}
+                </div>
+              )
+            })}
+            <p className="text-xs text-gray-400">Total walking: {result.total_walking_time}</p>
+          </div>
+
+          {/* Actions */}
+          <div className="flex gap-2">
+            <button onClick={handleApply} disabled={applying}
+              className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium bg-violet-600 text-white rounded-lg hover:bg-violet-700 disabled:opacity-50">
+              <Check size={11} /> {applying ? 'Applying…' : 'Apply AI order'}
+            </button>
+            <button onClick={() => setResult(null)}
+              className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-500 hover:text-gray-700 dark:hover:text-gray-200">
+              <X size={11} /> Keep manual order
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

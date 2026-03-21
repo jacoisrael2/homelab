@@ -6,6 +6,7 @@ import { updateDailyPlan, deleteDailyPlan, reorderVisits } from '@/lib/api'
 import type { DailyPlan, PlanVisit } from '@/lib/types'
 import VisitCard from './VisitCard'
 import AddVisitForm from './AddVisitForm'
+import OptimizeDayButton from '@/components/ai/OptimizeDayButton'
 
 interface Props {
   plan: DailyPlan
@@ -29,6 +30,7 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
   const [notes, setNotes] = useState(plan.notes ?? '')
   const [transportNote, setTransportNote] = useState(plan.transport_note ?? '')
   const [isTravelDay, setIsTravelDay] = useState(plan.is_travel_day)
+  const [spiritualIntention, setSpiritualIntention] = useState<string | null>(null)
 
   const handleToggleTravelDay = async () => {
     const next = !isTravelDay
@@ -137,6 +139,27 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
               🚆 Travel day — remember to check out and pack time for transport to the next city.
             </div>
           )}
+
+          {/* Spiritual intention from AI */}
+          {spiritualIntention && (
+            <p className="text-xs text-violet-700 dark:text-violet-300 italic">🙏 {spiritualIntention}</p>
+          )}
+
+          {/* AI + Settings row */}
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <OptimizeDayButton
+              plan={{ ...plan, visits }}
+              onApplied={(reordered, intention) => {
+                const ordered = [...visits].sort((a, b) => {
+                  const ai = reordered.find(r => r.visit_id === a.id)
+                  const bi = reordered.find(r => r.visit_id === b.id)
+                  return (ai?.new_order ?? 99) - (bi?.new_order ?? 99)
+                }).map((v, i) => ({ ...v, visit_order: i + 1 }))
+                setVisits(ordered)
+                setSpiritualIntention(intention)
+              }}
+            />
+          </div>
 
           {/* Settings row */}
           <div className="flex items-center justify-between flex-wrap gap-2">

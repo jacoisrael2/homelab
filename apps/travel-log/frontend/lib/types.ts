@@ -42,6 +42,7 @@ export interface Destination {
   longitude?: number
   status: 'upcoming' | 'current' | 'completed'
   sort_order: number
+  spiritual_guide?: string
   activities?: Activity[]
   created_at: string
 }
@@ -202,6 +203,30 @@ export interface DailySummary {
   expense_date: string
   total_in_base: number
   total_by_category: Record<string, number>
+}
+
+export interface OptimizedVisit {
+  visit_id: string
+  suggested_time: string
+  travel_time_from_previous: string
+  notes: string
+}
+
+export interface OptimizeResponse {
+  optimized_order: OptimizedVisit[]
+  total_walking_time: string
+  warnings: string[]
+  spiritual_intention: string
+  summary: string
+}
+
+export interface SpiritualGuideResponse {
+  content: string
+  cached: boolean
+}
+
+export interface ChatResponse {
+  reply: string
 }
 
 export interface PlanVisit {
