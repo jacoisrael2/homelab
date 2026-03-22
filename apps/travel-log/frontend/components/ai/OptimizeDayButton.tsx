@@ -39,10 +39,15 @@ export default function OptimizeDayButton({ plan, onApplied }: Props) {
     if (!result) return
     setApplying(true)
     try {
-      const reorderPayload = result.optimized_order.map((item, idx) => ({
-        visit_id: item.visit_id,
-        new_order: idx + 1,
-      }))
+      const sortedVisits = [...plan.visits].sort((a, b) => a.visit_order - b.visit_order)
+      const reorderPayload = result.optimized_order.map((item, idx) => {
+        // AI may return real UUID or positional number ("1", "2", ...)
+        const isUUID = item.visit_id.includes('-')
+        const visit = isUUID
+          ? plan.visits.find(v => v.id === item.visit_id)
+          : sortedVisits[parseInt(item.visit_id, 10) - 1]
+        return { visit_id: visit?.id ?? item.visit_id, new_order: idx + 1 }
+      }).filter(item => item.visit_id && item.visit_id.includes('-'))
       await reorderVisits(plan.id, reorderPayload)
       onApplied(reorderPayload, result.spiritual_intention)
       setResult(null)

@@ -88,7 +88,7 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
             reservations[r.id] = r
 
     visits_text = ""
-    for v in sorted(plan.visits, key=lambda x: x.visit_order):
+    for i, v in enumerate(sorted(plan.visits, key=lambda x: x.visit_order)):
         r = reservations.get(v.reservation_id or "")
         fixed_time = f" [FIXED reservation at {r.time}]" if r and r.time else ""
         hours = ""
@@ -100,7 +100,7 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
             else (" [ticket required]" if v.ticket_required else "")
         )
         dur = f" ~{v.estimated_duration_minutes}min" if v.estimated_duration_minutes else ""
-        visits_text += f"  {v.visit_order}. [{v.category or 'other'}] {v.name}{hours}{dur}{ticket}{fixed_time}\n"
+        visits_text += f"  {i+1}. [id:{v.id}] [{v.category or 'other'}] {v.name}{hours}{dur}{ticket}{fixed_time}\n"
         if v.address:
             visits_text += f"     Address: {v.address}\n"
 

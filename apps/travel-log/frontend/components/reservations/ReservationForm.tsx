@@ -46,6 +46,9 @@ export default function ReservationForm({ tripId, destinations, reservation, onS
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm(prev => ({ ...prev, [key]: e.target.value }))
 
+  const clean = (v: string | undefined) =>
+    (!v || v.trim() === '') ? null : v.trim()
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
@@ -54,18 +57,18 @@ export default function ReservationForm({ tripId, destinations, reservation, onS
       const payload: Partial<Reservation> = {
         type:              form.type as Reservation['type'],
         name:              form.name,
-        location:          form.location || undefined,
-        address:           form.address || undefined,
+        location:          clean(form.location),
+        address:           clean(form.address),
         date:              form.date,
-        time:              form.time || undefined,
-        confirmation_code: form.confirmation_code || undefined,
-        amount:            form.amount ? parseFloat(form.amount) : undefined,
-        currency_code:     form.currency_code || undefined,
-        card_charge_date:  form.card_charge_date || undefined,
-        notes:             form.notes || undefined,
-        url:               form.url || undefined,
+        time:              clean(form.time),
+        confirmation_code: clean(form.confirmation_code),
+        amount:            form.amount ? parseFloat(form.amount) : null,
+        currency_code:     clean(form.currency_code) ?? 'EUR',
+        card_charge_date:  clean(form.card_charge_date),
+        notes:             clean(form.notes),
+        url:               clean(form.url),
         status:            form.status as Reservation['status'],
-        destination_id:    form.destination_id || undefined,
+        destination_id:    clean(form.destination_id),
       }
       if (reservation) {
         await updateReservation(reservation.id, payload)
