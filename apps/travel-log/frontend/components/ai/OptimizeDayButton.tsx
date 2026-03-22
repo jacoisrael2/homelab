@@ -10,6 +10,25 @@ interface Props {
   onApplied: (reorderedVisitIds: { visit_id: string; new_order: number }[], spiritualIntention: string) => void
 }
 
+const TRAVEL_ICONS: Record<string, string> = {
+  walking: '🚶',
+  bus: '🚌',
+  metro: '🚇',
+  tram: '🚋',
+  taxi: '🚕',
+}
+
+function travelIcon(mode?: string): string {
+  return TRAVEL_ICONS[mode ?? ''] ?? '🚶'
+}
+
+function travelLabel(item: OptimizedVisit): string {
+  const leg = item.travel_from_previous ?? item.travel_time_from_previous ?? ''
+  if (!leg) return ''
+  const icon = travelIcon(item.travel_mode)
+  return `${icon} ${leg}`
+}
+
 export default function OptimizeDayButton({ plan, onApplied }: Props) {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<OptimizeResponse | null>(null)
@@ -41,13 +60,14 @@ export default function OptimizeDayButton({ plan, onApplied }: Props) {
     try {
       const sortedVisits = [...plan.visits].sort((a, b) => a.visit_order - b.visit_order)
       const reorderPayload = result.optimized_order.map((item, idx) => {
-        // AI may return real UUID or positional number ("1", "2", ...)
         const isUUID = item.visit_id.includes('-')
         const visit = isUUID
           ? plan.visits.find(v => v.id === item.visit_id)
           : sortedVisits[parseInt(item.visit_id, 10) - 1]
         return { visit_id: visit?.id ?? item.visit_id, new_order: idx + 1 }
-      }).filter(item => item.visit_id && item.visit_id.includes('-'))
+      }).filter((item): item is { visit_id: string; new_order: number } =>
+        typeof item.visit_id === 'string' && item.visit_id.includes('-')
+      )
       await reorderVisits(plan.id, reorderPayload)
       onApplied(reorderPayload, result.spiritual_intention)
       setResult(null)
@@ -74,7 +94,7 @@ export default function OptimizeDayButton({ plan, onApplied }: Props) {
       {loading && (
         <div className="flex items-center gap-2 text-xs text-violet-600 dark:text-violet-400 animate-pulse">
           <Sparkles size={13} className="animate-spin" />
-          Claude is planning your day...
+          GPT-4o is planning your day...
         </div>
       )}
 
@@ -97,7 +117,7 @@ export default function OptimizeDayButton({ plan, onApplied }: Props) {
 
           {/* Warnings */}
           {result.warnings.length > 0 && (
-            <div className="space-y-1">
+            <div className="rounded-md bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 px-2.5 py-2 space-y-1">
               {result.warnings.map((w, i) => (
                 <div key={i} className="flex items-start gap-1.5 text-xs text-amber-700 dark:text-amber-400">
                   <AlertTriangle size={11} className="mt-0.5 shrink-0" /> {w}
@@ -106,25 +126,66 @@ export default function OptimizeDayButton({ plan, onApplied }: Props) {
             </div>
           )}
 
-          {/* Optimized order preview */}
-          <div className="space-y-1">
-            <p className="text-xs font-medium text-gray-600 dark:text-gray-400">Suggested order:</p>
+          {/* Route timeline */}
+          <div className="space-y-0">
+            <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">Suggested route:</p>
+
+            {/* Hotel departure */}
+            {result.hotel_departure_time && (
+              <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 pb-1">
+                <span className="text-base">🏨</span>
+                <span>Leave hotel at <span className="font-semibold text-gray-700 dark:text-gray-300">{result.hotel_departure_time}</span></span>
+              </div>
+            )}
+
             {result.optimized_order.map((item: OptimizedVisit, idx) => {
               const visit = visitById[item.visit_id]
+              const name = visit?.name ?? item.name ?? item.visit_id
+              const arrival = item.suggested_arrival ?? item.suggested_time
+              const departure = item.suggested_departure
+              const leg = travelLabel(item)
+
               return (
-                <div key={item.visit_id} className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300">
-                  <span className="w-5 h-5 rounded-full bg-violet-200 dark:bg-violet-800 flex items-center justify-center text-xs font-bold text-violet-700 dark:text-violet-300 shrink-0">
-                    {idx + 1}
-                  </span>
-                  <span className="font-medium">{visit?.name ?? item.visit_id}</span>
-                  <span className="text-gray-400">{item.suggested_time}</span>
-                  {item.travel_time_from_previous && (
-                    <span className="text-gray-400 text-xs">({item.travel_time_from_previous})</span>
+                <div key={item.visit_id}>
+                  {/* Travel leg connector */}
+                  {(idx > 0 || result.hotel_departure_time) && leg && (
+                    <div className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500 py-1 pl-1">
+                      <span className="w-px h-3 bg-gray-300 dark:bg-gray-700 mx-1.5" />
+                      {leg}
+                    </div>
                   )}
+
+                  {/* Visit card */}
+                  <div className="flex items-start gap-2 py-1">
+                    <span className="w-5 h-5 rounded-full bg-violet-200 dark:bg-violet-800 flex items-center justify-center text-xs font-bold text-violet-700 dark:text-violet-300 shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="text-xs font-medium text-gray-800 dark:text-gray-200">{name}</span>
+                        {item.neighborhood && (
+                          <span className="text-xs text-gray-400 dark:text-gray-500 italic">{item.neighborhood}</span>
+                        )}
+                      </div>
+                      {(arrival || departure) && (
+                        <p className="text-xs text-violet-600 dark:text-violet-400 mt-0.5">
+                          ⏰ {arrival}{departure ? ` → ${departure}` : ''}
+                        </p>
+                      )}
+                      {item.notes && (
+                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 italic">{item.notes}</p>
+                      )}
+                    </div>
+                  </div>
                 </div>
               )
             })}
-            <p className="text-xs text-gray-400">Total walking: {result.total_walking_time}</p>
+
+            {/* Totals */}
+            <div className="flex gap-3 pt-1 text-xs text-gray-400 dark:text-gray-500 border-t border-gray-200 dark:border-gray-800 mt-1">
+              <span>🚶 {result.total_walking_time}</span>
+              {result.total_route_distance && <span>📍 {result.total_route_distance}</span>}
+            </div>
           </div>
 
           {/* Actions */}

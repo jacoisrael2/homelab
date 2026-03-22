@@ -207,13 +207,22 @@ export interface DailySummary {
 
 export interface OptimizedVisit {
   visit_id: string
-  suggested_time: string
-  travel_time_from_previous: string
-  notes: string
+  name?: string
+  suggested_arrival?: string
+  suggested_departure?: string
+  travel_from_previous?: string
+  travel_mode?: string
+  neighborhood?: string
+  notes?: string
+  // backward compat
+  suggested_time?: string
+  travel_time_from_previous?: string
 }
 
 export interface OptimizeResponse {
+  hotel_departure_time?: string
   optimized_order: OptimizedVisit[]
+  total_route_distance?: string
   total_walking_time: string
   warnings: string[]
   spiritual_intention: string

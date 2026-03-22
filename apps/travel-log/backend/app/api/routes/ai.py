@@ -55,7 +55,9 @@ async def call_openai(system: str, user: str, max_tokens: int = 1500) -> str:
 # ── Route Optimizer ──────────────────────────────────────────────────────────
 
 class OptimizeResponse(BaseModel):
+    hotel_departure_time: str = ""
     optimized_order: list[dict]
+    total_route_distance: str = ""
     total_walking_time: str
     warnings: list[str]
     spiritual_intention: str
@@ -78,6 +80,20 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
     )
     dest = dest_result.scalar_one_or_none()
 
+    # Find next destination (for travel day context)
+    next_dest = None
+    if plan.is_travel_day and dest:
+        next_result = await db.execute(
+            select(Destination)
+            .where(
+                Destination.trip_id == plan.trip_id,
+                Destination.sort_order > dest.sort_order,
+            )
+            .order_by(Destination.sort_order)
+            .limit(1)
+        )
+        next_dest = next_result.scalar_one_or_none()
+
     reservation_ids = [v.reservation_id for v in plan.visits if v.reservation_id]
     reservations: dict[str, Reservation] = {}
     if reservation_ids:
@@ -90,7 +106,7 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
     visits_text = ""
     for i, v in enumerate(sorted(plan.visits, key=lambda x: x.visit_order)):
         r = reservations.get(v.reservation_id or "")
-        fixed_time = f" [FIXED reservation at {r.time}]" if r and r.time else ""
+        fixed_time = f" [FIXED at {r.time}]" if r and r.time else ""
         hours = ""
         if v.opening_time or v.closing_time:
             hours = f" (open {v.opening_time or '?'}–{v.closing_time or '?'})"
@@ -108,57 +124,76 @@ async def optimize_day(plan_id: str, db: AsyncSession = Depends(get_db)):
     country = dest.country if dest else ""
     hotel = (dest.accommodation_name or "hotel") if dest else "hotel"
     hotel_address = (dest.accommodation_address or "") if dest else ""
+    checkin_time = (dest.accommodation_checkin_time or "") if dest else ""
+    checkout_time = (dest.accommodation_checkout_time or "") if dest else ""
 
-    travel_day_note = ""
-    if plan.is_travel_day and plan.transport_note:
-        travel_day_note = f"\n⚠️ TRAVEL DAY — they must leave by: {plan.transport_note}. Account for checkout and travel time.\n"
-    elif plan.is_travel_day:
-        travel_day_note = "\n⚠️ TRAVEL DAY — schedule all activities to finish before early afternoon to allow checkout and travel.\n"
+    # Day-type context block
+    day_context = ""
+    if plan.day_number == 1 and checkin_time:
+        day_context = f"\n⚠️ FIRST DAY — check-in at {checkin_time}. First visits start AFTER check-in.\n"
+    if plan.is_travel_day:
+        if checkout_time:
+            day_context += f"\n⚠️ TRAVEL DAY — check-out at {checkout_time}. All visits must finish BEFORE check-out.\n"
+        else:
+            day_context += "\n⚠️ TRAVEL DAY — finish all visits before early afternoon to allow check-out and travel.\n"
+        if plan.transport_note:
+            day_context += f"Transport: {plan.transport_note}\n"
+        if next_dest:
+            day_context += f"Next destination: {next_dest.city}, {next_dest.country}\n"
+        day_context += "Route ends at transport station, NOT back at hotel.\n"
 
     system_prompt = (
         f"You are a travel route optimizer for a Catholic pilgrimage couple visiting {city}, {country}. "
         "Return ONLY valid JSON with no markdown fences or explanation."
     )
 
-    user_prompt = f"""Hotel: {hotel}{(' at ' + hotel_address) if hotel_address else ''}
-Date: {plan.plan_date} (Day {plan.day_number or '?'} of stay in {city}){travel_day_note}
+    user_prompt = f"""Starting point: {hotel}
+Hotel address: {hotel_address or '(unknown)'}
+Date: {plan.plan_date} — Day {plan.day_number or '?'} in {city}, {country}{day_context}
 
 Visits planned:
 {visits_text if visits_text else '  (no visits yet)'}
 
 PRIORITY RULES:
-1. Catholic churches and basilicas → visit FIRST (morning Mass when possible — usually 07:00-09:00)
-2. Museums and monuments → midday
-3. Restaurants → midday break ~13:00
-4. Tourist attractions → afternoon
-5. Travel day: finish all activities before departure
+1. Catholic churches and basilicas → FIRST (morning Mass 07:00-09:00 if possible)
+2. Museums and monuments → midday (book timed entries if ticket required)
+3. Restaurants → lunch break around 13:00
+4. Tourist attractions and viewpoints → afternoon
+5. Travel day: ALL visits done before check-out time
 
-OPTIMIZATION RULES:
-- Start from hotel address
-- Group visits by neighborhood/proximity
-- Respect opening hours strictly
-- Fixed reservation times cannot be moved
-- Suggest realistic walk times (average 15 min/km in a city)
-- Flag any visit that seems impossible given time constraints
-- End near hotel (or train/bus station if travel day)
+ROUTING RULES:
+- ALL routes start from the hotel address above
+- Group visits by geographic proximity / neighborhood
+- Minimize backtracking — cluster by area
+- Walking: ~15 min/km; prefer routes under 20 min on foot
+- Use public transport (bus/metro/tram) for distances over 1.5 km
+- Respect opening hours strictly — flag any impossible timing
+- Fixed reservation times are immovable
+- End near hotel (unless travel day: end at transport station)
 
-Return ONLY valid JSON:
+Return ONLY valid JSON matching this exact schema:
 {{
+  "hotel_departure_time": "HH:MM",
   "optimized_order": [
     {{
-      "visit_id": "string",
-      "suggested_time": "HH:MM",
-      "travel_time_from_previous": "string (e.g. '12 min walk')",
-      "notes": "string (optional tip)"
+      "visit_id": "exact UUID from the [id:...] tags above",
+      "name": "visit name",
+      "suggested_arrival": "HH:MM",
+      "suggested_departure": "HH:MM",
+      "travel_from_previous": "e.g. '15 min walk' or '30 min tram'",
+      "travel_mode": "walking | bus | metro | tram | taxi",
+      "neighborhood": "district or area name",
+      "notes": "optional practical tip"
     }}
   ],
-  "total_walking_time": "string",
-  "warnings": ["string"],
-  "spiritual_intention": "string (one sentence for the day)",
-  "summary": "string (2-3 sentences overview)"
+  "total_route_distance": "e.g. '8.5 km'",
+  "total_walking_time": "e.g. '1h 45min'",
+  "warnings": ["string — only if a visit has impossible timing or constraint"],
+  "spiritual_intention": "one sentence spiritual intention for the day",
+  "summary": "2-3 sentences overview of the day"
 }}"""
 
-    raw = await call_openai(system_prompt, user_prompt, max_tokens=1500)
+    raw = await call_openai(system_prompt, user_prompt, max_tokens=2000)
 
     text = raw.strip()
     if text.startswith("```"):
