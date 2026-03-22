@@ -93,6 +93,7 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
         ...form,
         amount,
         amount_in_base: amount,
+        status: form.status as 'pending' | 'charged' | 'cancelled',
         due_date: form.due_date || undefined,
         destination: form.destination || undefined,
         confirmation_code: form.confirmation_code || undefined,
