@@ -46,8 +46,8 @@ export default function ReservationForm({ tripId, destinations, reservation, onS
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm(prev => ({ ...prev, [key]: e.target.value }))
 
-  const clean = (v: string | undefined) =>
-    (!v || v.trim() === '') ? null : v.trim()
+  const clean = (v: string | undefined): string | undefined =>
+    (!v || v.trim() === '') ? undefined : v.trim()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -62,7 +62,7 @@ export default function ReservationForm({ tripId, destinations, reservation, onS
         date:              form.date,
         time:              clean(form.time),
         confirmation_code: clean(form.confirmation_code),
-        amount:            form.amount ? parseFloat(form.amount) : null,
+        amount:            form.amount ? parseFloat(form.amount) : undefined,
         currency_code:     clean(form.currency_code) ?? 'EUR',
         card_charge_date:  clean(form.card_charge_date),
         notes:             clean(form.notes),

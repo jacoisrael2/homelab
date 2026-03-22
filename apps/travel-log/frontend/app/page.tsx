@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { getTrips } from '@/lib/api'
-import { formatDateRange } from '@/lib/utils'
 import { PlusCircle, Map, Wallet, Calendar } from 'lucide-react'
 import type { Trip } from '@/lib/types'
+import DashboardTripList from '@/components/trips/DashboardTripList'
 
 async function getData() {
   try {
@@ -110,28 +110,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            {recent.map(trip => (
-              <Link
-                key={trip.id}
-                href={`/trips/${trip.id}`}
-                className="block bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-gray-900 dark:text-white">{trip.name}</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                      {formatDateRange(trip.start_date, trip.end_date)}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-sm font-medium text-gray-900 dark:text-white">
-                      {trip.base_currency_code} {trip.total_budget.toLocaleString()}
-                    </p>
-                    <p className="text-xs text-gray-400">budget</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
+            <DashboardTripList trips={recent} />
           </div>
         )}
       </div>
