@@ -48,4 +48,7 @@ class Destination(Base):
         "Activity", back_populates="destination", cascade="all, delete-orphan",
         order_by="Activity.activity_date"
     )
+    daily_plans: Mapped[List["DailyPlan"]] = relationship(
+        "DailyPlan", back_populates="destination", cascade="all, delete-orphan"
+    )
     expenses: Mapped[List["Expense"]] = relationship("Expense", back_populates="destination")

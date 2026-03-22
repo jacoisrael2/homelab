@@ -27,6 +27,7 @@ class DailyPlan(Base):
         TIMESTAMP(timezone=True), default=datetime.utcnow, nullable=False
     )
 
+    destination: Mapped[object] = relationship("Destination", back_populates="daily_plans")
     visits: Mapped[List["PlanVisit"]] = relationship(
         "PlanVisit", back_populates="daily_plan", cascade="all, delete-orphan",
         order_by="PlanVisit.visit_order"

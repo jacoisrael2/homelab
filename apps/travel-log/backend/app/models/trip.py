@@ -37,7 +37,8 @@ class Trip(Base):
     )
     currency_settings: Mapped[Optional[object]] = relationship(
         "TripCurrencySettings", uselist=False,
-        foreign_keys="TripCurrencySettings.trip_id"
+        foreign_keys="TripCurrencySettings.trip_id",
+        cascade="all, delete-orphan"
     )
     budgets: Mapped[list] = relationship(
         "TripBudget", back_populates="trip", cascade="all, delete-orphan"
