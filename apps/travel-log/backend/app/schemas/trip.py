@@ -78,6 +78,7 @@ class DailyAlert(BaseModel):
     safe_daily_limit: float
     today_spent: float
     remaining: float
+    committed_pending: float = 0.0
     days_remaining: int
     base_currency_code: str
     trip_end_date: date

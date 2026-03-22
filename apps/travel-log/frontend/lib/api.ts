@@ -3,6 +3,7 @@ import type {
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
   TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
   DailyPlan, PlanVisit, OptimizeResponse, SpiritualGuideResponse, ChatResponse,
+  CommittedExpense,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -125,6 +126,18 @@ export const getSpiritualGuide = (destId: string, forceRefresh = false) =>
   req<SpiritualGuideResponse>(`/ai/spiritual-guide/${destId}${forceRefresh ? '?force_refresh=true' : ''}`, { method: 'POST' })
 export const tripChat = (tripId: string, message: string) =>
   req<ChatResponse>(`/ai/chat/${tripId}`, { method: 'POST', body: JSON.stringify({ message }) })
+
+// ── Committed Expenses ──────────────────────────────────────────────────────
+export const getCommittedExpenses = (tripId: string) =>
+  req<CommittedExpense[]>(`/trips/${tripId}/committed-expenses`, { cache: 'no-store' })
+export const createCommittedExpense = (tripId: string, data: Partial<CommittedExpense>) =>
+  req<CommittedExpense>(`/trips/${tripId}/committed-expenses`, { method: 'POST', body: JSON.stringify(data) })
+export const updateCommittedExpense = (id: string, data: Partial<CommittedExpense>) =>
+  req<CommittedExpense>(`/committed-expenses/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const deleteCommittedExpense = (id: string) =>
+  req<void>(`/committed-expenses/${id}`, { method: 'DELETE' })
+export const markCommittedExpenseCharged = (id: string) =>
+  req<CommittedExpense>(`/committed-expenses/${id}/mark-charged`, { method: 'POST' })
 
 // ── World Cities / Countries ────────────────────────────────────────────────
 export const getWorldCountries = () =>

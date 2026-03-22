@@ -15,6 +15,7 @@ from app.models.currency import Currency, TripCurrencySettings
 from app.models.expense import Expense, ExpenseCategory
 from app.models.destination import Destination
 from app.models.trip import Trip
+from app.models.committed_expense import CommittedExpense
 from app.schemas.budget import BudgetAllocationSummary
 from app.schemas.trip import BudgetSummary, DestinationBudget, CategoryBudget, CurrencyBudget, DailyAlert
 from app.services import exchange_rate_service
@@ -213,10 +214,19 @@ async def get_daily_alert(db: AsyncSession, trip_id: str) -> DailyAlert:
     total_spent = float(total_result.scalar())
     remaining = float(trip.total_budget) - total_spent
 
+    # Committed but not yet charged (Wise card pending charges)
+    committed_result = await db.execute(
+        select(func.coalesce(func.sum(CommittedExpense.amount_in_base), 0.0))
+        .where(CommittedExpense.trip_id == trip_id, CommittedExpense.status == "pending")
+    )
+    committed_pending = float(committed_result.scalar())
+
     today = date_type.today()
     days_remaining = max(0, (trip.end_date - today).days)
 
-    safe_daily_limit = (remaining / days_remaining) if days_remaining > 0 else 0.0
+    # Safe daily limit accounts for committed charges not yet debited
+    available_for_daily = remaining - committed_pending
+    safe_daily_limit = (available_for_daily / days_remaining) if days_remaining > 0 else 0.0
 
     # Today's spending
     today_result = await db.execute(
@@ -239,6 +249,7 @@ async def get_daily_alert(db: AsyncSession, trip_id: str) -> DailyAlert:
         safe_daily_limit=round(safe_daily_limit, 2),
         today_spent=round(today_spent, 2),
         remaining=round(remaining, 2),
+        committed_pending=round(committed_pending, 2),
         days_remaining=days_remaining,
         base_currency_code=trip.base_currency_code,
         trip_end_date=trip.end_date,

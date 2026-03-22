@@ -276,7 +276,25 @@ export interface DailyAlert {
   safe_daily_limit: number
   today_spent: number
   remaining: number
+  committed_pending: number
   days_remaining: number
   base_currency_code: string
   trip_end_date: string
+}
+
+export interface CommittedExpense {
+  id: string
+  trip_id: string
+  name: string
+  category: string
+  amount: number
+  currency_code: string
+  amount_in_base?: number
+  due_date: string
+  destination?: string
+  confirmation_code?: string
+  payment_method: string
+  notes?: string
+  status: 'pending' | 'charged' | 'cancelled'
+  created_at: string
 }

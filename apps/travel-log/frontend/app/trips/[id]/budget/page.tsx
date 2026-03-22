@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { getTrip, getBudgetSummary, getDailySummaries, getExchangeRates, getDailyAlert } from '@/lib/api'
 import BudgetChart from '@/components/expenses/BudgetChart'
 import BudgetAllocationManager from '@/components/budget/BudgetAllocationManager'
+import CommittedExpenseManager from '@/components/budget/CommittedExpenseManager'
 import DailyAlertBanner from '@/components/budget/DailyAlertBanner'
 import { progressColor } from '@/lib/utils'
 
@@ -90,6 +91,9 @@ export default async function BudgetPage({ params }: { params: { id: string } })
           </div>
         </div>
       )}
+
+      {/* Wise card committed charges */}
+      <CommittedExpenseManager tripId={params.id} totalBudget={summary.total_budget} baseCurrency={summary.base_currency_code} />
 
       {/* Per-currency budget allocations */}
       <BudgetAllocationManager tripId={params.id} allocations={summary.by_budget} />
