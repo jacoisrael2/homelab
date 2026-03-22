@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from typing import Optional
 from pydantic import BaseModel, field_validator
 
@@ -13,12 +13,12 @@ class ReservationCreate(BaseModel):
     name: str
     location: Optional[str] = None
     address: Optional[str] = None
-    date: str
-    time: Optional[str] = None
+    date: dt.date
+    time: Optional[dt.time] = None
     confirmation_code: Optional[str] = None
     amount: Optional[float] = None
     currency_code: Optional[str] = None
-    card_charge_date: Optional[str] = None
+    card_charge_date: Optional[dt.date] = None
     notes: Optional[str] = None
     url: Optional[str] = None
     status: str = "PENDING"
@@ -41,12 +41,12 @@ class ReservationUpdate(BaseModel):
     name: Optional[str] = None
     location: Optional[str] = None
     address: Optional[str] = None
-    date: Optional[str] = None
-    time: Optional[str] = None
+    date: Optional[dt.date] = None
+    time: Optional[dt.time] = None
     confirmation_code: Optional[str] = None
     amount: Optional[float] = None
     currency_code: Optional[str] = None
-    card_charge_date: Optional[str] = None
+    card_charge_date: Optional[dt.date] = None
     notes: Optional[str] = None
     url: Optional[str] = None
     status: Optional[str] = None
@@ -71,15 +71,15 @@ class ReservationRead(BaseModel):
     name: str
     location: Optional[str] = None
     address: Optional[str] = None
-    date: datetime.date
-    time: Optional[datetime.time] = None
+    date: dt.date
+    time: Optional[dt.time] = None
     confirmation_code: Optional[str] = None
     amount: Optional[float] = None
     currency_code: Optional[str] = None
-    card_charge_date: Optional[datetime.date] = None
+    card_charge_date: Optional[dt.date] = None
     notes: Optional[str] = None
     url: Optional[str] = None
     status: str
-    created_at: datetime.datetime
+    created_at: dt.datetime
 
     model_config = {"from_attributes": True}
