@@ -30,22 +30,26 @@ class Trip(Base):
     # Relationships
     destinations: Mapped[list] = relationship(
         "Destination", back_populates="trip", cascade="all, delete-orphan",
-        order_by="Destination.sort_order"
+        passive_deletes=True, order_by="Destination.sort_order"
     )
     expenses: Mapped[list] = relationship(
-        "Expense", back_populates="trip", cascade="all, delete-orphan"
+        "Expense", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
     )
     currency_settings: Mapped[Optional[object]] = relationship(
         "TripCurrencySettings", uselist=False,
         foreign_keys="TripCurrencySettings.trip_id",
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan", passive_deletes=True
     )
     budgets: Mapped[list] = relationship(
-        "TripBudget", back_populates="trip", cascade="all, delete-orphan"
+        "TripBudget", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
     )
     reservations: Mapped[list] = relationship(
-        "Reservation", back_populates="trip", cascade="all, delete-orphan"
+        "Reservation", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
     )
     committed_expenses: Mapped[list] = relationship(
-        "CommittedExpense", back_populates="trip", cascade="all, delete-orphan"
+        "CommittedExpense", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
     )
