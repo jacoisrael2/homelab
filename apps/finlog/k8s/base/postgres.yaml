@@ -26,10 +26,10 @@ spec:
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: financeai-secrets
+                  name: finlog-secrets
                   key: POSTGRES_PASSWORD
             - name: POSTGRES_DB
-              value: financeai
+              value: finlog
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data

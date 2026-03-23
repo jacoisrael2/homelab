@@ -11,20 +11,20 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
-  name: financeai
+  name: finlog
   namespace: flux-system
 spec:
   interval: 1m
-  url: https://github.com/YOUR_GITHUB_USER/financeai   # ← change this
+  url: https://github.com/jacoisrael2/finlog   # ← change this
   ref:
     branch: main
   secretRef:
-    name: financeai-github-token   # kubectl create secret generic financeai-github-token -n flux-system --from-literal=username=git --from-literal=password=YOUR_PAT
+    name: finlog-github-token   # kubectl create secret generic finlog-github-token -n flux-system --from-literal=username=git --from-literal=password=YOUR_PAT
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: financeai-dev
+  name: finlog-dev
   namespace: flux-system
 spec:
   interval: 1m
@@ -32,23 +32,23 @@ spec:
   prune: true                    # Remove resources deleted from Git
   sourceRef:
     kind: GitRepository
-    name: financeai
-  targetNamespace: financeai-dev
+    name: finlog
+  targetNamespace: finlog-dev
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
-      name: financeai-backend
-      namespace: financeai-dev
+      name: finlog-backend
+      namespace: finlog-dev
     - apiVersion: apps/v1
       kind: Deployment
-      name: financeai-frontend
-      namespace: financeai-dev
+      name: finlog-frontend
+      namespace: finlog-dev
   timeout: 5m
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: financeai-prod
+  name: finlog-prod
   namespace: flux-system
 spec:
   interval: 1m
@@ -56,15 +56,15 @@ spec:
   prune: true
   sourceRef:
     kind: GitRepository
-    name: financeai
-  targetNamespace: financeai
+    name: finlog
+  targetNamespace: finlog
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
-      name: financeai-backend
-      namespace: financeai
+      name: finlog-backend
+      namespace: finlog
     - apiVersion: apps/v1
       kind: Deployment
-      name: financeai-frontend
-      namespace: financeai
+      name: finlog-frontend
+      namespace: finlog
   timeout: 5m

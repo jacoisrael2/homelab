@@ -4,12 +4,12 @@ services:
   # ─── PostgreSQL ──────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16-alpine
-    container_name: financeai-postgres
+    container_name: finlog-postgres
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: financeai
+      POSTGRES_DB: finlog
     ports:
       - "5432:5432"
     volumes:
@@ -25,10 +25,10 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: financeai-backend
+    container_name: finlog-backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/financeai
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/finlog
       SECRET_KEY: dev-secret-key-change-in-production
       ENVIRONMENT: development
       ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:80"
@@ -48,7 +48,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: financeai-frontend
+    container_name: finlog-frontend
     restart: unless-stopped
     ports:
       - "3000:80"

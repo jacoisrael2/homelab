@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-namespace: financeai
+namespace: finlog
 
 resources:
   - ../../base
@@ -10,14 +10,14 @@ patches:
   - path: patch.yaml
     target:
       kind: Deployment
-      name: financeai-backend
+      name: finlog-backend
   - path: patch.yaml
     target:
       kind: Deployment
-      name: financeai-frontend
+      name: finlog-frontend
 
 images:
-  - name: ghcr.io/YOUR_GITHUB_USER/financeai-backend
+  - name: ghcr.io/jacoisrael2/finlog-backend
     newTag: "1.0.0"   # Updated automatically by CI/CD
-  - name: ghcr.io/YOUR_GITHUB_USER/financeai-frontend
+  - name: ghcr.io/jacoisrael2/finlog-frontend
     newTag: "1.0.0"   # Updated automatically by CI/CD

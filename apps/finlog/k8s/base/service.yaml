@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: financeai-backend
+  name: finlog-backend
   labels:
-    app: financeai
+    app: finlog
     component: backend
 spec:
   type: ClusterIP
   selector:
-    app: financeai
+    app: finlog
     component: backend
   ports:
     - name: http
@@ -18,14 +18,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: financeai-frontend
+  name: finlog-frontend
   labels:
-    app: financeai
+    app: finlog
     component: frontend
 spec:
   type: ClusterIP
   selector:
-    app: financeai
+    app: finlog
     component: frontend
   ports:
     - name: http

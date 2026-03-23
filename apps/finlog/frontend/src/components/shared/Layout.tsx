@@ -35,7 +35,7 @@ export default function Layout() {
           <div className="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
             F
           </div>
-          <span className="font-semibold text-gray-900">FinanceAI</span>
+          <span className="font-semibold text-gray-900">FinLog</span>
         </div>
 
         {/* Nav */}
@@ -99,7 +99,7 @@ export default function Layout() {
           >
             ☰
           </button>
-          <span className="font-semibold text-gray-900">FinanceAI</span>
+          <span className="font-semibold text-gray-900">FinLog</span>
         </header>
 
         <main className="flex-1 overflow-y-auto p-6">

@@ -7,7 +7,7 @@ from typing import Optional
 
 from app.core.config import settings
 
-logger = logging.getLogger("financeai")
+logger = logging.getLogger("finlog")
 
 
 class AIService:

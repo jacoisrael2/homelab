@@ -24,6 +24,6 @@ export const useAuthStore = create<AuthState>()(
       logout: () => set({ token: null, user: null }),
       isAuthenticated: () => !!get().token,
     }),
-    { name: 'financeai-auth' }
+    { name: 'finlog-auth' }
   )
 )

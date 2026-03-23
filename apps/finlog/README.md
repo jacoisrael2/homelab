@@ -1,4 +1,4 @@
-# 💰 FinanceAI
+# 💰 FinLog
 
 > Gestão financeira pessoal com inteligência artificial — pronta para Kubernetes, GitOps e CI/CD.
 
@@ -24,7 +24,7 @@
 ## 🏗️ Arquitetura
 
 ```
-financeai/
+finlog/
 ├── backend/          # FastAPI + SQLAlchemy + PostgreSQL
 ├── frontend/         # React + Tailwind + Vite
 ├── k8s/
@@ -103,12 +103,12 @@ docker compose logs -f backend
 ### 1. Criar namespace e secrets
 
 ```bash
-kubectl create namespace financeai
+kubectl create namespace finlog
 
 # Criar secret com credenciais reais
-kubectl create secret generic financeai-secrets \
-  --namespace financeai \
-  --from-literal=DATABASE_URL="postgresql+asyncpg://user:pass@host:5432/financeai" \
+kubectl create secret generic finlog-secrets \
+  --namespace finlog \
+  --from-literal=DATABASE_URL="postgresql+asyncpg://user:pass@host:5432/finlog" \
   --from-literal=SECRET_KEY="sua-chave-secreta-min-32-chars" \
   --from-literal=OPENAI_API_KEY="sk-..."
 ```
@@ -123,13 +123,13 @@ kubectl apply -k k8s/overlays/dev
 kubectl apply -k k8s/overlays/prod
 
 # Verificar
-kubectl get pods -n financeai
-kubectl get ingress -n financeai
+kubectl get pods -n finlog
+kubectl get ingress -n finlog
 ```
 
 ### 3. Alterar hostname do Ingress
 
-Edite `k8s/base/ingress.yaml` e troque `financeai.local` pelo seu domínio real.
+Edite `k8s/base/ingress.yaml` e troque `finlog.local` pelo seu domínio real.
 
 Para HTTPS com cert-manager adicione as annotations:
 
@@ -138,8 +138,8 @@ annotations:
   cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   tls:
-    - hosts: [financeai.seudominio.com]
-      secretName: financeai-tls
+    - hosts: [finlog.seudominio.com]
+      secretName: finlog-tls
 ```
 
 ---
@@ -150,7 +150,7 @@ spec:
 
 ```bash
 # Criar secret com seu GitHub PAT (com permissão repo)
-kubectl create secret generic financeai-github-token \
+kubectl create secret generic finlog-github-token \
   --namespace flux-system \
   --from-literal=username=git \
   --from-literal=password=ghp_SEU_TOKEN_AQUI
@@ -224,7 +224,7 @@ Para produção, use [Sealed Secrets](https://github.com/bitnami-labs/sealed-sec
 brew install kubeseal
 
 # Criptografar secret
-kubectl create secret generic financeai-secrets \
+kubectl create secret generic finlog-secrets \
   --dry-run=client -o yaml | \
   kubeseal --format yaml > k8s/base/sealed-secret.yaml
 

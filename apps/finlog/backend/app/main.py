@@ -1,5 +1,5 @@
 """
-FinanceAI - Main FastAPI Application
+FinLog - Main FastAPI Application
 """
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -25,15 +25,15 @@ logger = setup_logging()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifespan - startup and shutdown."""
-    logger.info("Starting FinanceAI backend...")
+    logger.info("Starting FinLog backend...")
     await init_db()
     logger.info("Database initialized.")
     yield
-    logger.info("Shutting down FinanceAI backend...")
+    logger.info("Shutting down FinLog backend...")
 
 
 app = FastAPI(
-    title="FinanceAI",
+    title="FinLog",
     description="Personal Finance Manager with AI",
     version="1.0.0",
     lifespan=lifespan,

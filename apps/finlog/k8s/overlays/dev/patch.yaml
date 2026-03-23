@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: financeai-backend
+  name: finlog-backend
 spec:
   replicas: 1
   template:

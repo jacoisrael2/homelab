@@ -8,14 +8,14 @@ from pydantic import field_validator
 
 class Settings(BaseSettings):
     # App
-    APP_NAME: str = "FinanceAI"
+    APP_NAME: str = "FinLog"
     ENVIRONMENT: str = "development"
     SECRET_KEY: str = "change-me-in-production"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 24 hours
     ALGORITHM: str = "HS256"
 
     # Database
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/financeai"
+    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/finlog"
 
     # CORS
     ALLOWED_ORIGINS: List[str] = ["http://localhost:3000", "http://localhost:5173"]
@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     # File upload
     MAX_UPLOAD_SIZE_MB: int = 10
-    UPLOAD_DIR: str = "/tmp/financeai_uploads"
+    UPLOAD_DIR: str = "/tmp/finlog_uploads"
 
     # Currency
     DEFAULT_CURRENCY: str = "BRL"

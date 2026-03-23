@@ -1,20 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: financeai-backend
+  name: finlog-backend
   labels:
-    app: financeai
+    app: finlog
     component: backend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: financeai
+      app: finlog
       component: backend
   template:
     metadata:
       labels:
-        app: financeai
+        app: finlog
         component: backend
     spec:
       securityContext:
@@ -22,14 +22,14 @@ spec:
         runAsUser: 1000
       containers:
         - name: backend
-          image: ghcr.io/YOUR_GITHUB_USER/financeai-backend:latest
+          image: ghcr.io/YOUR_GITHUB_USER/finlog-backend:latest
           ports:
             - containerPort: 8000
           envFrom:
             - configMapRef:
-                name: financeai-config
+                name: finlog-config
             - secretRef:
-                name: financeai-secrets
+                name: finlog-secrets
           livenessProbe:
             httpGet:
               path: /health
@@ -57,25 +57,25 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: financeai-frontend
+  name: finlog-frontend
   labels:
-    app: financeai
+    app: finlog
     component: frontend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: financeai
+      app: finlog
       component: frontend
   template:
     metadata:
       labels:
-        app: financeai
+        app: finlog
         component: frontend
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/YOUR_GITHUB_USER/financeai-frontend:latest
+          image: ghcr.io/YOUR_GITHUB_USER/finlog-frontend:latest
           ports:
             - containerPort: 80
           livenessProbe:

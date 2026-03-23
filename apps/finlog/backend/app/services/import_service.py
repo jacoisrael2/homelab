@@ -9,7 +9,7 @@ from decimal import Decimal
 from typing import Optional
 import zipfile
 
-logger = logging.getLogger("financeai")
+logger = logging.getLogger("finlog")
 
 
 @dataclass

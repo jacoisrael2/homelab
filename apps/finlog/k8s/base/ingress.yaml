@@ -1,20 +1,20 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: financeai
+  name: finlog
   annotations:
     nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
     nginx.ingress.kubernetes.io/proxy-body-size: "10m"
 spec:
   ingressClassName: nginx
   rules:
-    - host: financeai.local
+    - host: finlog.local
       http:
         paths:
           - path: /
             pathType: Prefix
             backend:
               service:
-                name: financeai-frontend
+                name: finlog-frontend
                 port:
                   number: 80
