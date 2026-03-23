@@ -93,11 +93,6 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)):
     return Token(access_token=token, user=UserResponse.model_validate(user))
 
 
-@router.get("/me", response_model=UserResponse)
-async def get_me(db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
-    return current_user
-
-
 # ─── Dependency ──────────────────────────────────────────────────────────────
 
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -126,3 +121,8 @@ async def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
 
     return user
+
+
+@router.get("/me", response_model=UserResponse)
+async def get_me(db: AsyncSession = Depends(get_db), current_user: User = Depends(get_current_user)):
+    return current_user

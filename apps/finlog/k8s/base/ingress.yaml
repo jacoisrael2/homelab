@@ -8,7 +8,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: finlog.local
+    - host: finlog.jaco.lab
       http:
         paths:
           - path: /

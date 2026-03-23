@@ -5,6 +5,7 @@ namespace: finlog-dev
 
 resources:
   - ../../base
+  - nginx-config.yaml
 
 namePrefix: dev-
 
@@ -13,9 +14,13 @@ patches:
     target:
       kind: Deployment
       name: finlog-backend
+  - path: patch-frontend-nginx.yaml
+    target:
+      kind: Deployment
+      name: finlog-frontend
 
 images:
   - name: ghcr.io/jacoisrael2/finlog-backend
     newTag: dev
   - name: ghcr.io/jacoisrael2/finlog-frontend
-    newTag: dev
+    newTag: latest

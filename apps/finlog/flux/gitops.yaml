@@ -1,25 +1,3 @@
-# ─── FluxCD Integration ──────────────────────────────────────────────────────
-# Apply these to your cluster ONCE to configure FluxCD to watch this repo.
-#
-#   kubectl apply -f flux/gitrepository.yaml
-#   kubectl apply -f flux/kustomization.yaml
-#
-# FluxCD will then automatically sync every 1 minute.
-# ─────────────────────────────────────────────────────────────────────────────
-
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: GitRepository
-metadata:
-  name: finlog
-  namespace: flux-system
-spec:
-  interval: 1m
-  url: https://github.com/jacoisrael2/finlog   # ← change this
-  ref:
-    branch: main
-  secretRef:
-    name: finlog-github-token   # kubectl create secret generic finlog-github-token -n flux-system --from-literal=username=git --from-literal=password=YOUR_PAT
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
@@ -28,20 +6,20 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  path: ./k8s/overlays/dev
-  prune: true                    # Remove resources deleted from Git
+  path: ./apps/finlog/k8s/overlays/dev
+  prune: true
   sourceRef:
     kind: GitRepository
-    name: finlog
+    name: flux-system
   targetNamespace: finlog-dev
   healthChecks:
     - apiVersion: apps/v1
       kind: Deployment
-      name: finlog-backend
+      name: dev-finlog-backend
       namespace: finlog-dev
     - apiVersion: apps/v1
       kind: Deployment
-      name: finlog-frontend
+      name: dev-finlog-frontend
       namespace: finlog-dev
   timeout: 5m
 ---
@@ -52,11 +30,11 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1m
-  path: ./k8s/overlays/prod
+  path: ./apps/finlog/k8s/overlays/prod
   prune: true
   sourceRef:
     kind: GitRepository
-    name: finlog
+    name: flux-system
   targetNamespace: finlog
   healthChecks:
     - apiVersion: apps/v1

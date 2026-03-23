@@ -5,13 +5,14 @@ namespace: finlog
 
 resources:
   - ../../base
+  - nginx-config.yaml
 
 patches:
   - path: patch.yaml
     target:
       kind: Deployment
       name: finlog-backend
-  - path: patch.yaml
+  - path: patch-frontend-nginx.yaml
     target:
       kind: Deployment
       name: finlog-frontend
@@ -20,4 +21,4 @@ images:
   - name: ghcr.io/jacoisrael2/finlog-backend
     newTag: "1.0.0"   # Updated automatically by CI/CD
   - name: ghcr.io/jacoisrael2/finlog-frontend
-    newTag: "1.0.0"   # Updated automatically by CI/CD
+    newTag: latest   # Updated automatically by CI/CD

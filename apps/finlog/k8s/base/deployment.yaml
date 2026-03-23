@@ -20,9 +20,11 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
+      imagePullSecrets:
+        - name: ghcr-credentials    
       containers:
         - name: backend
-          image: ghcr.io/YOUR_GITHUB_USER/finlog-backend:latest
+          image: ghcr.io/jacoisrael2/finlog-backend:latest
           ports:
             - containerPort: 8000
           envFrom:
@@ -73,9 +75,11 @@ spec:
         app: finlog
         component: frontend
     spec:
+      imagePullSecrets:
+        - name: ghcr-credentials
       containers:
         - name: frontend
-          image: ghcr.io/YOUR_GITHUB_USER/finlog-frontend:latest
+          image: ghcr.io/jacoisrael2/finlog-frontend:latest
           ports:
             - containerPort: 80
           livenessProbe:
