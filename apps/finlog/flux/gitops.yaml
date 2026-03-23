@@ -1,0 +1,70 @@
+# ─── FluxCD Integration ──────────────────────────────────────────────────────
+# Apply these to your cluster ONCE to configure FluxCD to watch this repo.
+#
+#   kubectl apply -f flux/gitrepository.yaml
+#   kubectl apply -f flux/kustomization.yaml
+#
+# FluxCD will then automatically sync every 1 minute.
+# ─────────────────────────────────────────────────────────────────────────────
+
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: financeai
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/YOUR_GITHUB_USER/financeai   # ← change this
+  ref:
+    branch: main
+  secretRef:
+    name: financeai-github-token   # kubectl create secret generic financeai-github-token -n flux-system --from-literal=username=git --from-literal=password=YOUR_PAT
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: financeai-dev
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./k8s/overlays/dev
+  prune: true                    # Remove resources deleted from Git
+  sourceRef:
+    kind: GitRepository
+    name: financeai
+  targetNamespace: financeai-dev
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: financeai-backend
+      namespace: financeai-dev
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: financeai-frontend
+      namespace: financeai-dev
+  timeout: 5m
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: financeai-prod
+  namespace: flux-system
+spec:
+  interval: 1m
+  path: ./k8s/overlays/prod
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: financeai
+  targetNamespace: financeai
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: financeai-backend
+      namespace: financeai
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: financeai-frontend
+      namespace: financeai
+  timeout: 5m

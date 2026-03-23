@@ -1,12 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: backend
+  name: financeai-backend
 spec:
+  replicas: 1
   template:
     spec:
       containers:
-      - name: backend
-        env:
-        - name: DEBUG
-          value: "true"
+        - name: backend
+          env:
+            - name: ENVIRONMENT
+              value: "development"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"

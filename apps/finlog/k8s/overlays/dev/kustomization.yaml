@@ -1,11 +1,21 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+namespace: financeai-dev
+
 resources:
-- ../../base
+  - ../../base
+
+namePrefix: dev-
 
 patches:
-- path: patch.yaml
-  target:
-    kind: Deployment
-    name: backend
+  - path: patch.yaml
+    target:
+      kind: Deployment
+      name: financeai-backend
+
+images:
+  - name: ghcr.io/YOUR_GITHUB_USER/financeai-backend
+    newTag: dev
+  - name: ghcr.io/YOUR_GITHUB_USER/financeai-frontend
+    newTag: dev

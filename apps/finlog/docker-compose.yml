@@ -1,31 +1,57 @@
-version: '3.8'
+version: "3.9"
 
 services:
-  db:
-    image: postgres:15-alpine
+  # ─── PostgreSQL ──────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: financeai-postgres
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: financas
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: financeai
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
+  # ─── Backend ──────────────────────────────────────────────────────────────────
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: financeai-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/financeai
+      SECRET_KEY: dev-secret-key-change-in-production
+      ENVIRONMENT: development
+      ALLOWED_ORIGINS: "http://localhost:3000,http://localhost:80"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      AI_ENABLED: "true"
     ports:
       - "8000:8000"
-    environment:
-      - DATABASE_URL=postgresql://user:password@db/financas
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
     depends_on:
-      - db
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app   # hot reload in dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
+  # ─── Frontend ─────────────────────────────────────────────────────────────────
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: financeai-frontend
+    restart: unless-stopped
     ports:
-      - "80:80"
+      - "3000:80"
     depends_on:
       - backend
 

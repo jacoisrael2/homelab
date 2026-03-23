@@ -1,35 +1,33 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: backend
+  name: financeai-backend
+  labels:
+    app: financeai
+    component: backend
 spec:
+  type: ClusterIP
   selector:
-    app: backend
+    app: financeai
+    component: backend
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 8000
+    - name: http
+      port: 8000
+      targetPort: 8000
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: frontend
+  name: financeai-frontend
+  labels:
+    app: financeai
+    component: frontend
 spec:
+  type: ClusterIP
   selector:
-    app: frontend
+    app: financeai
+    component: frontend
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 80
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: postgres
-spec:
-  selector:
-    app: postgres
-  ports:
-  - protocol: TCP
-    port: 5432
-    targetPort: 5432
+    - name: http
+      port: 80
+      targetPort: 80
