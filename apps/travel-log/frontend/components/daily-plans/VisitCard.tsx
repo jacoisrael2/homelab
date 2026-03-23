@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Trash2, Edit2, ChevronUp, ChevronDown, Check, X } from 'lucide-react'
 import { updateVisit, deleteVisit } from '@/lib/api'
 import type { PlanVisit } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 
 const CATEGORY_ICONS: Record<string, string> = {
   church: '⛪',
@@ -36,6 +37,7 @@ interface Props {
 export default function VisitCard({ visit, isFirst, isLast, onMoveUp, onMoveDown, onUpdated, onDeleted }: Props) {
   const [editing, setEditing] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
     name: visit.name,
@@ -77,13 +79,13 @@ export default function VisitCard({ visit, isFirst, isLast, onMoveUp, onMoveDown
   }
 
   const handleDelete = async () => {
-    if (!confirm(`Remove "${visit.name}"?`)) return
     setDeleting(true)
     try {
       await deleteVisit(visit.id)
+      setConfirmOpen(false)
       onDeleted()
     } catch {
-      alert('Failed to delete')
+      alert('Falha ao deletar visita')
       setDeleting(false)
     }
   }
@@ -205,11 +207,21 @@ export default function VisitCard({ visit, isFirst, isLast, onMoveUp, onMoveDown
           className="p-1 text-gray-400 hover:text-primary-600 dark:hover:text-primary-400">
           <Edit2 size={12} />
         </button>
-        <button onClick={handleDelete} disabled={deleting}
+        <button onClick={() => setConfirmOpen(true)} disabled={deleting}
           className="p-1 text-gray-400 hover:text-red-500 disabled:opacity-50">
           <Trash2 size={12} />
         </button>
       </div>
+
+      <ConfirmDeleteModal
+        open={confirmOpen}
+        title={`Remover "${visit.name}"?`}
+        description="Esta visita será removida do plano do dia."
+        confirmLabel="Sim, remover"
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </div>
   )
 }

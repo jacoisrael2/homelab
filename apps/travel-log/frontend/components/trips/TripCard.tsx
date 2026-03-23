@@ -6,6 +6,7 @@ import { Trash2, MapPin, Calendar } from 'lucide-react'
 import { deleteTrip } from '@/lib/api'
 import { formatDateRange, progressColor } from '@/lib/utils'
 import type { Trip } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 
 interface TripCardProps {
   trip: Trip
@@ -15,17 +16,17 @@ interface TripCardProps {
 
 export default function TripCard({ trip, spent = 0, onDeleted }: TripCardProps) {
   const [deleting, setDeleting] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const pct = Math.min((spent / trip.total_budget) * 100, 100)
 
-  const handleDelete = async (e: React.MouseEvent) => {
-    e.preventDefault()
-    if (!confirm(`Delete trip "${trip.name}"? This cannot be undone.`)) return
+  const handleDelete = async () => {
     setDeleting(true)
     try {
       await deleteTrip(trip.id)
+      setConfirmOpen(false)
       onDeleted?.()
     } catch {
-      alert('Failed to delete trip')
+      alert('Falha ao deletar a viagem')
       setDeleting(false)
     }
   }
@@ -75,14 +76,24 @@ export default function TripCard({ trip, spent = 0, onDeleted }: TripCardProps) 
       {/* Actions */}
       <div className="px-5 pb-4">
         <button
-          onClick={handleDelete}
+          onClick={(e) => { e.preventDefault(); setConfirmOpen(true) }}
           disabled={deleting}
           className="text-xs text-red-500 hover:text-red-700 flex items-center gap-1"
         >
           <Trash2 size={12} />
-          {deleting ? 'Deleting…' : 'Delete'}
+          {deleting ? 'Deletando…' : 'Deletar'}
         </button>
       </div>
+
+      <ConfirmDeleteModal
+        open={confirmOpen}
+        title={`Deletar viagem "${trip.name}"?`}
+        description="Todos os destinos, despesas, reservas e planos diários serão removidos permanentemente."
+        confirmLabel="Sim, deletar viagem"
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </div>
   )
 }

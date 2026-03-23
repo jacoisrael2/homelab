@@ -5,6 +5,7 @@ import { Trash2, Edit2 } from 'lucide-react'
 import { deleteExpense } from '@/lib/api'
 import { formatDate } from '@/lib/utils'
 import type { Expense } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 
 interface ExpenseListProps {
   expenses: Expense[]
@@ -15,19 +16,23 @@ interface ExpenseListProps {
 
 export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted }: ExpenseListProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null)
+  const [confirmExpense, setConfirmExpense] = useState<Expense | null>(null)
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Delete this expense?')) return
-    setDeletingId(id)
+  const handleDelete = async () => {
+    if (!confirmExpense) return
+    setDeletingId(confirmExpense.id)
     try {
-      await deleteExpense(id)
+      await deleteExpense(confirmExpense.id)
+      setConfirmExpense(null)
       onDeleted()
     } catch {
-      alert('Failed to delete')
+      alert('Falha ao deletar despesa')
     } finally {
       setDeletingId(null)
     }
   }
+
+  const deleting = !!deletingId
 
   if (expenses.length === 0) {
     return (
@@ -38,6 +43,16 @@ export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted 
   }
 
   return (
+    <>
+    <ConfirmDeleteModal
+      open={!!confirmExpense}
+      title="Deletar esta despesa?"
+      description={confirmExpense ? `${confirmExpense.description || confirmExpense.category?.name} — ${confirmExpense.currency_code} ${confirmExpense.amount.toFixed(2)}` : undefined}
+      confirmLabel="Sim, deletar despesa"
+      loading={deleting}
+      onConfirm={handleDelete}
+      onCancel={() => setConfirmExpense(null)}
+    />
     <div className="space-y-2">
       {expenses.map(exp => (
         <div key={exp.id}
@@ -76,7 +91,7 @@ export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted 
               className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-400 hover:text-primary-600">
               <Edit2 size={13} />
             </button>
-            <button onClick={() => handleDelete(exp.id)} disabled={deletingId === exp.id}
+            <button onClick={() => setConfirmExpense(exp)} disabled={deletingId === exp.id}
               className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-gray-400 hover:text-red-600 disabled:opacity-50">
               <Trash2 size={13} />
             </button>
@@ -84,5 +99,6 @@ export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted 
         </div>
       ))}
     </div>
+    </>
   )
 }

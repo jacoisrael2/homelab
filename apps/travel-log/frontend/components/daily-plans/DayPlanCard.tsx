@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp, Trash2, PlusCircle, Edit2, Check, X } from 'lucide-react'
 import { updateDailyPlan, deleteDailyPlan, reorderVisits } from '@/lib/api'
 import type { DailyPlan, PlanVisit } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 import VisitCard from './VisitCard'
 import AddVisitForm from './AddVisitForm'
 import OptimizeDayButton from '@/components/ai/OptimizeDayButton'
@@ -26,6 +27,7 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
   const [editingNotes, setEditingNotes] = useState(false)
   const [saving, setSaving] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [visits, setVisits] = useState<PlanVisit[]>(plan.visits)
   const [notes, setNotes] = useState(plan.notes ?? '')
   const [transportNote, setTransportNote] = useState(plan.transport_note ?? '')
@@ -60,13 +62,13 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
   }
 
   const handleDelete = async () => {
-    if (!confirm(`Delete Day ${plan.day_number ?? ''} plan (${formatPlanDate(plan.plan_date)})?`)) return
     setDeleting(true)
     try {
       await deleteDailyPlan(plan.id)
+      setConfirmOpen(false)
       onDeleted()
     } catch {
-      alert('Failed to delete')
+      alert('Falha ao deletar plano do dia')
       setDeleting(false)
     }
   }
@@ -172,9 +174,9 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
                 className="flex items-center gap-1 text-xs text-gray-400 hover:text-primary-600 dark:hover:text-primary-400">
                 <Edit2 size={11} /> Notes
               </button>
-              <button onClick={handleDelete} disabled={deleting}
+              <button onClick={() => setConfirmOpen(true)} disabled={deleting}
                 className="flex items-center gap-1 text-xs text-red-400 hover:text-red-600 disabled:opacity-50">
-                <Trash2 size={11} /> {deleting ? 'Deleting…' : 'Delete day'}
+                <Trash2 size={11} /> {deleting ? 'Deletando…' : 'Deletar dia'}
               </button>
             </div>
           </div>
@@ -216,6 +218,16 @@ export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, 
           {!editingNotes && isTravelDay && transportNote && (
             <p className="text-xs text-amber-700 dark:text-amber-400">🚆 {transportNote}</p>
           )}
+
+          <ConfirmDeleteModal
+            open={confirmOpen}
+            title={`Deletar Dia ${plan.day_number ?? ''} — ${formatPlanDate(plan.plan_date)}?`}
+            description={`${visits.length} visita${visits.length !== 1 ? 's' : ''} também serão removidas.`}
+            confirmLabel="Sim, deletar dia"
+            loading={deleting}
+            onConfirm={handleDelete}
+            onCancel={() => setConfirmOpen(false)}
+          />
 
           {/* Visits */}
           <div className="space-y-2">

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { CreditCard, Check, Trash2, PlusCircle, ChevronDown, ChevronUp, AlertTriangle } from 'lucide-react'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 import {
   getCommittedExpenses,
   createCommittedExpense,
@@ -45,6 +46,8 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
   const [form, setForm] = useState(emptyForm)
   const [saving, setSaving] = useState(false)
   const [showCharged, setShowCharged] = useState(false)
+  const [confirmItem, setConfirmItem] = useState<CommittedExpense | null>(null)
+  const [deleting, setDeleting] = useState(false)
 
   const load = async () => {
     try {
@@ -76,12 +79,18 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
     } catch { alert('Failed to mark as charged') }
   }
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Remove this committed expense?')) return
+  const handleDelete = async () => {
+    if (!confirmItem) return
+    setDeleting(true)
     try {
-      await deleteCommittedExpense(id)
-      setItems(prev => prev.filter(i => i.id !== id))
-    } catch { alert('Failed to delete') }
+      await deleteCommittedExpense(confirmItem.id)
+      setItems(prev => prev.filter(i => i.id !== confirmItem.id))
+      setConfirmItem(null)
+    } catch {
+      alert('Falha ao deletar')
+    } finally {
+      setDeleting(false)
+    }
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -118,6 +127,16 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
   if (loading) return null
 
   return (
+    <>
+    <ConfirmDeleteModal
+      open={!!confirmItem}
+      title="Remover despesa comprometida?"
+      description={confirmItem ? `${confirmItem.name}${confirmItem.destination ? ` — ${confirmItem.destination}` : ''} · ${confirmItem.currency_code} ${confirmItem.amount.toFixed(2)}` : undefined}
+      confirmLabel="Sim, remover"
+      loading={deleting}
+      onConfirm={handleDelete}
+      onCancel={() => setConfirmItem(null)}
+    />
     <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden">
       {/* Header */}
       <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
@@ -242,7 +261,7 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
               item={item}
               baseCurrency={baseCurrency}
               onMarkCharged={handleMarkCharged}
-              onDelete={handleDelete}
+              onDelete={setConfirmItem}
             />
           ))
         )}
@@ -266,7 +285,7 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
                   item={item}
                   baseCurrency={baseCurrency}
                   onMarkCharged={handleMarkCharged}
-                  onDelete={handleDelete}
+                  onDelete={setConfirmItem}
                 />
               ))}
             </div>
@@ -274,6 +293,7 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
         </div>
       )}
     </div>
+    </>
   )
 }
 
@@ -286,7 +306,7 @@ function CommittedItem({
   item: CommittedExpense
   baseCurrency: string
   onMarkCharged: (id: string) => void
-  onDelete: (id: string) => void
+  onDelete: (item: CommittedExpense) => void
 }) {
   const icon = CATEGORY_ICONS[item.category] ?? '📌'
   const isPending = item.status === 'pending'
@@ -328,8 +348,8 @@ function CommittedItem({
             </button>
           )}
           <button
-            onClick={() => onDelete(item.id)}
-            title="Remove"
+            onClick={() => onDelete(item)}
+            title="Remover"
             className="p-1 text-gray-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded"
           >
             <Trash2 size={12} />

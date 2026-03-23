@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Trash2, Edit2, ExternalLink } from 'lucide-react'
 import { deleteReservation } from '@/lib/api'
 import type { Reservation } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 
 const TYPE_ICONS: Record<string, string> = {
   flight:    '✈️',
@@ -28,15 +29,16 @@ interface Props {
 
 export default function ReservationCard({ reservation: r, onEdit, onDeleted }: Props) {
   const [deleting, setDeleting] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
 
   const handleDelete = async () => {
-    if (!confirm(`Delete reservation '${r.name}'? This cannot be undone.`)) return
     setDeleting(true)
     try {
       await deleteReservation(r.id)
+      setConfirmOpen(false)
       onDeleted()
     } catch {
-      alert('Failed to delete reservation')
+      alert('Falha ao deletar reserva')
       setDeleting(false)
     }
   }
@@ -92,9 +94,9 @@ export default function ReservationCard({ reservation: r, onEdit, onDeleted }: P
             className="flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400 hover:underline">
             <Edit2 size={11} /> Edit
           </button>
-          <button onClick={handleDelete} disabled={deleting}
+          <button onClick={() => setConfirmOpen(true)} disabled={deleting}
             className="flex items-center gap-1 text-xs text-red-500 hover:underline disabled:opacity-50">
-            <Trash2 size={11} /> {deleting ? 'Deleting…' : 'Delete'}
+            <Trash2 size={11} /> {deleting ? 'Deletando…' : 'Deletar'}
           </button>
         </div>
         {r.url && (
@@ -104,6 +106,16 @@ export default function ReservationCard({ reservation: r, onEdit, onDeleted }: P
           </a>
         )}
       </div>
+
+      <ConfirmDeleteModal
+        open={confirmOpen}
+        title={`Deletar reserva "${r.name}"?`}
+        description={r.confirmation_code ? `Código de confirmação: ${r.confirmation_code}` : undefined}
+        confirmLabel="Sim, deletar reserva"
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </div>
   )
 }

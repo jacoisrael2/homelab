@@ -7,6 +7,7 @@ import { deleteDestination } from '@/lib/api'
 import { formatDateRange, getStatusColor, getStatusDot } from '@/lib/utils'
 import { cn } from '@/lib/utils'
 import type { Destination } from '@/lib/types'
+import ConfirmDeleteModal from '@/components/ui/ConfirmDeleteModal'
 
 const TRANSPORT_ICONS: Record<string, string> = {
   flight: '✈️', train: '🚆', bus: '🚌', car: '🚗', ferry: '⛴️', other: '🚶',
@@ -21,6 +22,7 @@ interface DestinationCardProps {
 
 export default function DestinationCard({ destination: dest, tripId, onEdit, onDeleted }: DestinationCardProps) {
   const [deleting, setDeleting] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [expanded, setExpanded] = useState(false)
 
   const hasAccom = !!(
@@ -31,13 +33,13 @@ export default function DestinationCard({ destination: dest, tripId, onEdit, onD
   )
 
   const handleDelete = async () => {
-    if (!confirm(`Remove ${dest.city} from this trip?`)) return
     setDeleting(true)
     try {
       await deleteDestination(dest.id)
+      setConfirmOpen(false)
       onDeleted()
     } catch {
-      alert('Failed to delete destination')
+      alert('Falha ao remover destino')
       setDeleting(false)
     }
   }
@@ -96,9 +98,9 @@ export default function DestinationCard({ destination: dest, tripId, onEdit, onD
               className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:underline">
               <Edit2 size={11} /> Edit
             </button>
-            <button onClick={handleDelete} disabled={deleting}
+            <button onClick={() => setConfirmOpen(true)} disabled={deleting}
               className="flex items-center gap-1 text-xs text-red-500 hover:underline disabled:opacity-50">
-              <Trash2 size={11} /> {deleting ? 'Removing…' : 'Remove'}
+              <Trash2 size={11} /> {deleting ? 'Removendo…' : 'Remover'}
             </button>
           </div>
           {hasAccom && (
@@ -111,6 +113,16 @@ export default function DestinationCard({ destination: dest, tripId, onEdit, onD
           )}
         </div>
       </div>
+
+      <ConfirmDeleteModal
+        open={confirmOpen}
+        title={`Remover ${dest.city} desta viagem?`}
+        description="Todas as atividades e planos diários deste destino também serão removidos."
+        confirmLabel="Sim, remover destino"
+        loading={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setConfirmOpen(false)}
+      />
 
       {/* Expanded accommodation details */}
       {expanded && hasAccom && (
