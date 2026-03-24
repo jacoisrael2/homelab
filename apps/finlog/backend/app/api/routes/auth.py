@@ -93,7 +93,7 @@ async def login(payload: UserLogin, db: AsyncSession = Depends(get_db)):
     return Token(access_token=token, user=UserResponse.model_validate(user))
 
 
-# ─── Dependency ──────────────────────────────────────────────────────────────
+# ─── Dependency (get_current_user must be defined before get_me) ─────────────
 
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.core.security import decode_access_token
