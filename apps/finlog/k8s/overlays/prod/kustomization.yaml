@@ -19,6 +19,6 @@ patches:
 
 images:
   - name: ghcr.io/jacoisrael2/finlog-backend
-    newTag: "1.0.0"   # Updated automatically by CI/CD
+    newTag: latest
   - name: ghcr.io/jacoisrael2/finlog-frontend
     newTag: latest   # Updated automatically by CI/CD
