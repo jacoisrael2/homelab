@@ -78,17 +78,18 @@ Rules:
         transactions: list[dict],
         available_categories: list[str],
     ) -> list[dict]:
-        """Classify multiple transactions efficiently."""
-        results = []
-        for txn in transactions:
-            result = await self.classify_transaction(
+        """Classify multiple transactions in parallel."""
+        import asyncio
+        tasks = [
+            self.classify_transaction(
                 description=txn["description"],
                 amount=float(txn["amount"]),
                 txn_type=txn["type"],
                 available_categories=available_categories,
             )
-            results.append(result)
-        return results
+            for txn in transactions
+        ]
+        return list(await asyncio.gather(*tasks))
 
     async def generate_insights(self, financial_data: dict) -> dict:
         """Generate personalized financial insights."""
