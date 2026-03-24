@@ -41,3 +41,6 @@ class User(Base):
     investments: Mapped[list["Investment"]] = relationship(  # noqa
         back_populates="user", lazy="select"
     )
+    debts: Mapped[list["Debt"]] = relationship(  # noqa
+        back_populates="user", lazy="select", cascade="all, delete-orphan"
+    )

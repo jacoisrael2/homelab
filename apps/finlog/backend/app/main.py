@@ -17,6 +17,7 @@ from app.api.routes import (
     imports,
     ai_insights,
     dashboard,
+    debts,
 )
 from app.api.routes.auth import seed_missing_categories
 
@@ -64,6 +65,7 @@ app.include_router(investments.router, prefix="/api/investments", tags=["investm
 app.include_router(imports.router, prefix="/api/imports", tags=["imports"])
 app.include_router(ai_insights.router, prefix="/api/ai", tags=["ai"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["dashboard"])
+app.include_router(debts.router, prefix="/api/debts", tags=["debts"])
 
 
 @app.get("/health", tags=["health"])

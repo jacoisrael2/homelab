@@ -29,7 +29,7 @@ class Base(DeclarativeBase):
 
 async def init_db():
     """Create all tables on startup."""
-    from app.models import user, transaction, category, investment  # noqa - registers models
+    from app.models import user, transaction, category, investment, debt  # noqa - registers models
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 

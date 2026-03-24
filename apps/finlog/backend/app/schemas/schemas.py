@@ -1,7 +1,7 @@
 """
 Pydantic Schemas - Request/Response models
 """
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Optional
 from uuid import UUID
@@ -206,3 +206,56 @@ class AIInsightResponse(BaseModel):
 
 class AIClassifyRequest(BaseModel):
     transaction_id: UUID
+
+
+# ─── Debt ────────────────────────────────────────────────────────────────────
+
+from app.models.debt import DebtType  # noqa: E402
+
+
+class DebtCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    type: DebtType
+    total_amount: Decimal = Field(default=0, ge=0)
+    monthly_amount: Decimal = Field(gt=0)
+    remaining_installments: Optional[int] = None
+    due_day: int = Field(ge=1, le=31)
+    start_date: date
+    end_date: Optional[date] = None
+    notes: Optional[str] = None
+
+
+class DebtUpdate(BaseModel):
+    name: Optional[str] = None
+    monthly_amount: Optional[Decimal] = None
+    remaining_installments: Optional[int] = None
+    due_day: Optional[int] = None
+    end_date: Optional[date] = None
+    is_active: Optional[bool] = None
+    notes: Optional[str] = None
+
+
+class DebtResponse(BaseModel):
+    id: UUID
+    name: str
+    type: DebtType
+    total_amount: Decimal
+    monthly_amount: Decimal
+    remaining_installments: Optional[int]
+    due_day: int
+    start_date: date
+    end_date: Optional[date]
+    is_active: bool
+    notes: Optional[str]
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class DebtSummary(BaseModel):
+    total_monthly_committed: Decimal
+    total_debt_amount: Decimal
+    active_count: int
+    next_due_name: Optional[str]
+    next_due_day: Optional[int]
+    next_due_amount: Optional[Decimal]
