@@ -91,4 +91,13 @@ export const importAPI = {
   },
 }
 
+// ─── Debts ────────────────────────────────────────────────────────────────────
+export const debtsAPI = {
+  list: (activeOnly = true) => api.get('/debts', { params: { active_only: activeOnly } }),
+  create: (data: any) => api.post('/debts', data),
+  update: (id: string, data: any) => api.patch(`/debts/${id}`, data),
+  delete: (id: string) => api.delete(`/debts/${id}`),
+  summary: () => api.get('/debts/summary'),
+}
+
 export default api

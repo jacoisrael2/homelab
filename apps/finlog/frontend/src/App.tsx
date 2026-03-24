@@ -8,6 +8,7 @@ import TransactionsPage from './pages/TransactionsPage'
 import InvestmentsPage from './pages/InvestmentsPage'
 import ImportPage from './pages/ImportPage'
 import AIInsightsPage from './pages/AIInsightsPage'
+import DebtsPage from './pages/DebtsPage'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated())
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="investments" element={<InvestmentsPage />} />
         <Route path="import" element={<ImportPage />} />
         <Route path="ai-insights" element={<AIInsightsPage />} />
+        <Route path="debts" element={<DebtsPage />} />
       </Route>
     </Routes>
   )

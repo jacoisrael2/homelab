@@ -7,6 +7,7 @@ const NAV = [
   { to: '/dashboard', icon: '📊', label: 'Dashboard' },
   { to: '/transactions', icon: '💳', label: 'Transações' },
   { to: '/investments', icon: '📈', label: 'Investimentos' },
+  { to: '/debts', icon: '🏦', label: 'Dívidas' },
   { to: '/import', icon: '📥', label: 'Importar Extrato' },
   { to: '/ai-insights', icon: '🤖', label: 'IA Insights' },
 ]
