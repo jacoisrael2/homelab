@@ -174,6 +174,7 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
     type: txn?.type ?? 'expense',
     date: txn?.date ? txn.date.split('T')[0] : new Date().toISOString().split('T')[0],
     category_id: txn?.category?.id ?? '',
+    account: txn?.account ?? '',
     notes: txn?.notes ?? '',
   })
   const [loading, setLoading] = useState(false)
@@ -182,7 +183,7 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
     e.preventDefault()
     setLoading(true)
     try {
-      const payload = { ...form, amount: Number(form.amount), category_id: form.category_id || null }
+      const payload = { ...form, amount: Number(form.amount), category_id: form.category_id || null, account: form.account || null }
       if (txn) {
         await transactionsAPI.update(txn.id, payload)
         toast.success('Transação atualizada')
@@ -237,6 +238,10 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
                 ))}
               </select>
             </div>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Conta / Banco</label>
+            <input className="input" placeholder="Ex: Nubank, Itaú, Cartão XP" value={form.account} onChange={e => setForm({...form, account: e.target.value})} />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Notas</label>
