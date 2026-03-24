@@ -9,10 +9,5 @@ resources:
   - travel-log/k8s/flux/imagepolicy-backend.yaml
   - travel-log/k8s/flux/imagepolicy-frontend.yaml
   - travel-log/k8s/flux/imageupdateautomation.yaml
-  # travel-budget-app
-  - travel-budget-app/k8s/flux/gitrepository.yaml
-  - travel-budget-app/k8s/flux/kustomization.yaml
-  # adventurelog
-  - adventurelog/flux/kustomization.yaml
   # finlog
   - finlog/flux/gitops.yaml
