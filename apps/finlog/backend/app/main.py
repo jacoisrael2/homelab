@@ -18,6 +18,7 @@ from app.api.routes import (
     ai_insights,
     dashboard,
 )
+from app.api.routes.auth import seed_missing_categories
 
 logger = setup_logging()
 
@@ -28,6 +29,10 @@ async def lifespan(app: FastAPI):
     logger.info("Starting FinLog backend...")
     await init_db()
     logger.info("Database initialized.")
+    from app.db.session import AsyncSessionLocal
+    async with AsyncSessionLocal() as db:
+        await seed_missing_categories(db)
+    logger.info("Categories seeded.")
     yield
     logger.info("Shutting down FinLog backend...")
 

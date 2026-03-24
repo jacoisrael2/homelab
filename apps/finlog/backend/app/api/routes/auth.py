@@ -29,6 +29,15 @@ DEFAULT_CATEGORIES = [
     ("💰", "Salário", "#22c55e", True),
     ("📈", "Investimentos", "#3b82f6", True),
     ("🎁", "Outros", "#9ca3af", False),
+    ("📱", "Plano Móvel", "#6366f1", False),
+    ("🌐", "Internet", "#6366f1", False),
+    ("🏠", "Financiamento Imóvel", "#ef4444", False),
+    ("🚗", "Financiamento Veículo", "#f97316", False),
+    ("📋", "Impostos", "#dc2626", False),
+    ("💳", "Fatura Cartão", "#8b5cf6", False),
+    ("💼", "Salário", "#22c55e", True),
+    ("🎁", "Bônus / 13º", "#16a34a", True),
+    ("🏦", "Rendimento", "#3b82f6", True),
 ]
 
 
@@ -45,6 +54,32 @@ async def _seed_categories(user_id, db: AsyncSession):
         )
         db.add(cat)
     await db.commit()
+
+
+async def seed_missing_categories(db: AsyncSession):
+    """Add missing default categories to all existing users (idempotent)."""
+    result = await db.execute(select(User))
+    users = result.scalars().all()
+    for user in users:
+        existing = await db.execute(
+            select(Category.name).where(Category.user_id == user.id)
+        )
+        existing_names = {row[0] for row in existing.all()}
+        added = False
+        for icon, name, color, is_income in DEFAULT_CATEGORIES:
+            if name not in existing_names:
+                db.add(Category(
+                    user_id=user.id,
+                    name=name,
+                    icon=icon,
+                    color=color,
+                    is_income=is_income,
+                    is_system=True,
+                ))
+                existing_names.add(name)
+                added = True
+        if added:
+            await db.commit()
 
 
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
