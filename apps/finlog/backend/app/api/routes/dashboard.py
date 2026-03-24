@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import select, func, and_, case
+from sqlalchemy import select, func, and_, case, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -135,8 +135,8 @@ async def get_monthly_trend(
             ).label("expenses"),
         )
         .where(Transaction.user_id == current_user.id)
-        .group_by(func.to_char(Transaction.date, "YYYY-MM"))
-        .order_by(func.to_char(Transaction.date, "YYYY-MM").desc())
+        .group_by(text("1"))
+        .order_by(text("1 desc"))
         .limit(months)
     )
     rows = result.all()
@@ -160,8 +160,8 @@ async def get_available_months(
     result = await db.execute(
         select(func.to_char(Transaction.date, "YYYY-MM").label("month"))
         .where(Transaction.user_id == current_user.id)
-        .group_by(func.to_char(Transaction.date, "YYYY-MM"))
-        .order_by(func.to_char(Transaction.date, "YYYY-MM").desc())
+        .group_by(text("1"))
+        .order_by(text("1 desc"))
     )
     months = [r.month for r in result.all()]
     return {"months": months, "latest": months[0] if months else None}
