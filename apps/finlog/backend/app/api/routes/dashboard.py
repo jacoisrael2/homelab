@@ -150,3 +150,18 @@ async def get_monthly_trend(
         )
         for r in reversed(rows)
     ]
+
+
+@router.get("/available-months")
+async def get_available_months(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    result = await db.execute(
+        select(func.to_char(Transaction.date, "YYYY-MM").label("month"))
+        .where(Transaction.user_id == current_user.id)
+        .group_by(func.to_char(Transaction.date, "YYYY-MM"))
+        .order_by(func.to_char(Transaction.date, "YYYY-MM").desc())
+    )
+    months = [r.month for r in result.all()]
+    return {"months": months, "latest": months[0] if months else None}

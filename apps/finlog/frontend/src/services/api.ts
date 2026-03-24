@@ -68,6 +68,7 @@ export const dashboardAPI = {
     api.get('/dashboard/category-breakdown', { params: { month, year } }),
   monthlyTrend: (months?: number) =>
     api.get('/dashboard/monthly-trend', { params: { months } }),
+  availableMonths: () => api.get('/dashboard/available-months'),
 }
 
 // ─── AI ───────────────────────────────────────────────────────────────────────
@@ -85,6 +86,7 @@ export const importAPI = {
     form.append('file', file)
     return api.post('/imports/upload', form, {
       headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 120000,
     })
   },
 }
