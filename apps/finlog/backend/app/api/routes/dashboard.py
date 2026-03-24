@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import select, func, and_
+from sqlalchemy import select, func, and_, case
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -128,10 +128,10 @@ async def get_monthly_trend(
         select(
             func.to_char(Transaction.date, "YYYY-MM").label("month"),
             func.sum(
-                func.case((Transaction.type == TransactionType.INCOME, Transaction.amount), else_=0)
+                case((Transaction.type == TransactionType.INCOME, Transaction.amount), else_=0)
             ).label("income"),
             func.sum(
-                func.case((Transaction.type == TransactionType.EXPENSE, Transaction.amount), else_=0)
+                case((Transaction.type == TransactionType.EXPENSE, Transaction.amount), else_=0)
             ).label("expenses"),
         )
         .where(Transaction.user_id == current_user.id)
