@@ -9,6 +9,7 @@ const fmt = (v: number) =>
 export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<any[]>([])
   const [categories, setCategories] = useState<any[]>([])
+  const [incomeSources, setIncomeSources] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('')
@@ -20,13 +21,15 @@ export default function TransactionsPage() {
   const loadData = async () => {
     setLoading(true)
     try {
-      const [txnRes, catRes] = await Promise.all([
+      const [txnRes, catRes, srcRes] = await Promise.all([
         transactionsAPI.list({ page, page_size: 20, search: search || undefined, type: typeFilter || undefined }),
         categoriesAPI.list(),
+        transactionsAPI.sources(),
       ])
       setTransactions(txnRes.data.items)
       setTotal(txnRes.data.total)
       setCategories(catRes.data)
+      setIncomeSources(srcRes.data.sources || [])
     } catch {
       toast.error('Erro ao carregar transações')
     }
@@ -102,6 +105,9 @@ export default function TransactionsPage() {
                 </td>
                 <td className="px-4 py-3">
                   <div className="font-medium text-gray-900 truncate max-w-xs">{txn.description}</div>
+                  {txn.source_name && (
+                    <div className="text-xs text-gray-400 mt-0.5">{txn.source_name}</div>
+                  )}
                   {txn.ai_classified && !txn.user_reviewed && (
                     <span className="text-xs text-purple-500">🤖 classificado por IA</span>
                   )}
@@ -159,6 +165,7 @@ export default function TransactionsPage() {
         <TransactionModal
           txn={editTxn}
           categories={categories}
+          incomeSources={incomeSources}
           onClose={() => setShowModal(false)}
           onSaved={loadData}
         />
@@ -167,7 +174,7 @@ export default function TransactionsPage() {
   )
 }
 
-function TransactionModal({ txn, categories, onClose, onSaved }: any) {
+function TransactionModal({ txn, categories, incomeSources, onClose, onSaved }: any) {
   const [form, setForm] = useState({
     description: txn?.description ?? '',
     amount: txn?.amount ?? '',
@@ -176,14 +183,34 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
     category_id: txn?.category?.id ?? '',
     account: txn?.account ?? '',
     notes: txn?.notes ?? '',
+    source_name: txn?.source_name ?? '',
+    source_document: txn?.source_document ?? '',
+    source_type: txn?.source_type ?? 'clt',
+    payment_type: txn?.payment_type ?? 'salary',
   })
   const [loading, setLoading] = useState(false)
+
+  const isIncome = form.type === 'income'
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     try {
-      const payload = { ...form, amount: Number(form.amount), category_id: form.category_id || null, account: form.account || null }
+      const payload: any = {
+        description: form.description,
+        amount: Number(form.amount),
+        type: form.type,
+        date: form.date,
+        category_id: form.category_id || null,
+        account: form.account || null,
+        notes: form.notes || null,
+      }
+      if (isIncome) {
+        payload.source_name = form.source_name || null
+        payload.source_document = form.source_document || null
+        payload.source_type = form.source_type || null
+        payload.payment_type = form.payment_type || null
+      }
       if (txn) {
         await transactionsAPI.update(txn.id, payload)
         toast.success('Transação atualizada')
@@ -201,7 +228,7 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
+      <div className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between px-6 py-4 border-b">
           <h2 className="font-semibold text-gray-900">{txn ? 'Editar' : 'Nova'} Transação</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">✕</button>
@@ -209,16 +236,17 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Descrição</label>
-            <input className="input" value={form.description} onChange={e => setForm({...form, description: e.target.value})} required />
+            <input className="input" value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} required />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Valor</label>
-              <input type="number" step="0.01" min="0" className="input" value={form.amount} onChange={e => setForm({...form, amount: e.target.value})} required />
+              <input type="number" step="0.01" min="0" className="input" value={form.amount}
+                onChange={e => setForm({ ...form, amount: e.target.value })} required />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Tipo</label>
-              <select className="input" value={form.type} onChange={e => setForm({...form, type: e.target.value})}>
+              <select className="input" value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>
                 <option value="expense">Despesa</option>
                 <option value="income">Receita</option>
               </select>
@@ -227,11 +255,13 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Data</label>
-              <input type="date" className="input" value={form.date} onChange={e => setForm({...form, date: e.target.value})} required />
+              <input type="date" className="input" value={form.date}
+                onChange={e => setForm({ ...form, date: e.target.value })} required />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Categoria</label>
-              <select className="input" value={form.category_id} onChange={e => setForm({...form, category_id: e.target.value})}>
+              <select className="input" value={form.category_id}
+                onChange={e => setForm({ ...form, category_id: e.target.value })}>
                 <option value="">Sem categoria</option>
                 {categories.map((c: any) => (
                   <option key={c.id} value={c.id}>{c.icon} {c.name}</option>
@@ -239,13 +269,67 @@ function TransactionModal({ txn, categories, onClose, onSaved }: any) {
               </select>
             </div>
           </div>
+
+          {/* Income-only source fields */}
+          {isIncome && (
+            <div className="rounded-lg border border-green-100 bg-green-50 p-4 space-y-3">
+              <p className="text-xs font-semibold text-green-700 uppercase tracking-wide">📄 Fonte Pagadora</p>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Nome da Fonte</label>
+                <input
+                  className="input"
+                  list="sources-list"
+                  placeholder="Ex: NTT Data, Consultoria XYZ"
+                  value={form.source_name}
+                  onChange={e => setForm({ ...form, source_name: e.target.value })}
+                />
+                <datalist id="sources-list">
+                  {incomeSources.map((s: string) => <option key={s} value={s} />)}
+                </datalist>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">CNPJ/CPF (opcional)</label>
+                <input
+                  className="input"
+                  placeholder="00.000.000/0001-00"
+                  value={form.source_document}
+                  onChange={e => setForm({ ...form, source_document: e.target.value })}
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de vínculo</label>
+                  <select className="input" value={form.source_type}
+                    onChange={e => setForm({ ...form, source_type: e.target.value })}>
+                    <option value="clt">CLT</option>
+                    <option value="cnpj">CNPJ/PJ</option>
+                    <option value="other">Outros</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de pagamento</label>
+                  <select className="input" value={form.payment_type}
+                    onChange={e => setForm({ ...form, payment_type: e.target.value })}>
+                    <option value="salary">Salário</option>
+                    <option value="advance">Adiantamento</option>
+                    <option value="consulting">Honorários/Consultoria</option>
+                    <option value="dividend">Dividendos</option>
+                    <option value="other">Outros</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Conta / Banco</label>
-            <input className="input" placeholder="Ex: Nubank, Itaú, Cartão XP" value={form.account} onChange={e => setForm({...form, account: e.target.value})} />
+            <input className="input" placeholder="Ex: Nubank, Itaú, Cartão XP" value={form.account}
+              onChange={e => setForm({ ...form, account: e.target.value })} />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Notas</label>
-            <textarea className="input" rows={2} value={form.notes} onChange={e => setForm({...form, notes: e.target.value})} />
+            <textarea className="input" rows={2} value={form.notes}
+              onChange={e => setForm({ ...form, notes: e.target.value })} />
           </div>
           <div className="flex gap-3 pt-2">
             <button type="button" className="btn-secondary flex-1" onClick={onClose}>Cancelar</button>

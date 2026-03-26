@@ -11,11 +11,21 @@ const DEBT_TYPE_LABELS: Record<string, string> = {
   tax: '📋 Imposto',
   subscription: '🔄 Assinatura',
   other: '📦 Outros',
+  energy: '⚡ Energia',
+  water: '💧 Água',
+  mobile: '📱 Plano Móvel',
+  internet: '🌐 Internet',
+  health_plan: '🏥 Plano de Saúde',
+  cnpj_tax: '🏢 Imposto CNPJ',
+  vehicle_tax: '🚗 IPVA',
+  property_tax: '🏠 IPTU',
+  condo: '🏢 Condomínio',
 }
 
 const EMPTY_FORM = {
   name: '',
   type: 'subscription',
+  variability: 'fixed',
   monthly_amount: '',
   total_amount: '0',
   remaining_installments: '',
@@ -79,12 +89,15 @@ export default function DebtsPage() {
     load()
   }
 
+  const fixedTotal = debts.filter(d => d.variability === 'fixed').reduce((s, d) => s + Number(d.monthly_amount), 0)
+  const variableTotal = debts.filter(d => d.variability === 'variable').reduce((s, d) => s + Number(d.monthly_amount), 0)
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Dívidas & Compromissos</h1>
-          <p className="text-gray-500 text-sm mt-1">Controle seus compromissos financeiros fixos</p>
+          <p className="text-gray-500 text-sm mt-1">Controle seus compromissos financeiros</p>
         </div>
         <button onClick={() => setShowModal(true)}
           className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
@@ -95,12 +108,24 @@ export default function DebtsPage() {
       {/* Summary cards */}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="card flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-2xl">💸</div>
-            <div>
-              <p className="text-sm text-gray-500">Comprometido/mês</p>
-              <p className="text-2xl font-bold text-red-600">{fmt(Number(summary.total_monthly_committed))}</p>
-              <p className="text-xs text-gray-400">{summary.active_count} compromissos ativos</p>
+          <div className="card">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-xl bg-red-50 flex items-center justify-center text-2xl">💸</div>
+              <div className="flex-1">
+                <p className="text-sm text-gray-500">Comprometido/mês</p>
+                <p className="text-2xl font-bold text-red-600">{fmt(Number(summary.total_monthly_committed))}</p>
+                <p className="text-xs text-gray-400 mt-1">{summary.active_count} compromissos ativos</p>
+              </div>
+            </div>
+            <div className="mt-3 pt-3 border-t border-gray-100 grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <span className="text-gray-500">Fixo: </span>
+                <span className="font-medium text-blue-600">{fmt(fixedTotal)}</span>
+              </div>
+              <div>
+                <span className="text-gray-500">Variável: </span>
+                <span className="font-medium text-yellow-600">~{fmt(variableTotal)}</span>
+              </div>
             </div>
           </div>
           <div className="card flex items-start gap-4">
@@ -150,11 +175,15 @@ export default function DebtsPage() {
                     ? Math.min(100, Math.round((1 - debt.remaining_installments / (debt.total_amount / debt.monthly_amount)) * 100))
                     : null
                   const isDueSoon = Math.abs(debt.due_day - today) <= 5
+                  const isVariable = debt.variability === 'variable'
                   return (
                     <div key={debt.id} className="px-4 py-3 flex items-center gap-3">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-medium text-gray-800 text-sm">{debt.name}</span>
+                          <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${isVariable ? 'bg-yellow-100 text-yellow-700' : 'bg-blue-100 text-blue-700'}`}>
+                            {isVariable ? 'Variável' : 'Fixo'}
+                          </span>
                           {isDueSoon && <span className="text-xs bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded">Vence dia {debt.due_day}</span>}
                         </div>
                         {debt.remaining_installments != null && (
@@ -167,7 +196,10 @@ export default function DebtsPage() {
                         )}
                       </div>
                       <div className="text-right">
-                        <p className="font-semibold text-gray-900 text-sm">{fmt(Number(debt.monthly_amount))}</p>
+                        <p className="font-semibold text-gray-900 text-sm">
+                          {isVariable ? '~' : ''}{fmt(Number(debt.monthly_amount))}
+                        </p>
+                        {isVariable && <p className="text-xs text-gray-400 italic">estimado</p>}
                         <p className="text-xs text-gray-400">dia {debt.due_day}</p>
                       </div>
                       <button onClick={() => handleDeactivate(debt.id)}
@@ -193,22 +225,37 @@ export default function DebtsPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Nome *</label>
                 <input className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                  placeholder="Ex: Financiamento Casa, Fatura Nubank"
+                  placeholder="Ex: Financiamento Casa, Conta de Energia"
                   value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Tipo *</label>
-                <select className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                  value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
-                  {Object.entries(DEBT_TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Valor Mensal (R$) *</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tipo *</label>
+                  <select className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
+                    {Object.entries(DEBT_TYPE_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de valor *</label>
+                  <select className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    value={form.variability} onChange={e => setForm(f => ({ ...f, variability: e.target.value }))}>
+                    <option value="fixed">Fixo</option>
+                    <option value="variable">Variável</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    {form.variability === 'variable' ? 'Valor estimado/mês (R$) *' : 'Valor Mensal (R$) *'}
+                  </label>
                   <input type="number" step="0.01" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
                     placeholder="0,00" value={form.monthly_amount}
                     onChange={e => setForm(f => ({ ...f, monthly_amount: e.target.value }))} />
+                  {form.variability === 'variable' && (
+                    <p className="text-xs text-yellow-600 mt-1">⚠️ Valor estimado — variará todo mês</p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Dia Vencimento *</label>
@@ -226,7 +273,7 @@ export default function DebtsPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Parcelas Restantes</label>
                   <input type="number" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                    placeholder="deixe vazio se sem prazo" value={form.remaining_installments}
+                    placeholder="sem prazo" value={form.remaining_installments}
                     onChange={e => setForm(f => ({ ...f, remaining_installments: e.target.value }))} />
                 </div>
               </div>

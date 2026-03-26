@@ -42,6 +42,7 @@ export const transactionsAPI = {
   create: (data: any) => api.post('/transactions', data),
   update: (id: string, data: any) => api.patch(`/transactions/${id}`, data),
   delete: (id: string) => api.delete(`/transactions/${id}`),
+  sources: () => api.get('/transactions/sources'),
 }
 
 // ─── Categories ───────────────────────────────────────────────────────────────
@@ -62,13 +63,14 @@ export const investmentsAPI = {
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 export const dashboardAPI = {
-  summary: (month?: number, year?: number) =>
-    api.get('/dashboard/summary', { params: { month, year } }),
-  categoryBreakdown: (month?: number, year?: number) =>
-    api.get('/dashboard/category-breakdown', { params: { month, year } }),
+  summary: (params?: Record<string, any>) =>
+    api.get('/dashboard/summary', { params }),
+  categoryBreakdown: (params?: Record<string, any>) =>
+    api.get('/dashboard/category-breakdown', { params }),
   monthlyTrend: (months?: number) =>
     api.get('/dashboard/monthly-trend', { params: { months } }),
   availableMonths: () => api.get('/dashboard/available-months'),
+  debtsSummary: () => api.get('/dashboard/debts-summary'),
 }
 
 // ─── AI ───────────────────────────────────────────────────────────────────────
