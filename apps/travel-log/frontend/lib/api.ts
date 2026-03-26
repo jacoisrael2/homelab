@@ -1,7 +1,7 @@
 import type {
   Trip, Destination, Activity, Expense, ExpenseCategory,
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
-  TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
+  TripBudget, Reservation, ScheduledChargesSummary, WorldCountry, WorldCity, DailyAlert,
   DailyPlan, PlanVisit, OptimizeResponse, SpiritualGuideResponse, ChatResponse,
   CommittedExpense, FoodSuggestion, TravelDocumentMeta,
 } from './types'
@@ -87,6 +87,13 @@ export const updateReservation = (id: string, data: Partial<Reservation>) =>
   req<Reservation>(`/reservations/${id}`, { method: 'PUT', body: JSON.stringify(data) })
 export const deleteReservation = (id: string) =>
   req<void>(`/reservations/${id}`, { method: 'DELETE' })
+export const getScheduledCharges = (tripId: string) =>
+  req<ScheduledChargesSummary>(`/trips/${tripId}/scheduled-charges`, { cache: 'no-store' })
+export const markReservationCharged = (id: string) =>
+  req<Reservation>(`/reservations/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify({ already_charged: true }),
+  })
 
 // ── Trip Budgets ────────────────────────────────────────────────────────────
 export const getTripBudgets = (tripId: string) =>

@@ -12,11 +12,16 @@ A mobile-first travel itinerary and budget tracker with multi-currency support. 
 
 - **Itinerary management** — cities, dates, accommodation, transport per stop
 - **Trip timeline** — card-based route view with upcoming/current/completed status
-- **Budget tracking** — set total budget per trip, log daily expenses by category
-- **Multi-currency** — BRL, EUR, USD (fiat) + USDC, USDT (stablecoins, 1:1 USD)
+- **Multi-currency budgets** — per-currency "cofrinhos" (BRL, EUR, USD, USDT, etc.) — independent budget allocations per trip
+- **Multi-currency expenses** — log in any currency; conversion to base currency is automatic and stored permanently
+- **Daily limit** — smart per-day budget calculated from remaining balance ÷ days left; shows today's spend vs limit
+- **Wise Card scheduled charges** — track future debits (hotel check-ins, flight payments) and see what's truly available
+- **Comidas Típicas com IA** — Claude AI suggests 8 typical local dishes per city, respecting dietary restrictions
+- **Cofre de documentos** — upload and store passports, visas, tickets, hotel confirmations (PDF/images); view inline or download
 - **Live conversion** — expense form shows converted amount in base currency as you type
 - **Exchange rate cache** — rates fetched from external API and stored in PostgreSQL; never called on every request
 - **Visual analytics** — Recharts: pie by category, bar by city, line chart over time
+- **PT-BR localization** — all UI labels, dates and currency formatting in Brazilian Portuguese
 - **Dark / light mode** — system-aware, toggleable
 - **Mobile-first** — responsive layout with collapsible sidebar
 
@@ -101,22 +106,27 @@ flowchart TD
 apps/travel-log/
 ├── backend/                   # FastAPI application
 │   ├── app/
-│   │   ├── api/routes/        # trips, destinations, activities, expenses, currencies
-│   │   ├── models/            # SQLAlchemy 2.0 models
+│   │   ├── api/routes/        # trips, budgets, expenses, reservations, food, documents, ...
+│   │   ├── models/            # SQLAlchemy 2.0 models (trip, expense, budget, reservation, food, document, ...)
 │   │   ├── schemas/           # Pydantic v2 schemas
 │   │   ├── services/          # exchange_rate_service, currency_service
 │   │   ├── database/          # async engine, session, Base
 │   │   └── main.py            # FastAPI app + CORS + router registration
-│   ├── alembic/               # Database migrations
+│   ├── alembic/               # 15 database migrations
 │   ├── schema.sql             # Full DDL (reference)
 │   ├── Dockerfile             # Multi-stage build
 │   └── requirements.txt
 ├── frontend/                  # Next.js 14 application
 │   ├── app/                   # App Router pages
-│   │   └── trips/[id]/        # Trip detail, destinations, expenses, budget
-│   ├── components/            # layout, trips, destinations, expenses, currency
+│   │   ├── trips/[id]/        # Trip detail, destinations, expenses, reservations, budget
+│   │   ├── expenses/          # Global expenses view (trip selector)
+│   │   ├── reservations/      # Global reservations view (trip selector)
+│   │   ├── food/              # AI food suggestions per city
+│   │   └── documents/         # Document safe (upload, view, download)
+│   ├── components/            # layout, budget, expenses, reservations, currency, ai, ...
 │   ├── lib/                   # api.ts, types.ts, utils.ts
 │   └── Dockerfile             # Multi-stage build (standalone output)
+├── docker-compose.yml         # Local development stack
 ├── k8s/
 │   ├── base/                  # All K8s manifests (namespace → ingress)
 │   ├── flux/                  # FluxCD GitRepository, Kustomization, Image Automation
@@ -147,7 +157,8 @@ kubectl create secret docker-registry ghcr-auth \
 ### 2. Update the K8s secret with real credentials
 
 ```bash
-# Edit k8s/base/secret.yaml — replace 'changeme-replace-before-apply'
+# Edit k8s/base/secret.yaml — replace placeholder values
+# ANTHROPIC_API_KEY is required for the /food AI features
 kubectl apply -f apps/travel-log/k8s/base/secret.yaml
 ```
 
@@ -194,6 +205,82 @@ FluxCD Kustomize Controller
     ↓
 ✅ travel-log.jaco.lab live with new version
 ```
+
+---
+
+## Local Development (docker compose)
+
+```bash
+# Clone and start
+git clone https://github.com/jacoisrael2/homelab
+cd homelab/apps/travel-log
+
+# Start all services (postgres + backend + frontend)
+docker compose up --build
+
+# With AI food feature enabled:
+ANTHROPIC_API_KEY=sk-ant-... docker compose up --build
+```
+
+Services after startup:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8000/api
+- Swagger UI: http://localhost:8000/api/docs
+
+The backend runs `alembic upgrade head` on startup automatically.
+
+---
+
+## Configurando IA de Comidas
+
+The `/food` page uses the [Anthropic Claude API](https://console.anthropic.com) to suggest typical local dishes per city, respecting dietary restrictions configured per trip.
+
+**Setup:**
+
+1. Get an API key at https://console.anthropic.com
+2. Set it as a secret:
+
+   ```bash
+   # docker compose (local dev)
+   ANTHROPIC_API_KEY=sk-ant-... docker compose up
+
+   # Kubernetes
+   kubectl edit secret travel-log-secret -n travel-log
+   # Set ANTHROPIC_API_KEY to your key (base64-encoded)
+   ```
+
+**Configuration per trip:**
+
+In the trip creation / edit form, set:
+- **Restrições Alimentares**: JSON array of dietary restrictions, e.g. `["sem pimenta", "sem frutos do mar"]`
+- **Notas Gastronômicas**: Free-text notes about preferences
+
+The AI prompt includes these restrictions as mandatory — dishes are marked `is_safe: false` when they violate them.
+
+Suggestions are cached in the `food_suggestions` table for 24 hours to minimize API calls. Force a refresh with the "Atualizar IA" button.
+
+---
+
+## Gerenciamento de Documentos
+
+The `/documents` page stores travel documents (passports, visas, tickets, hotel PDFs) directly in PostgreSQL as binary data — no S3 or external storage needed.
+
+- **Supported formats**: PDF, JPG, JPEG, PNG, WEBP, GIF, HEIC (up to 20 MB each)
+- **Categories**: Passaporte, Vistos, Passagens, Hotéis, Seguros, Identidade, Vacinação, Outros
+- **Thumbnails**: Image thumbnails generated server-side with Pillow
+- **Sensitive flag**: 🔒 badge marks confidential documents
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DATABASE_URL` | ✅ | PostgreSQL async connection string |
+| `CORS_ORIGINS` | ✅ | JSON array of allowed origins |
+| `EXCHANGE_RATE_API_KEY` | ❌ | ExchangeRate-API.com key (optional; falls back to open API) |
+| `EXCHANGE_RATE_CACHE_HOURS` | ❌ | Hours to cache exchange rates (default: 24) |
+| `ANTHROPIC_API_KEY` | ❌ | Required only for `/food` AI suggestions |
 
 ---
 

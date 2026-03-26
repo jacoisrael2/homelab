@@ -138,10 +138,22 @@ export interface Reservation {
   amount?: number
   currency_code?: string
   card_charge_date?: string
+  payment_method?: string
+  is_scheduled_charge: boolean
+  already_charged: boolean
   notes?: string
   url?: string
   status: 'BOOKED' | 'PENDING' | 'REQUIRED' | 'CANCELLED'
   created_at: string
+}
+
+export interface ScheduledChargesSummary {
+  pending_items: Reservation[]
+  pending_total: number
+  pending_currency: string
+  already_charged_total: number
+  available_after_all?: number
+  strategy_tip: string
 }
 
 export interface TripBudget {

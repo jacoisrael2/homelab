@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Plane, LayoutDashboard, Map, X, UtensilsCrossed, FolderLock } from 'lucide-react'
+import { Plane, LayoutDashboard, MapPin, Receipt, Briefcase, UtensilsCrossed, FolderLock, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import ThemeToggle from './ThemeToggle'
 
@@ -12,10 +12,12 @@ interface SidebarProps {
 }
 
 const navItems = [
-  { href: '/',           label: 'Dashboard',  icon: LayoutDashboard },
-  { href: '/trips',      label: 'Trips',      icon: Map },
-  { href: '/food',       label: 'Comidas',    icon: UtensilsCrossed },
-  { href: '/documents',  label: 'Documentos', icon: FolderLock },
+  { href: '/',           label: 'Dashboard',  icon: LayoutDashboard, color: '' },
+  { href: '/trips',      label: 'Viagens',    icon: MapPin,          color: '' },
+  { href: '/expenses',   label: 'Gastos',     icon: Receipt,         color: '' },
+  { href: '/reservations', label: 'Reservas', icon: Briefcase,       color: '' },
+  { href: '/food',       label: 'Comidas',    icon: UtensilsCrossed, color: 'text-amber-600 dark:text-amber-400' },
+  { href: '/documents',  label: 'Documentos', icon: FolderLock,      color: 'text-violet-600 dark:text-violet-400' },
 ]
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
@@ -60,7 +62,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
 
         {/* Nav */}
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-thin">
-          {navItems.map(({ href, label, icon: Icon }) => {
+          {navItems.map(({ href, label, icon: Icon, color }) => {
             const active = pathname === href || (href !== '/' && pathname.startsWith(href))
             return (
               <Link
@@ -74,7 +76,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                     : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100'
                 )}
               >
-                <Icon size={18} />
+                <Icon size={18} className={active ? '' : color} />
                 {label}
               </Link>
             )

@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: travellog
+      POSTGRES_USER: travellog
+      POSTGRES_PASSWORD: dev_password_2026
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U travellog -d travellog"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://travellog:dev_password_2026@postgres:5432/travellog
+      CORS_ORIGINS: '["http://localhost:3000","http://frontend:3000"]'
+      EXCHANGE_RATE_CACHE_HOURS: 24
+      # Optional: set your ExchangeRate API key if you have one
+      EXCHANGE_RATE_API_KEY:
+      # Optional: set your Anthropic API key to enable the food AI feature.
+      # Get a key at https://console.anthropic.com and set it here or export it
+      # in your shell before running: ANTHROPIC_API_KEY=sk-ant-... docker compose up
+      ANTHROPIC_API_KEY:
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    environment:
+      # URL used by the browser to reach the API
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      # URL used by Next.js server-side (SSR/RSC) to reach the API inside Docker
+      INTERNAL_API_URL: http://backend:8000/api
+
+volumes:
+  postgres_data:
