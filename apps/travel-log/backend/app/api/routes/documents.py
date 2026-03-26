@@ -1,4 +1,5 @@
 import io
+import urllib.parse
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Query
 from fastapi.responses import Response
@@ -118,10 +119,11 @@ async def view_document(doc_id: int, db: AsyncSession = Depends(get_db)):
     doc = result.scalar_one_or_none()
     if not doc:
         raise HTTPException(status_code=404, detail="Documento não encontrado")
+    encoded_name = urllib.parse.quote(doc.file_name, safe='')
     return Response(
-        content=doc.file_data,
+        content=bytes(doc.file_data) if isinstance(doc.file_data, memoryview) else doc.file_data,
         media_type=doc.file_type,
-        headers={"Content-Disposition": f'inline; filename="{doc.file_name}"'},
+        headers={"Content-Disposition": f"inline; filename*=UTF-8''{encoded_name}"},
     )
 
 
@@ -131,10 +133,11 @@ async def download_document(doc_id: int, db: AsyncSession = Depends(get_db)):
     doc = result.scalar_one_or_none()
     if not doc:
         raise HTTPException(status_code=404, detail="Documento não encontrado")
+    encoded_name = urllib.parse.quote(doc.file_name, safe='')
     return Response(
-        content=doc.file_data,
+        content=bytes(doc.file_data) if isinstance(doc.file_data, memoryview) else doc.file_data,
         media_type=doc.file_type,
-        headers={"Content-Disposition": f'attachment; filename="{doc.file_name}"'},
+        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{encoded_name}"},
     )
 
 
