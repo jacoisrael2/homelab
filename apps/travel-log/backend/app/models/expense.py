@@ -48,6 +48,7 @@ class Expense(Base):
     )
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     expense_date: Mapped[date] = mapped_column(Date, nullable=False)
+    payment_method: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
     receipt_url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), default=datetime.utcnow, nullable=False

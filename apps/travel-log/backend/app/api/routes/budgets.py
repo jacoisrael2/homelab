@@ -35,7 +35,7 @@ async def create_budget(
             detail=f"Budget allocation for {code} already exists on this trip",
         )
 
-    budget = TripBudget(trip_id=trip_id, currency_code=code, amount=body.amount)
+    budget = TripBudget(trip_id=trip_id, currency_code=code, amount=body.amount, notes=body.notes)
     db.add(budget)
     await db.flush()
     await db.refresh(budget)
@@ -60,6 +60,8 @@ async def update_budget(
         raise HTTPException(status_code=404, detail="Budget allocation not found")
 
     budget.amount = body.amount
+    if body.notes is not None:
+        budget.notes = body.notes
     await db.flush()
     await db.refresh(budget)
     return budget

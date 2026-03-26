@@ -1,5 +1,6 @@
 from datetime import datetime
-from sqlalchemy import String, Numeric, ForeignKey
+from typing import Optional
+from sqlalchemy import String, Numeric, Text, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
 from app.database.session import Base
@@ -20,6 +21,7 @@ class TripBudget(Base):
         String(10), ForeignKey("currencies.code"), primary_key=True
     )
     amount: Mapped[float] = mapped_column(Numeric(15, 2), nullable=False)
+    notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), default=datetime.utcnow, nullable=False
     )

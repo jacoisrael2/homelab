@@ -48,6 +48,12 @@ spec:
                   name: openai-api-key
                   key: key
                   optional: true
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: travel-log-secret
+                  key: ANTHROPIC_API_KEY
+                  optional: true
           volumeMounts:
             - name: uploads
               mountPath: /app/uploads

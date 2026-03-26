@@ -15,6 +15,8 @@ export interface Trip {
   end_date: string
   total_budget: number
   base_currency_code: string
+  dietary_restrictions?: string
+  cuisine_notes?: string
   created_at: string
   updated_at: string
 }
@@ -95,6 +97,7 @@ export interface Expense {
   description?: string
   expense_date: string
   receipt_url?: string
+  payment_method?: string
   created_at: string
   updated_at: string
 }
@@ -145,6 +148,7 @@ export interface TripBudget {
   trip_id: string
   currency_code: string
   amount: number
+  notes?: string
   created_at: string
 }
 
@@ -297,4 +301,39 @@ export interface CommittedExpense {
   notes?: string
   status: 'pending' | 'charged' | 'cancelled'
   created_at: string
+}
+
+export interface FoodDish {
+  name: string
+  local_name?: string
+  description: string
+  where_to_find?: string
+  price_range_eur?: string
+  spicy_level: number
+  is_safe: boolean
+  warning?: string
+}
+
+export interface FoodSuggestion {
+  id: number
+  trip_id: string
+  destination_id: string
+  city: string
+  dishes: FoodDish[]
+  created_at: string
+  cached: boolean
+}
+
+export interface TravelDocumentMeta {
+  id: number
+  trip_id: string
+  name: string
+  category: string
+  file_name: string
+  file_type: string
+  file_size: number
+  notes?: string
+  is_sensitive: boolean
+  created_at: string
+  has_thumbnail: boolean
 }

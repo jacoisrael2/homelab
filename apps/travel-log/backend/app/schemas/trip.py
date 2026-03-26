@@ -12,6 +12,8 @@ class TripCreate(BaseModel):
     end_date: date
     total_budget: float
     base_currency_code: str
+    dietary_restrictions: Optional[str] = None
+    cuisine_notes: Optional[str] = None
 
 
 class TripUpdate(BaseModel):
@@ -21,6 +23,8 @@ class TripUpdate(BaseModel):
     end_date: Optional[date] = None
     total_budget: Optional[float] = None
     base_currency_code: Optional[str] = None
+    dietary_restrictions: Optional[str] = None
+    cuisine_notes: Optional[str] = None
 
 
 class TripRead(BaseModel):
@@ -31,6 +35,8 @@ class TripRead(BaseModel):
     end_date: date
     total_budget: float
     base_currency_code: str
+    dietary_restrictions: Optional[str] = None
+    cuisine_notes: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 

@@ -29,6 +29,8 @@ async def create_trip(body: TripCreate, db: AsyncSession = Depends(get_db)):
         end_date=body.end_date,
         total_budget=body.total_budget,
         base_currency_code=body.base_currency_code,
+        dietary_restrictions=body.dietary_restrictions,
+        cuisine_notes=body.cuisine_notes,
     )
     db.add(trip)
 

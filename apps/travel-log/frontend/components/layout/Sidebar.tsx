@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Plane, LayoutDashboard, Map, X } from 'lucide-react'
+import { Plane, LayoutDashboard, Map, X, UtensilsCrossed, FolderLock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import ThemeToggle from './ThemeToggle'
 
@@ -12,8 +12,10 @@ interface SidebarProps {
 }
 
 const navItems = [
-  { href: '/',       label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/trips',  label: 'Trips',     icon: Map },
+  { href: '/',           label: 'Dashboard',  icon: LayoutDashboard },
+  { href: '/trips',      label: 'Trips',      icon: Map },
+  { href: '/food',       label: 'Comidas',    icon: UtensilsCrossed },
+  { href: '/documents',  label: 'Documentos', icon: FolderLock },
 ]
 
 export default function Sidebar({ open, onClose }: SidebarProps) {

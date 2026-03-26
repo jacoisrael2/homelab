@@ -74,6 +74,7 @@ async def create_expense(
         description=body.description,
         expense_date=body.expense_date,
         receipt_url=body.receipt_url,
+        payment_method=body.payment_method,
     )
     db.add(expense)
     await db.flush()

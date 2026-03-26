@@ -21,6 +21,7 @@ class ExpenseCreate(BaseModel):
     description: Optional[str] = None
     expense_date: date
     receipt_url: Optional[str] = None
+    payment_method: Optional[str] = None
 
 
 class ExpenseUpdate(BaseModel):
@@ -31,6 +32,7 @@ class ExpenseUpdate(BaseModel):
     description: Optional[str] = None
     expense_date: Optional[date] = None
     receipt_url: Optional[str] = None
+    payment_method: Optional[str] = None
 
 
 class ExpenseRead(BaseModel):
@@ -46,6 +48,7 @@ class ExpenseRead(BaseModel):
     description: Optional[str] = None
     expense_date: date
     receipt_url: Optional[str] = None
+    payment_method: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 

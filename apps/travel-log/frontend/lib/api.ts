@@ -3,7 +3,7 @@ import type {
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
   TripBudget, Reservation, WorldCountry, WorldCity, DailyAlert,
   DailyPlan, PlanVisit, OptimizeResponse, SpiritualGuideResponse, ChatResponse,
-  CommittedExpense,
+  CommittedExpense, FoodSuggestion, TravelDocumentMeta,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -166,3 +166,40 @@ export const convertAmount = (
   })
 export const refreshExchangeRates = () =>
   req('/exchange-rates/refresh', { method: 'POST' })
+
+// ── Food Suggestions ──────────────────────────────────────────────────────
+export const getFoodSuggestions = (tripId: string) =>
+  req<FoodSuggestion[]>(`/trips/${tripId}/food-suggestions`, { cache: 'no-store' })
+
+export const generateFoodSuggestions = (tripId: string, destination_id: string, force_refresh = false) =>
+  req<FoodSuggestion>(`/trips/${tripId}/food-suggestions`, {
+    method: 'POST',
+    body: JSON.stringify({ destination_id, force_refresh }),
+  })
+
+// ── Travel Documents ───────────────────────────────────────────────────────
+export const getDocuments = (tripId: string) =>
+  req<TravelDocumentMeta[]>(`/documents?trip_id=${tripId}`, { cache: 'no-store' })
+
+export const getDocumentViewUrl = (docId: number) => `${BASE}/documents/${docId}/view`
+export const getDocumentDownloadUrl = (docId: number) => `${BASE}/documents/${docId}/download`
+export const getDocumentThumbnailUrl = (docId: number) => `${BASE}/documents/${docId}/thumbnail`
+
+export const uploadDocument = async (formData: FormData): Promise<TravelDocumentMeta> => {
+  const res = await fetch(`${BASE}/documents/upload`, {
+    method: 'POST',
+    body: formData,
+    // NO Content-Type header — let browser set multipart boundary
+  })
+  if (!res.ok) {
+    const error = await res.text()
+    throw new Error(`API error ${res.status}: ${error}`)
+  }
+  return res.json()
+}
+
+export const updateDocument = (docId: number, data: { name?: string; category?: string; notes?: string }) =>
+  req<TravelDocumentMeta>(`/documents/${docId}`, { method: 'PUT', body: JSON.stringify(data) })
+
+export const deleteDocument = (docId: number) =>
+  req<void>(`/documents/${docId}`, { method: 'DELETE' })

@@ -5,6 +5,8 @@ from app.models.activity import Activity
 from app.models.expense import ExpenseCategory, Expense
 from app.models.daily_plan import DailyPlan, PlanVisit
 from app.models.committed_expense import CommittedExpense
+from app.models.food_suggestion import FoodSuggestion
+from app.models.travel_document import TravelDocument
 
 __all__ = [
     "Currency",
@@ -18,4 +20,6 @@ __all__ = [
     "DailyPlan",
     "PlanVisit",
     "CommittedExpense",
+    "FoodSuggestion",
+    "TravelDocument",
 ]

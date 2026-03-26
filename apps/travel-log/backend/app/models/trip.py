@@ -20,6 +20,8 @@ class Trip(Base):
     base_currency_code: Mapped[str] = mapped_column(
         String(10), ForeignKey("currencies.code"), nullable=False
     )
+    dietary_restrictions: Mapped[Optional[str]] = mapped_column(Text, nullable=True)  # JSON array as text
+    cuisine_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         TIMESTAMP(timezone=True), default=datetime.utcnow, nullable=False
     )
@@ -51,5 +53,13 @@ class Trip(Base):
     )
     committed_expenses: Mapped[list] = relationship(
         "CommittedExpense", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    food_suggestions: Mapped[list] = relationship(
+        "FoodSuggestion", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
+    )
+    travel_documents: Mapped[list] = relationship(
+        "TravelDocument", back_populates="trip", cascade="all, delete-orphan",
         passive_deletes=True
     )

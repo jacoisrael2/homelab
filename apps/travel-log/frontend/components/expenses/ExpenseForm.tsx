@@ -29,6 +29,7 @@ export default function ExpenseForm({
     currency_code: expense?.currency_code ?? baseCurrency,
     description: expense?.description ?? '',
     expense_date: expense?.expense_date ?? new Date().toISOString().split('T')[0],
+    payment_method: expense?.payment_method ?? '',
   })
 
   // Live conversion preview
@@ -77,6 +78,7 @@ export default function ExpenseForm({
         category_id: parseInt(form.category_id),
         amount: parseFloat(form.amount),
         destination_id: form.destination_id || undefined,
+        payment_method: form.payment_method || undefined,
       }
       if (expense) {
         await updateExpense(expense.id, payload)
@@ -196,6 +198,23 @@ export default function ExpenseForm({
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notes</label>
         <textarea rows={2} value={form.description} onChange={set('description')} placeholder="Optional description"
           className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-primary-500 focus:outline-none resize-none" />
+      </div>
+
+      {/* Payment Method */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+          Payment Method
+        </label>
+        <select value={form.payment_method} onChange={set('payment_method')}
+          className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-primary-500 focus:outline-none">
+          <option value="">Selecione...</option>
+          <option value="wise">Wise Card</option>
+          <option value="nubank">Nubank</option>
+          <option value="cash">Dinheiro</option>
+          <option value="credit_card">Cartão de Crédito</option>
+          <option value="crypto">Cripto</option>
+          <option value="other">Outro</option>
+        </select>
       </div>
 
       <div className="flex gap-3 pt-1">
