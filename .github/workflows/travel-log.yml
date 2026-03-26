@@ -13,7 +13,7 @@ env:
   REGISTRY: ghcr.io
   BACKEND_IMAGE: ghcr.io/jacoisrael2/travel-log-backend
   FRONTEND_IMAGE: ghcr.io/jacoisrael2/travel-log-frontend
-  VERSION: 0.1.0
+  VERSION: 0.2.0
 
 jobs:
   build-backend:
