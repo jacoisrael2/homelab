@@ -8,7 +8,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 
 from app.core.config import settings
 from app.core.logging import setup_logging
-from app.db.session import init_db
+from app.db.session import init_db, migrate_db
 from app.api.routes import (
     auth,
     transactions,
@@ -29,6 +29,7 @@ async def lifespan(app: FastAPI):
     """Application lifespan - startup and shutdown."""
     logger.info("Starting FinLog backend...")
     await init_db()
+    await migrate_db()
     logger.info("Database initialized.")
     from app.db.session import AsyncSessionLocal
     async with AsyncSessionLocal() as db:

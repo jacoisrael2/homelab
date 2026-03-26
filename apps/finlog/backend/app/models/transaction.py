@@ -53,6 +53,12 @@ class Transaction(Base):
 
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
+    # Income source info
+    source_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    source_document: Mapped[str | None] = mapped_column(String(30), nullable=True)  # CNPJ/CPF
+    source_type: Mapped[str | None] = mapped_column(String(20), nullable=True)  # clt, cnpj, other
+    payment_type: Mapped[str | None] = mapped_column(String(20), nullable=True)  # salary, advance, consulting, dividend, other
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )

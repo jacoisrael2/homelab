@@ -78,6 +78,10 @@ class TransactionCreate(BaseModel):
     account: Optional[str] = None
     bank: Optional[str] = None
     notes: Optional[str] = None
+    source_name: Optional[str] = None
+    source_document: Optional[str] = None
+    source_type: Optional[str] = None
+    payment_type: Optional[str] = None
 
 
 class TransactionUpdate(BaseModel):
@@ -89,6 +93,10 @@ class TransactionUpdate(BaseModel):
     account: Optional[str] = None
     notes: Optional[str] = None
     user_reviewed: Optional[bool] = None
+    source_name: Optional[str] = None
+    source_document: Optional[str] = None
+    source_type: Optional[str] = None
+    payment_type: Optional[str] = None
 
 
 class TransactionResponse(BaseModel):
@@ -105,6 +113,10 @@ class TransactionResponse(BaseModel):
     ai_classified: bool
     user_reviewed: bool
     notes: Optional[str]
+    source_name: Optional[str]
+    source_document: Optional[str]
+    source_type: Optional[str]
+    payment_type: Optional[str]
     created_at: datetime
 
     model_config = {"from_attributes": True}
@@ -175,13 +187,14 @@ class MonthlyTrend(BaseModel):
     income: Decimal
     expenses: Decimal
     balance: Decimal
+    debt_committed: Decimal = Decimal("0")
 
 
 class CategoryBreakdown(BaseModel):
     category: str
     icon: str
     color: str
-    amount: Decimal
+    amount: float
     percentage: float
     count: int
 
@@ -210,12 +223,13 @@ class AIClassifyRequest(BaseModel):
 
 # ─── Debt ────────────────────────────────────────────────────────────────────
 
-from app.models.debt import DebtType  # noqa: E402
+from app.models.debt import DebtType, DebtVariability  # noqa: E402
 
 
 class DebtCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     type: DebtType
+    variability: DebtVariability = DebtVariability.FIXED
     total_amount: Decimal = Field(default=0, ge=0)
     monthly_amount: Decimal = Field(gt=0)
     remaining_installments: Optional[int] = None
@@ -227,6 +241,7 @@ class DebtCreate(BaseModel):
 
 class DebtUpdate(BaseModel):
     name: Optional[str] = None
+    variability: Optional[DebtVariability] = None
     monthly_amount: Optional[Decimal] = None
     remaining_installments: Optional[int] = None
     due_day: Optional[int] = None
@@ -239,6 +254,7 @@ class DebtResponse(BaseModel):
     id: UUID
     name: str
     type: DebtType
+    variability: str
     total_amount: Decimal
     monthly_amount: Decimal
     remaining_installments: Optional[int]

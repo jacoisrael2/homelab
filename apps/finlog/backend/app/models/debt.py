@@ -11,6 +11,11 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.session import Base
 
 
+class DebtVariability(str, Enum):
+    FIXED = "fixed"
+    VARIABLE = "variable"
+
+
 class DebtType(str, Enum):
     CREDIT_CARD = "credit_card"
     FINANCING = "financing"
@@ -18,6 +23,15 @@ class DebtType(str, Enum):
     TAX = "tax"
     SUBSCRIPTION = "subscription"
     OTHER = "other"
+    ENERGY = "energy"
+    WATER = "water"
+    MOBILE = "mobile"
+    INTERNET = "internet"
+    HEALTH_PLAN = "health_plan"
+    CNPJ_TAX = "cnpj_tax"
+    VEHICLE_TAX = "vehicle_tax"
+    PROPERTY_TAX = "property_tax"
+    CONDO = "condo"
 
 
 class Debt(Base):
@@ -27,6 +41,7 @@ class Debt(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     type: Mapped[DebtType] = mapped_column(String(50), nullable=False)
+    variability: Mapped[str] = mapped_column(String(20), default="fixed", nullable=False)
     total_amount: Mapped[Decimal] = mapped_column(Numeric(15, 2), default=0)
     monthly_amount: Mapped[Decimal] = mapped_column(Numeric(15, 2), nullable=False)
     remaining_installments: Mapped[int | None] = mapped_column(Integer, nullable=True)

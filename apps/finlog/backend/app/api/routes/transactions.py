@@ -18,6 +18,24 @@ from app.schemas.schemas import TransactionCreate, TransactionResponse, Transact
 router = APIRouter()
 
 
+@router.get("/sources")
+async def get_transaction_sources(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Return distinct source names for autocomplete (income sources)."""
+    result = await db.execute(
+        select(Transaction.source_name)
+        .where(
+            Transaction.user_id == current_user.id,
+            Transaction.source_name.isnot(None),
+        )
+        .distinct()
+        .order_by(Transaction.source_name)
+    )
+    return {"sources": [r.source_name for r in result.all()]}
+
+
 @router.get("", response_model=dict)
 async def list_transactions(
     type: Optional[TransactionType] = None,
