@@ -1,8 +1,7 @@
 import json
 import os
 from datetime import datetime, timedelta
-from typing import Optional
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 import httpx
@@ -15,9 +14,37 @@ from app.schemas.food_suggestion import FoodSuggestionRequest, FoodSuggestionOut
 
 router = APIRouter(tags=["food"])
 
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
-ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 CACHE_HOURS = 24
+
+
+async def _call_openai(prompt: str) -> str:
+    api_key = os.getenv("OPENAI_API_KEY", "")
+    if not api_key or api_key == "PLACEHOLDER":
+        raise HTTPException(
+            status_code=503,
+            detail="AI service not configured — add OPENAI_API_KEY secret",
+        )
+    async with httpx.AsyncClient(timeout=30.0) as client:
+        resp = await client.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": "gpt-4o",
+                "max_tokens": 2048,
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": "Você é um especialista em gastronomia local. Responda APENAS com JSON válido, sem markdown, sem explicações.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+            },
+        )
+    resp.raise_for_status()
+    return resp.json()["choices"][0]["message"]["content"]
 
 
 @router.post("/trips/{trip_id}/food-suggestions", response_model=FoodSuggestionOut)
@@ -26,13 +53,11 @@ async def get_food_suggestions(
     body: FoodSuggestionRequest,
     db: AsyncSession = Depends(get_db),
 ):
-    # Fetch trip
     trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
     trip = trip_result.scalar_one_or_none()
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
 
-    # Fetch destination
     dest_result = await db.execute(
         select(Destination).where(Destination.id == body.destination_id)
     )
@@ -50,11 +75,9 @@ async def get_food_suggestions(
     cached = cache_result.scalar_one_or_none()
 
     if cached and not body.force_refresh:
-        # Use cache if less than 24h old
         age = datetime.utcnow() - cached.created_at.replace(tzinfo=None)
         if age < timedelta(hours=CACHE_HOURS):
-            dishes_raw = json.loads(cached.suggestions_json)
-            dishes = [FoodDish(**d) for d in dishes_raw]
+            dishes = [FoodDish(**d) for d in json.loads(cached.suggestions_json)]
             return FoodSuggestionOut(
                 id=cached.id,
                 trip_id=trip_id,
@@ -65,30 +88,26 @@ async def get_food_suggestions(
                 cached=True,
             )
 
-    if not ANTHROPIC_API_KEY:
-        raise HTTPException(status_code=503, detail="ANTHROPIC_API_KEY not configured")
-
     # Build dietary restrictions string
-    restrictions_raw = trip.dietary_restrictions or "[]"
     try:
-        restrictions_list = json.loads(restrictions_raw)
+        restrictions_list = json.loads(trip.dietary_restrictions or "[]")
     except Exception:
         restrictions_list = []
     restrictions_str = ", ".join(restrictions_list) if restrictions_list else "nenhuma restrição especificada"
 
-    prompt = f"""Você é um especialista em gastronomia local. Para a cidade {destination.city}, {destination.country}, sugira 8 pratos típicos e tradicionais que um turista deve experimentar.
+    prompt = f"""Para a cidade {destination.city}, {destination.country}, sugira 8 pratos típicos e tradicionais que um turista deve experimentar.
 
 RESTRIÇÕES ALIMENTARES OBRIGATÓRIAS: {restrictions_str}
 
-Para cada prato, retorne um JSON válido com esta estrutura exata:
+Retorne APENAS este JSON válido:
 {{
   "dishes": [
     {{
       "name": "Nome do prato em português",
       "local_name": "Nome original na língua local",
-      "description": "Descrição do prato em 1-2 frases",
+      "description": "Descrição em 1-2 frases",
       "where_to_find": "Onde encontrar (tipo de restaurante, mercado, etc.)",
-      "price_range_eur": "Faixa de preço aproximada em EUR (ex: €5-€15)",
+      "price_range_eur": "Faixa de preço em EUR (ex: €5-€15)",
       "spicy_level": 0,
       "is_safe": true,
       "warning": null
@@ -98,34 +117,14 @@ Para cada prato, retorne um JSON válido com esta estrutura exata:
 
 Regras:
 - spicy_level: inteiro de 0 (sem picante) a 5 (muito picante)
-- is_safe: false se o prato contiver algum ingrediente proibido pelas restrições alimentares
+- is_safe: false se contiver ingrediente proibido pelas restrições alimentares
 - warning: string explicando o problema se is_safe for false, null caso contrário
-- Retorne APENAS o JSON, sem markdown, sem explicações
-"""
+- Retorne APENAS o JSON, sem markdown, sem explicações"""
 
-    async with httpx.AsyncClient(timeout=30.0) as client:
-        response = await client.post(
-            ANTHROPIC_API_URL,
-            headers={
-                "x-api-key": ANTHROPIC_API_KEY,
-                "anthropic-version": "2023-06-01",
-                "content-type": "application/json",
-            },
-            json={
-                "model": "claude-sonnet-4-20250514",
-                "max_tokens": 4096,
-                "messages": [{"role": "user", "content": prompt}],
-            },
-        )
+    raw = await _call_openai(prompt)
 
-    if response.status_code != 200:
-        raise HTTPException(status_code=502, detail=f"Anthropic API error: {response.text}")
-
-    content = response.json()["content"][0]["text"]
-
-    # Parse JSON from response
     try:
-        data = json.loads(content)
+        data = json.loads(raw.strip())
         dishes_raw = data.get("dishes", data) if isinstance(data, dict) else data
         dishes = [FoodDish(**d) for d in dishes_raw]
     except Exception as e:
@@ -133,7 +132,6 @@ Regras:
 
     dishes_json = json.dumps([d.model_dump() for d in dishes], ensure_ascii=False)
 
-    # Upsert cache
     if cached:
         cached.suggestions_json = dishes_json
         cached.city = destination.city
@@ -168,16 +166,13 @@ Regras:
 
 @router.get("/trips/{trip_id}/food-suggestions", response_model=list[FoodSuggestionOut])
 async def list_food_suggestions(trip_id: str, db: AsyncSession = Depends(get_db)):
-    """List all cached food suggestions for a trip."""
     result = await db.execute(
         select(FoodSuggestion).where(FoodSuggestion.trip_id == trip_id)
     )
-    suggestions = result.scalars().all()
     out = []
-    for s in suggestions:
+    for s in result.scalars().all():
         try:
-            dishes_raw = json.loads(s.suggestions_json)
-            dishes = [FoodDish(**d) for d in dishes_raw]
+            dishes = [FoodDish(**d) for d in json.loads(s.suggestions_json)]
         except Exception:
             dishes = []
         out.append(FoodSuggestionOut(
