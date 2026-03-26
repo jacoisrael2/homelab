@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'apps/travel-log/frontend/**'
+    tags:
+      - 'travel-log/v*'
   workflow_dispatch:
 
 env:
