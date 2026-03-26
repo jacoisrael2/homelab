@@ -28,8 +28,8 @@ spec:
       messageTemplate: |
         chore: update travel-log images
 
-        {{range .Updated.Images -}}
-        - {{.}}
+        {{range .Changed.Changes -}}
+        - {{.OldValue}} -> {{.NewValue}}
         {{end -}}
     push:
       branch: main
