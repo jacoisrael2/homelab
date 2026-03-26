@@ -6,6 +6,7 @@ Create Date: 2026-03-26
 """
 from alembic import op
 import sqlalchemy as sa
+from sqlalchemy.dialects.postgresql import UUID
 
 revision = '0014'
 down_revision = '0013'
@@ -16,7 +17,7 @@ def upgrade():
     op.create_table(
         'travel_documents',
         sa.Column('id', sa.Integer(), primary_key=True, autoincrement=True),
-        sa.Column('trip_id', sa.String(36), sa.ForeignKey('trips.id', ondelete='CASCADE'), nullable=False),
+        sa.Column('trip_id', UUID(as_uuid=True), sa.ForeignKey('trips.id', ondelete='CASCADE'), nullable=False),
         sa.Column('name', sa.String(200), nullable=False),
         sa.Column('category', sa.String(50), nullable=False, server_default='other'),
         sa.Column('file_name', sa.String(300), nullable=False),
