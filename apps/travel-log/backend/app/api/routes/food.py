@@ -43,8 +43,8 @@ async def _call_openai(prompt: str) -> str:
                 ],
             },
         )
-    resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+        resp.raise_for_status()
+        return resp.json()["choices"][0]["message"]["content"]
 
 
 @router.post("/trips/{trip_id}/food-suggestions", response_model=FoodSuggestionOut)
