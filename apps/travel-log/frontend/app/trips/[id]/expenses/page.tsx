@@ -54,7 +54,7 @@ export default function ExpensesPage({ params }: { params: { id: string } }) {
         <h1 className="text-xl font-bold text-gray-900 dark:text-white">Expenses</h1>
         <div className="text-sm font-medium text-gray-700 dark:text-gray-300">
           Total: <span className="text-primary-600 dark:text-primary-400">
-            {trip.base_currency_code} {totalBase.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+            {trip.base_currency_code} {totalBase.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
           </span>
         </div>
       </div>

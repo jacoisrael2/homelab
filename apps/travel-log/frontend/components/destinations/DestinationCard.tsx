@@ -150,7 +150,7 @@ export default function DestinationCard({ destination: dest, tripId, onEdit, onD
             </p>
           )}
           {dest.accommodation_price != null && dest.accommodation_currency && (
-            <p>💳 {dest.accommodation_currency} {Number(dest.accommodation_price).toLocaleString('en-US', { minimumFractionDigits: 2 })} / night</p>
+            <p>💳 {dest.accommodation_currency} {Number(dest.accommodation_price).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} / night</p>
           )}
           {dest.accommodation_confirmation && (
             <p>🔑 <span className="font-mono text-gray-700 dark:text-gray-300">{dest.accommodation_confirmation}</span></p>

@@ -8,8 +8,8 @@ export default function DailyAlertBanner({ alert }: Props) {
   if (alert.status === 'ok') return null
 
   const cur = alert.base_currency_code
-  const fmt = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-  const endDate = new Date(alert.trip_end_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const fmt = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  const endDate = new Date(alert.trip_end_date).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' })
 
   const isWarning = alert.status === 'warning'
 
@@ -21,13 +21,13 @@ export default function DailyAlertBanner({ alert }: Props) {
     }`}>
       <p className="font-semibold mb-0.5">
         {isWarning
-          ? `⚠️ You've spent ${cur} ${fmt(alert.today_spent)} today.`
-          : `🚨 Daily limit exceeded!`}
+          ? `⚠️ Você gastou ${cur} ${fmt(alert.today_spent)} hoje.`
+          : `🚨 Limite diário excedido!`}
       </p>
       <p className="text-xs opacity-90">
         {isWarning
-          ? `Safe daily limit is ${cur} ${fmt(alert.safe_daily_limit)}. Watch your spending — ${alert.days_remaining} days left until ${endDate}.`
-          : `Spent ${cur} ${fmt(alert.today_spent)} today vs limit ${cur} ${fmt(alert.safe_daily_limit)}. At this pace you may run out before ${endDate}.`}
+          ? `Limite seguro diário é ${cur} ${fmt(alert.safe_daily_limit)}. Controle os gastos — ${alert.days_remaining} dias restantes até ${endDate}.`
+          : `Gasto de ${cur} ${fmt(alert.today_spent)} hoje vs limite ${cur} ${fmt(alert.safe_daily_limit)}. Nesse ritmo pode faltar antes de ${endDate}.`}
       </p>
     </div>
   )

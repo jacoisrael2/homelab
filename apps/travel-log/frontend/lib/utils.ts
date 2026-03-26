@@ -6,12 +6,12 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function formatCurrency(amount: number, symbol: string): string {
-  return `${symbol} ${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  return `${symbol} ${amount.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 
 export function formatDate(dateString: string): string {
   try {
-    return format(parseISO(dateString), 'MMM d, yyyy')
+    return format(parseISO(dateString), 'dd/MM/yyyy')
   } catch {
     return dateString
   }

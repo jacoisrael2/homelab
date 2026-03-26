@@ -18,7 +18,7 @@ interface Props {
 
 function formatPlanDate(dateStr: string) {
   const d = new Date(dateStr + 'T00:00:00')
-  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+  return d.toLocaleDateString('pt-BR', { weekday: 'short', month: 'short', day: 'numeric' })
 }
 
 export default function DayPlanCard({ plan, defaultExpanded = false, onUpdated, onDeleted }: Props) {

@@ -19,9 +19,9 @@ export default function BudgetChart({ summary, dailySummaries }: BudgetChartProp
   const [tab, setTab] = useState<ChartTab>('category')
 
   const tabs: { key: ChartTab; label: string }[] = [
-    { key: 'category',    label: 'By Category' },
-    { key: 'destination', label: 'By City' },
-    { key: 'daily',       label: 'Daily' },
+    { key: 'category',    label: 'Por Categoria' },
+    { key: 'destination', label: 'Por Cidade' },
+    { key: 'daily',       label: 'Diário' },
   ]
 
   const categoryData = summary.by_category

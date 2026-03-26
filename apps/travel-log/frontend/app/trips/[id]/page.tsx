@@ -56,12 +56,12 @@ export default async function TripDetailPage({ params }: { params: { id: string 
           <div className="flex justify-between text-sm">
             <span className="text-gray-500 dark:text-gray-400">
               Spent: <strong className="text-gray-900 dark:text-white">
-                {trip.base_currency_code} {summary.total_spent.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                {trip.base_currency_code} {summary.total_spent.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </strong>
             </span>
             <span className="text-gray-500 dark:text-gray-400">
               Remaining: <strong className="text-gray-900 dark:text-white">
-                {trip.base_currency_code} {summary.remaining.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                {trip.base_currency_code} {summary.remaining.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </strong>
             </span>
           </div>

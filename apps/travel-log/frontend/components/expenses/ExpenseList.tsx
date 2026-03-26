@@ -76,11 +76,11 @@ export default function ExpenseList({ expenses, baseCurrency, onEdit, onDeleted 
           {/* Amount */}
           <div className="text-right shrink-0">
             <p className="text-sm font-semibold text-gray-900 dark:text-white">
-              {exp.currency_code} {exp.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {exp.currency_code} {exp.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
             {exp.currency_code !== baseCurrency && (
               <p className="text-xs text-gray-400">
-                ≈ {baseCurrency} {exp.amount_in_base.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                ≈ {baseCurrency} {exp.amount_in_base.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
               </p>
             )}
           </div>

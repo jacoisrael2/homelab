@@ -19,13 +19,16 @@ class ReservationCreate(BaseModel):
     amount: Optional[float] = None
     currency_code: Optional[str] = None
     card_charge_date: Optional[dt.date] = None
+    payment_method: Optional[str] = None
+    is_scheduled_charge: bool = False
+    already_charged: bool = False
     notes: Optional[str] = None
     url: Optional[str] = None
     status: str = "PENDING"
 
     @field_validator(
         'time', 'location', 'address', 'confirmation_code',
-        'notes', 'url', 'card_charge_date', 'destination_id',
+        'notes', 'url', 'card_charge_date', 'destination_id', 'payment_method',
         mode='before'
     )
     @classmethod
@@ -47,13 +50,16 @@ class ReservationUpdate(BaseModel):
     amount: Optional[float] = None
     currency_code: Optional[str] = None
     card_charge_date: Optional[dt.date] = None
+    payment_method: Optional[str] = None
+    is_scheduled_charge: Optional[bool] = None
+    already_charged: Optional[bool] = None
     notes: Optional[str] = None
     url: Optional[str] = None
     status: Optional[str] = None
 
     @field_validator(
         'time', 'location', 'address', 'confirmation_code',
-        'notes', 'url', 'card_charge_date', 'destination_id',
+        'notes', 'url', 'card_charge_date', 'destination_id', 'payment_method',
         mode='before'
     )
     @classmethod
@@ -77,9 +83,21 @@ class ReservationRead(BaseModel):
     amount: Optional[float] = None
     currency_code: Optional[str] = None
     card_charge_date: Optional[dt.date] = None
+    payment_method: Optional[str] = None
+    is_scheduled_charge: bool = False
+    already_charged: bool = False
     notes: Optional[str] = None
     url: Optional[str] = None
     status: str
     created_at: dt.datetime
 
     model_config = {"from_attributes": True}
+
+
+class ScheduledChargesSummary(BaseModel):
+    pending_items: list[ReservationRead]
+    pending_total: float
+    pending_currency: str
+    already_charged_total: float
+    available_after_all: Optional[float]
+    strategy_tip: str

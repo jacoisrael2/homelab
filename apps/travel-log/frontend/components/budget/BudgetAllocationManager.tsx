@@ -93,7 +93,7 @@ export default function BudgetAllocationManager({ tripId, allocations }: Props) 
             onClick={() => { setAdding(true); setEditingCode(null) }}
             className="inline-flex items-center gap-1 text-xs text-primary-600 dark:text-primary-400 hover:underline"
           >
-            <Plus size={12} /> Add currency
+            <Plus size={12} /> + Adicionar moeda
           </button>
         )}
       </div>
@@ -151,10 +151,10 @@ export default function BudgetAllocationManager({ tripId, allocations }: Props) 
                   <div className="flex items-center gap-2">
                     <div className="text-right">
                       <span className={`text-xs font-medium ${alloc.remaining >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
-                        {alloc.symbol} {alloc.remaining.toLocaleString('en-US', { minimumFractionDigits: 2 })} left
+                        {alloc.symbol} {alloc.remaining.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} disponível
                       </span>
                       <span className="text-xs text-gray-400 ml-1">
-                        / {alloc.symbol} {alloc.allocated.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                        / {alloc.symbol} {alloc.allocated.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                       </span>
                     </div>
                     <button
@@ -182,7 +182,7 @@ export default function BudgetAllocationManager({ tripId, allocations }: Props) 
               </div>
               <div className="flex justify-between mt-0.5">
                 <span className="text-xs text-gray-400">
-                  {alloc.symbol} {alloc.spent.toLocaleString('en-US', { minimumFractionDigits: 2 })} spent
+                  {alloc.symbol} {alloc.spent.toLocaleString('pt-BR', { minimumFractionDigits: 2 })} gasto
                 </span>
                 <span className="text-xs text-gray-400">{pct.toFixed(1)}%</span>
               </div>
@@ -198,7 +198,7 @@ export default function BudgetAllocationManager({ tripId, allocations }: Props) 
                 onChange={e => setNewCode(e.target.value)}
                 className="flex-1 px-2 py-1.5 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-primary-500"
               >
-                <option value="">Currency…</option>
+                <option value="">Moeda…</option>
                 {availableCurrencies.map(c => (
                   <option key={c.code} value={c.code}>
                     {c.code} — {c.name}
@@ -211,7 +211,7 @@ export default function BudgetAllocationManager({ tripId, allocations }: Props) 
                 step="0.01"
                 value={newAmount}
                 onChange={e => setNewAmount(e.target.value)}
-                placeholder="Amount"
+                placeholder="Valor"
                 className="w-28 px-2 py-1.5 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-primary-500"
               />
               <button

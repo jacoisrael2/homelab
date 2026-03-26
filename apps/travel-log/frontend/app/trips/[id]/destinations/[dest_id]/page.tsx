@@ -175,7 +175,7 @@ export default function DestinationDetailPage({ params }: Props) {
                   </span></p>
                 )}
                 {dest.accommodation_price != null && (
-                  <p>💳 {dest.accommodation_currency} {Number(dest.accommodation_price).toLocaleString('en-US', { minimumFractionDigits: 2 })} / night</p>
+                  <p>💳 {dest.accommodation_currency} {Number(dest.accommodation_price).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} / night</p>
                 )}
                 {dest.accommodation_confirmation && (
                   <p>🔑 <span className="font-mono">{dest.accommodation_confirmation}</span></p>

@@ -156,21 +156,21 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
       <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-100 dark:border-gray-800 space-y-1.5">
         <div className="grid grid-cols-3 gap-3 text-center">
           <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Pending charges</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Cobranças pendentes</p>
             <p className="text-sm font-bold text-amber-600 dark:text-amber-400">
-              {baseCurrency} {totalPending.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {baseCurrency} {totalPending.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Already charged</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Já cobrado</p>
             <p className="text-sm font-bold text-gray-500 dark:text-gray-400">
-              {baseCurrency} {totalCharged.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {baseCurrency} {totalCharged.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
           </div>
           <div>
-            <p className="text-xs text-gray-500 dark:text-gray-400">Available after all</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Disponível no final</p>
             <p className={`text-sm font-bold ${availableColor}`}>
-              {baseCurrency} {available.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              {baseCurrency} {available.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
             </p>
           </div>
         </div>
@@ -183,11 +183,18 @@ export default function CommittedExpenseManager({ tripId, totalBudget, baseCurre
         )}
       </div>
 
-      {/* Strategy tip */}
+      {/* Strategy tip — computed from live data */}
       <div className="px-4 py-2.5 bg-blue-50 dark:bg-blue-900/20 border-b border-gray-100 dark:border-gray-800">
         <p className="text-xs text-blue-700 dark:text-blue-300">
-          💡 <strong>Strategy:</strong> Use your USDT card for daily expenses (meals, coffee, museums, local transport).
-          Reserve EUR/Wise for hotel check-ins and major bookings only.
+          💡 <strong>Estratégia:</strong>{' '}
+          {pending.length === 0
+            ? 'Nenhuma cobrança programada. Saldo disponível intacto.'
+            : available < 0
+            ? `Atenção: cobranças programadas excedem o orçamento em ${baseCurrency} ${Math.abs(available).toFixed(2)}. Revise suas reservas.`
+            : available < totalPending * 0.2
+            ? `Saldo apertado. Mantenha ${baseCurrency} ${totalPending.toFixed(2)} reservado no cartão até os débitos.`
+            : `Você tem ${baseCurrency} ${totalPending.toFixed(2)} comprometido em cobranças futuras. Mantenha esse valor reservado no cartão até as datas de débito.`
+          }
         </p>
       </div>
 
@@ -323,7 +330,7 @@ function CommittedItem({
         </div>
         <div className="flex items-center gap-2 mt-0.5 flex-wrap">
           <span className="text-xs text-gray-400">
-            📅 {new Date(item.due_date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+            📅 {new Date(item.due_date + 'T00:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}
           </span>
           <span className="text-xs px-1.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
             💳 Wise
@@ -335,7 +342,7 @@ function CommittedItem({
       </div>
       <div className="text-right shrink-0">
         <p className="text-sm font-semibold text-gray-900 dark:text-white">
-          {item.currency_code} {item.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+          {item.currency_code} {item.amount.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
         </p>
         <div className="flex items-center gap-1 mt-1 justify-end">
           {isPending && (

@@ -1,6 +1,6 @@
 from datetime import datetime, date, time
 from typing import Optional
-from sqlalchemy import String, Text, Numeric, Date, Time, ForeignKey
+from sqlalchemy import String, Text, Numeric, Date, Time, Boolean, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.dialects.postgresql import TIMESTAMP, UUID
 from app.database.session import Base
@@ -35,6 +35,9 @@ class Reservation(Base):
         String(10), ForeignKey("currencies.code"), nullable=True
     )
     card_charge_date: Mapped[Optional[date]] = mapped_column(Date, nullable=True)
+    payment_method: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    is_scheduled_charge: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    already_charged: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     url: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     status: Mapped[str] = mapped_column(String(20), default="PENDING", nullable=False)

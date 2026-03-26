@@ -74,7 +74,7 @@ export default function ReservationCard({ reservation: r, onEdit, onDeleted }: P
           <p>🔑 <span className="font-mono text-gray-700 dark:text-gray-300">{r.confirmation_code}</span></p>
         )}
         {r.amount != null && r.currency_code && (
-          <p>💳 {r.currency_code} {Number(r.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
+          <p>💳 {r.currency_code} {Number(r.amount).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
         )}
         {r.card_charge_date && (
           <p>🗓 Charge date: {r.card_charge_date}</p>

@@ -157,7 +157,7 @@ export default function ExpenseForm({
           ) : preview ? (
             <div className="flex justify-between">
               <span className="text-gray-500 dark:text-gray-400">
-                ≈ {baseCurrency} <strong className="text-gray-900 dark:text-white">{preview.converted.toLocaleString('en-US', { minimumFractionDigits: 2 })}</strong>
+                ≈ {baseCurrency} <strong className="text-gray-900 dark:text-white">{preview.converted.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</strong>
               </span>
               <span className="text-xs text-gray-400">rate: {preview.rate.toFixed(4)}</span>
             </div>

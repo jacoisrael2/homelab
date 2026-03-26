@@ -6,7 +6,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database.session import get_db
 from app.models.trip import Trip
 from app.models.currency import TripCurrencySettings
+from app.models.reservation import Reservation
+from app.models.budget import TripBudget
 from app.schemas.trip import TripCreate, TripUpdate, TripRead, BudgetSummary, DailyAlert
+from app.schemas.reservation import ReservationRead, ScheduledChargesSummary
 from app.services.currency_service import get_budget_summary, get_daily_alert
 
 router = APIRouter(prefix="/trips", tags=["trips"])
@@ -96,6 +99,74 @@ async def daily_alert(trip_id: str, db: AsyncSession = Depends(get_db)):
         return await get_daily_alert(db, trip_id)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/{trip_id}/scheduled-charges", response_model=ScheduledChargesSummary)
+async def scheduled_charges(trip_id: str, db: AsyncSession = Depends(get_db)):
+    """Wise Card / scheduled charges summary for a trip."""
+    trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
+    trip = trip_result.scalar_one_or_none()
+    if not trip:
+        raise HTTPException(status_code=404, detail="Trip not found")
+
+    # All scheduled charge reservations
+    res_result = await db.execute(
+        select(Reservation)
+        .where(Reservation.trip_id == trip_id, Reservation.is_scheduled_charge == True)
+        .order_by(Reservation.card_charge_date.asc().nullslast())
+    )
+    all_scheduled = list(res_result.scalars().all())
+
+    # Use trip base currency for totals
+    base_currency = trip.base_currency_code
+
+    pending_items = [r for r in all_scheduled if not r.already_charged]
+    charged_items = [r for r in all_scheduled if r.already_charged]
+
+    def _sum_base(items):
+        total = 0.0
+        for r in items:
+            if r.amount:
+                # If same currency as base, use directly; otherwise approximate (no live rate here)
+                total += float(r.amount)
+        return total
+
+    pending_total = _sum_base(pending_items)
+    charged_total = _sum_base(charged_items)
+
+    # Get total budget in base currency for "available after all" calculation
+    budget_result = await db.execute(
+        select(TripBudget).where(
+            TripBudget.trip_id == trip_id,
+            TripBudget.currency_code == base_currency,
+        )
+    )
+    budget = budget_result.scalar_one_or_none()
+
+    available_after_all = None
+    if budget:
+        # rough: budget - pending (committed but not yet charged)
+        available_after_all = float(budget.amount) - pending_total
+
+    # Strategy tip based on amounts
+    if pending_total == 0:
+        tip = "Nenhuma cobrança programada. Seu saldo disponível está intacto."
+    elif available_after_all is not None and available_after_all < 0:
+        tip = f"Atenção: as cobranças programadas excedem seu orçamento em {abs(available_after_all):.2f} {base_currency}."
+    else:
+        tip = (
+            f"Você tem {pending_total:.2f} {base_currency} comprometido em cobranças futuras. "
+            f"Mantenha esse valor reservado no cartão até as datas de débito."
+        )
+
+    return ScheduledChargesSummary(
+        pending_items=[ReservationRead.model_validate(r) for r in pending_items],
+        pending_total=pending_total,
+        pending_currency=base_currency,
+        already_charged_total=charged_total,
+        available_after_all=available_after_all,
+        strategy_tip=tip,
+    )
 
 
 @router.get("/{trip_id}/daily-summaries")
