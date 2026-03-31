@@ -3,7 +3,7 @@ import type {
   Currency, BudgetSummary, ExchangeRate, ConvertResponse, DailySummary,
   TripBudget, Reservation, ScheduledChargesSummary, WorldCountry, WorldCity, DailyAlert,
   DailyPlan, PlanVisit, OptimizeResponse, SpiritualGuideResponse, ChatResponse,
-  CommittedExpense, FoodSuggestion, TravelDocumentMeta,
+  CommittedExpense, FoodSuggestion, TravelDocumentMeta, TravelNote,
 } from './types'
 
 // Server components run inside the pod — use internal cluster DNS.
@@ -210,3 +210,23 @@ export const updateDocument = (docId: number, data: { name?: string; category?: 
 
 export const deleteDocument = (docId: number) =>
   req<void>(`/documents/${docId}`, { method: 'DELETE' })
+
+// ── Travel Notes ───────────────────────────────────────────────────────────
+export const getNotes = (
+  tripId: string,
+  filters?: { destination_id?: string; category?: string; is_done?: boolean },
+) => {
+  const params = new URLSearchParams({ trip_id: tripId })
+  if (filters?.destination_id) params.append('destination_id', filters.destination_id)
+  if (filters?.category) params.append('category', filters.category)
+  if (filters?.is_done !== undefined) params.append('is_done', String(filters.is_done))
+  return req<TravelNote[]>(`/notes?${params}`, { cache: 'no-store' })
+}
+export const createNote = (data: Partial<TravelNote>) =>
+  req<TravelNote>('/notes', { method: 'POST', body: JSON.stringify(data) })
+export const updateNote = (id: number, data: Partial<TravelNote>) =>
+  req<TravelNote>(`/notes/${id}`, { method: 'PUT', body: JSON.stringify(data) })
+export const toggleNote = (id: number) =>
+  req<TravelNote>(`/notes/${id}/toggle`, { method: 'PATCH' })
+export const deleteNote = (id: number) =>
+  req<void>(`/notes/${id}`, { method: 'DELETE' })

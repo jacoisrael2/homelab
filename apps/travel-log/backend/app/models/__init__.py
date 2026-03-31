@@ -7,6 +7,7 @@ from app.models.daily_plan import DailyPlan, PlanVisit
 from app.models.committed_expense import CommittedExpense
 from app.models.food_suggestion import FoodSuggestion
 from app.models.travel_document import TravelDocument
+from app.models.travel_note import TravelNote
 
 __all__ = [
     "Currency",
@@ -22,4 +23,5 @@ __all__ = [
     "CommittedExpense",
     "FoodSuggestion",
     "TravelDocument",
+    "TravelNote",
 ]

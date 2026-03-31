@@ -63,3 +63,7 @@ class Trip(Base):
         "TravelDocument", back_populates="trip", cascade="all, delete-orphan",
         passive_deletes=True
     )
+    notes: Mapped[list] = relationship(
+        "TravelNote", back_populates="trip", cascade="all, delete-orphan",
+        passive_deletes=True
+    )

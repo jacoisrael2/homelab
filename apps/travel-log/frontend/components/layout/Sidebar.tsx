@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Plane, LayoutDashboard, MapPin, Receipt, Briefcase, UtensilsCrossed, FolderLock, X } from 'lucide-react'
+import { Plane, LayoutDashboard, MapPin, Receipt, Briefcase, UtensilsCrossed, FolderLock, NotebookPen, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import ThemeToggle from './ThemeToggle'
 
@@ -18,6 +18,7 @@ const navItems = [
   { href: '/reservations', label: 'Reservas', icon: Briefcase,       color: '' },
   { href: '/food',       label: 'Comidas',    icon: UtensilsCrossed, color: 'text-amber-600 dark:text-amber-400' },
   { href: '/documents',  label: 'Documentos', icon: FolderLock,      color: 'text-violet-600 dark:text-violet-400' },
+  { href: '/notes',      label: 'Notas',      icon: NotebookPen,     color: 'text-teal-600 dark:text-teal-400' },
 ]
 
 export default function Sidebar({ open, onClose }: SidebarProps) {

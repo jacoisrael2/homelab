@@ -336,6 +336,25 @@ export interface FoodSuggestion {
   cached: boolean
 }
 
+export type NoteCategory = 'general' | 'sightseeing' | 'restaurant' | 'tip' | 'memory' | 'todo' | 'transport' | 'emergency'
+export type NotePriority = 'low' | 'medium' | 'high'
+
+export interface TravelNote {
+  id: number
+  trip_id: string
+  destination_id?: string
+  destination_city?: string
+  title: string
+  content: string
+  category: NoteCategory
+  priority: NotePriority
+  is_done: boolean
+  tags?: string
+  order_index: number
+  created_at: string
+  updated_at: string
+}
+
 export interface TravelDocumentMeta {
   id: number
   trip_id: string
