@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { NotebookPen, Plus, Pencil, Trash2, CheckCircle2, Circle, MapPin, Tag, X } from 'lucide-react'
 import { getTrips, getDestinations, getNotes, createNote, updateNote, toggleNote, deleteNote } from '@/lib/api'
-import type { Trip, Destination, TravelNote, NoteCategory } from '@/lib/types'
+import type { Trip, Destination, TravelNote, NoteCategory, NotePriority } from '@/lib/types'
 
 const CATEGORY_META: Record<string, { label: string; emoji: string; color: string }> = {
   general:     { label: 'Geral',             emoji: '📝', color: 'border-l-slate-400'   },
@@ -37,7 +37,7 @@ function NoteFormModal({ tripId, destinations, initial, onSaved, onCancel }: Not
   const [title, setTitle] = useState(initial?.title ?? '')
   const [content, setContent] = useState(initial?.content ?? '')
   const [category, setCategory] = useState<NoteCategory>(initial?.category ?? 'general')
-  const [priority, setPriority] = useState(initial?.priority ?? 'medium')
+  const [priority, setPriority] = useState<NotePriority>(initial?.priority ?? 'medium')
   const [tags, setTags] = useState(initial?.tags ?? '')
   const [destinationId, setDestinationId] = useState(initial?.destination_id ?? '')
   const [loading, setLoading] = useState(false)
@@ -118,7 +118,7 @@ function NoteFormModal({ tripId, destinations, initial, onSaved, onCancel }: Not
               <select
                 className="w-full text-sm border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-500"
                 value={priority}
-                onChange={e => setPriority(e.target.value)}
+                onChange={e => setPriority(e.target.value as NotePriority)}
               >
                 {PRIORITIES.map(p => (
                   <option key={p.value} value={p.value}>{p.label}</option>
