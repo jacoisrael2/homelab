@@ -34,4 +34,4 @@ class TravelNote(Base):
     )
 
     trip: Mapped[object] = relationship("Trip", back_populates="notes")
-    destination: Mapped[Optional[object]] = relationship("Destination", back_populates="notes")
+    destination: Mapped[Optional[object]] = relationship("Destination", back_populates="travel_notes")
