@@ -1,15 +1,14 @@
 name: Build & Push Backend
 
 # Trigger strategy:
-# - Any push to main triggers the workflow (paths filter removed from trigger).
-# - Tag pushes (travel-log/v*) always build — this is the release path.
-# - workflow_dispatch allows manual re-runs.
-#
-# Why no paths filter at trigger level?
-# GitHub Actions applies `paths` to tag pushes as well as branch pushes.
-# A tag pointing to a frontend-only commit would silently skip this workflow,
-# producing no versioned image. Instead we filter inside the job using
-# `dorny/paths-filter` for branch pushes only — tags always build.
+# - Branch pushes: run on every push to main. The Docker layer cache makes
+#   re-runs with unchanged code finish in ~1 min, so no paths filter needed.
+#   Removing the paths filter avoids a subtle GitHub Actions bug: when tags
+#   are in the same push filter group as branches+paths, the paths filter is
+#   also applied to tag pushes — silently skipping builds for tags that point
+#   to frontend-only fix commits.
+# - Tag pushes (travel-log/v*): always build a versioned image.
+# - workflow_dispatch: manual re-run from the GitHub UI.
 on:
   push:
     branches: [main]
@@ -32,23 +31,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # For branch pushes, check if backend files actually changed.
-      # Tags and workflow_dispatch always proceed to the build step.
-      - name: Detect backend changes (branch pushes only)
-        id: filter
-        if: github.ref_type == 'branch'
-        uses: dorny/paths-filter@v3
-        with:
-          filters: |
-            backend:
-              - 'apps/travel-log/backend/**'
-
       - name: Log in to GHCR
-        # Skip login (and subsequent steps) for branch pushes with no backend changes.
-        if: >
-          github.ref_type == 'tag' ||
-          github.event_name == 'workflow_dispatch' ||
-          steps.filter.outputs.backend == 'true'
         uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
@@ -65,10 +48,6 @@ jobs:
 
       - name: Extract Docker metadata
         id: meta
-        if: >
-          github.ref_type == 'tag' ||
-          github.event_name == 'workflow_dispatch' ||
-          steps.filter.outputs.backend == 'true'
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
@@ -82,19 +61,11 @@ jobs:
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
 
       - name: Set up Docker Buildx
-        if: >
-          github.ref_type == 'tag' ||
-          github.event_name == 'workflow_dispatch' ||
-          steps.filter.outputs.backend == 'true'
         uses: docker/setup-buildx-action@v3
         # Buildx enables BuildKit — required for multi-stage builds and
         # the GitHub Actions cache (type=gha) to work correctly.
 
       - name: Build and push backend image
-        if: >
-          github.ref_type == 'tag' ||
-          github.event_name == 'workflow_dispatch' ||
-          steps.filter.outputs.backend == 'true'
         uses: docker/build-push-action@v5
         with:
           context: apps/travel-log/backend
