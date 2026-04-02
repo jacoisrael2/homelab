@@ -102,7 +102,7 @@ jobs:
             ${{ env.FRONTEND_IMAGE }}:${{ steps.version.outputs.tag }}
             ${{ env.FRONTEND_IMAGE }}:latest
           build-args: |
-            NEXT_PUBLIC_API_URL=http://travel-log.jaco.lab/api
+            NEXT_PUBLIC_API_URL=http://travel-log.jaco.lab:30350/api
           no-cache: true
 
       - name: Build and push frontend (branch push)
@@ -114,6 +114,6 @@ jobs:
           tags: |
             ${{ env.FRONTEND_IMAGE }}:latest
           build-args: |
-            NEXT_PUBLIC_API_URL=http://travel-log.jaco.lab/api
+            NEXT_PUBLIC_API_URL=http://travel-log.jaco.lab:30350/api
           no-cache: true
           cache-to: type=gha,mode=max
