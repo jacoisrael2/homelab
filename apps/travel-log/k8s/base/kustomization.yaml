@@ -14,3 +14,5 @@ resources:
   - deployment-frontend.yaml
   - service-frontend.yaml
   - ingress-traefik.yaml
+  - pvc-backups.yaml
+  - cronjob-backup.yaml

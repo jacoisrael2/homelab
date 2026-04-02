@@ -1,0 +1,50 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  namespace: travel-log
+spec:
+  # Run daily at 03:00 UTC
+  schedule: "0 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: pg-dump
+              image: postgres:16-alpine
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  BACKUP_FILE="/backups/travel-log-$(date +%Y%m%d-%H%M%S).sql"
+                  echo "Starting backup to $BACKUP_FILE"
+                  pg_dump -U "$POSTGRES_USER" -h postgres "$POSTGRES_DB" > "$BACKUP_FILE"
+                  gzip "$BACKUP_FILE"
+                  echo "Backup complete: ${BACKUP_FILE}.gz ($(du -h ${BACKUP_FILE}.gz | cut -f1))"
+                  # Delete backups older than 30 days
+                  find /backups -name "travel-log-*.sql.gz" -mtime +30 -delete
+                  echo "Cleanup done. Current backups:"
+                  ls -lh /backups/travel-log-*.sql.gz 2>/dev/null || echo "(none)"
+              env:
+                - name: POSTGRES_USER
+                  value: travellog
+                - name: POSTGRES_DB
+                  value: travellog
+                - name: PGPASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: travel-log-secret
+                      key: POSTGRES_PASSWORD
+              volumeMounts:
+                - name: backups
+                  mountPath: /backups
+          volumes:
+            - name: backups
+              persistentVolumeClaim:
+                claimName: postgres-backups
