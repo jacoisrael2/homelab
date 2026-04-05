@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/jacoisrael2/travel-log-frontend:0.2.2 # {"$imagepolicy": "flux-system:travel-log-frontend"}
+          image: ghcr.io/jacoisrael2/travel-log-frontend:0.2.3 # {"$imagepolicy": "flux-system:travel-log-frontend"}
           ports:
             - containerPort: 3000
           imagePullPolicy: Always
