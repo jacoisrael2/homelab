@@ -42,6 +42,11 @@ export interface Destination {
   notes?: string
   latitude?: number
   longitude?: number
+  place_id?: string
+  maps_url?: string
+  address?: string
+  google_maps_link?: string
+  directions_link?: string
   status: 'upcoming' | 'current' | 'completed'
   sort_order: number
   spiritual_guide?: string
