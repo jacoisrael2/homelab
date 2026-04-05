@@ -53,6 +53,13 @@ export const updateDestination = (id: string, data: Partial<Destination>) =>
   req<Destination>(`/destinations/${id}`, { method: 'PUT', body: JSON.stringify(data) })
 export const deleteDestination = (id: string) =>
   req<void>(`/destinations/${id}`, { method: 'DELETE' })
+export const geocodeDestination = (id: string) =>
+  req<Destination>(`/destinations/${id}/geocode`, { method: 'POST' })
+export const geocodeAllDestinations = (tripId: string) =>
+  req<{ updated: number; total: number }>(
+    `/destinations/geocode-all?trip_id=${tripId}`,
+    { method: 'POST' }
+  )
 
 // ── Activities ─────────────────────────────────────────────────────────────
 export const getActivities = (destId: string) =>

@@ -23,6 +23,9 @@ class DestinationCreate(BaseModel):
     notes: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    place_id: Optional[str] = None
+    maps_url: Optional[str] = None
+    address: Optional[str] = None
     status: str = "upcoming"
     sort_order: int = 0
 
@@ -46,6 +49,9 @@ class DestinationUpdate(BaseModel):
     notes: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    place_id: Optional[str] = None
+    maps_url: Optional[str] = None
+    address: Optional[str] = None
     status: Optional[str] = None
     sort_order: Optional[int] = None
 
@@ -71,6 +77,11 @@ class DestinationRead(BaseModel):
     notes: Optional[str] = None
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    place_id: Optional[str] = None
+    maps_url: Optional[str] = None
+    address: Optional[str] = None
+    google_maps_link: Optional[str] = None
+    directions_link: Optional[str] = None
     status: str
     sort_order: int
     spiritual_guide: Optional[str] = None
