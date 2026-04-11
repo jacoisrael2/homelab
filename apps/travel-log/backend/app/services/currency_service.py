@@ -197,27 +197,45 @@ async def get_budget_summary(db: AsyncSession, trip_id: str) -> BudgetSummary:
 
 async def get_daily_alert(db: AsyncSession, trip_id: str) -> DailyAlert:
     """
-    Compute today's spending status vs the safe daily limit.
-    safe_daily_limit = remaining_budget / days_remaining_in_trip
-    status: ok | warning (>100% limit) | danger (>120% limit)
+    Compute today's spending status vs the safe daily limit for the base currency.
+
+    Uses only expenses in base_currency so USDT/BRL spending does not pollute the
+    EUR daily limit. Budget is sourced from trip_budgets (per-currency allocation)
+    with trips.total_budget as fallback.
     """
     trip_result = await db.execute(select(Trip).where(Trip.id == trip_id))
     trip = trip_result.scalar_one_or_none()
     if not trip:
         raise ValueError(f"Trip {trip_id} not found")
 
-    # Total spent (all time)
+    base = trip.base_currency_code
+
+    # Use the per-currency budget allocation for the base currency when available
+    budget_row = await db.execute(
+        select(TripBudget).where(
+            TripBudget.trip_id == trip_id,
+            TripBudget.currency_code == base,
+        )
+    )
+    budget_entry = budget_row.scalar_one_or_none()
+    budget_amount = float(budget_entry.amount) if budget_entry else float(trip.total_budget)
+
+    # Total spent in base currency only (USDT/BRL spending is isolated in its own cofrinho)
     total_result = await db.execute(
-        select(func.coalesce(func.sum(Expense.amount_in_base), 0.0))
-        .where(Expense.trip_id == trip_id)
+        select(func.coalesce(func.sum(Expense.amount), 0.0))
+        .where(Expense.trip_id == trip_id, Expense.currency_code == base)
     )
     total_spent = float(total_result.scalar())
-    remaining = float(trip.total_budget) - total_spent
+    remaining = budget_amount - total_spent
 
-    # Committed but not yet charged (Wise card pending charges)
+    # Committed but not yet charged, in base currency only
     committed_result = await db.execute(
-        select(func.coalesce(func.sum(CommittedExpense.amount_in_base), 0.0))
-        .where(CommittedExpense.trip_id == trip_id, CommittedExpense.status == "pending")
+        select(func.coalesce(func.sum(CommittedExpense.amount), 0.0))
+        .where(
+            CommittedExpense.trip_id == trip_id,
+            CommittedExpense.status == "pending",
+            CommittedExpense.currency_code == base,
+        )
     )
     committed_pending = float(committed_result.scalar())
 
@@ -228,10 +246,10 @@ async def get_daily_alert(db: AsyncSession, trip_id: str) -> DailyAlert:
     available_for_daily = remaining - committed_pending
     safe_daily_limit = (available_for_daily / days_remaining) if days_remaining > 0 else 0.0
 
-    # Today's spending
+    # Today's spending in base currency only
     today_result = await db.execute(
-        select(func.coalesce(func.sum(Expense.amount_in_base), 0.0))
-        .where(Expense.trip_id == trip_id, Expense.expense_date == today)
+        select(func.coalesce(func.sum(Expense.amount), 0.0))
+        .where(Expense.trip_id == trip_id, Expense.expense_date == today, Expense.currency_code == base)
     )
     today_spent = float(today_result.scalar())
 

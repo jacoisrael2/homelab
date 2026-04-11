@@ -22,7 +22,6 @@ export default async function BudgetPage({ params }: { params: { id: string } })
     notFound()
   }
 
-  const pct = Math.min(summary.percent_spent, 100)
   const fmt = (n: number) => n.toLocaleString('pt-BR', { minimumFractionDigits: 2 })
 
   return (
@@ -36,32 +35,47 @@ export default async function BudgetPage({ params }: { params: { id: string } })
       {/* Daily alert */}
       <DailyAlertBanner alert={alert} />
 
-      {/* Overview cards */}
-      <div className="grid grid-cols-3 gap-4">
-        {[
-          { label: 'Orçamento',  value: summary.total_budget,  color: 'text-gray-900 dark:text-white' },
-          { label: 'Gasto',      value: summary.total_spent,   color: 'text-amber-600 dark:text-amber-400' },
-          { label: 'Disponível', value: summary.remaining,     color: summary.remaining >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400' },
-        ].map(item => (
-          <div key={item.label} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{item.label}</p>
-            <p className={`text-lg font-bold ${item.color}`}>
-              {summary.base_currency_code} {item.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      {/* Progress */}
-      <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-        <div className="flex justify-between text-sm mb-2">
-          <span className="text-gray-500 dark:text-gray-400">Gasto geral</span>
-          <span className="font-medium text-gray-700 dark:text-gray-300">{pct.toFixed(1)}%</span>
+      {/* Cofrinhos por moeda — cada um soberano, sem conversão cruzada */}
+      {summary.by_budget.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {summary.by_budget.map(b => {
+            const pct = Math.min(b.percent_spent, 100)
+            return (
+              <div key={b.currency_code} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-base font-bold text-gray-900 dark:text-white">{b.currency_code}</span>
+                    <span className="text-xs text-gray-400 ml-1.5">{b.symbol}</span>
+                  </div>
+                  <span className="text-xs font-medium text-gray-500 dark:text-gray-400">{pct.toFixed(1)}%</span>
+                </div>
+                <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${progressColor(pct)}`}
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <div className="grid grid-cols-3 text-center">
+                  <div>
+                    <p className="text-xs text-gray-400 mb-0.5">Orçamento</p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white">{fmt(b.allocated)}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-400 mb-0.5">Gasto</p>
+                    <p className="text-sm font-semibold text-amber-600 dark:text-amber-400">{fmt(b.spent)}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-gray-400 mb-0.5">Saldo</p>
+                    <p className={`text-sm font-semibold ${b.remaining >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                      {fmt(b.remaining)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
         </div>
-        <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
-          <div className={`h-full rounded-full ${progressColor(pct)}`} style={{ width: `${pct}%` }} />
-        </div>
-      </div>
+      )}
 
       {/* Daily limit indicator */}
       {alert.days_remaining > 0 && (
@@ -100,33 +114,6 @@ export default async function BudgetPage({ params }: { params: { id: string } })
 
       {/* Charts */}
       <BudgetChart summary={summary} dailySummaries={daily} />
-
-      {/* By currency */}
-      {summary.by_currency.length > 0 && (
-        <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
-          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide mb-3">Gastos por Moeda</h2>
-          <div className="divide-y divide-gray-100 dark:divide-gray-800">
-            {summary.by_currency.map(c => (
-              <div key={c.currency_code} className="flex items-center justify-between py-2.5">
-                <div>
-                  <span className="text-sm font-medium text-gray-900 dark:text-white">{c.currency_code}</span>
-                  <span className="text-xs text-gray-400 ml-2">{c.symbol}</span>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-medium text-gray-900 dark:text-white">
-                    {c.symbol} {c.total_original.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                  </p>
-                  {c.currency_code !== summary.base_currency_code && (
-                    <p className="text-xs text-gray-400">
-                      ≈ {summary.base_currency_code} {c.total_in_base.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Exchange rates used */}
       <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-4">
