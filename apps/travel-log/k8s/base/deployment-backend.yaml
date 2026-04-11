@@ -17,7 +17,7 @@ spec:
         - name: backend
           # FluxCD Image Automation updates this tag automatically on new GHCR pushes.
           # The comment is the marker FluxCD uses to find this field.
-          image: ghcr.io/jacoisrael2/travel-log-backend:0.2.5 # {"$imagepolicy": "flux-system:travel-log-backend"}
+          image: ghcr.io/jacoisrael2/travel-log-backend:0.2.4 # {"$imagepolicy": "flux-system:travel-log-backend"}
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
