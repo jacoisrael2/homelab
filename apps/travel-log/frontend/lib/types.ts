@@ -87,6 +87,8 @@ export interface ExpenseCategory {
   icon: string
   color: string
   is_default: boolean
+  group_name?: string
+  sort_order?: number
 }
 
 export interface Expense {

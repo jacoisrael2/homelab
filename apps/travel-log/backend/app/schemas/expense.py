@@ -9,6 +9,8 @@ class ExpenseCategoryRead(BaseModel):
     icon: Optional[str] = None
     color: Optional[str] = None
     is_default: bool
+    group_name: Optional[str] = None
+    sort_order: int = 0
 
     model_config = {"from_attributes": True}
 

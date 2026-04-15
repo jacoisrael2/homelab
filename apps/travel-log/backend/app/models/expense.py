@@ -14,6 +14,8 @@ class ExpenseCategory(Base):
     icon: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)   # emoji
     color: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)  # hex
     is_default: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    group_name: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
     expenses: Mapped[list] = relationship("Expense", back_populates="category")
 

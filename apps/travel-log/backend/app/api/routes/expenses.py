@@ -17,7 +17,7 @@ router = APIRouter(tags=["expenses"])
 @router.get("/expense-categories", response_model=list[ExpenseCategoryRead])
 async def list_categories(db: AsyncSession = Depends(get_db)):
     result = await db.execute(
-        select(ExpenseCategory).order_by(ExpenseCategory.id)
+        select(ExpenseCategory).order_by(ExpenseCategory.sort_order, ExpenseCategory.id)
     )
     return list(result.scalars().all())
 
