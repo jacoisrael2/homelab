@@ -83,7 +83,7 @@ export const updateExpense = (id: string, data: Partial<Expense>) =>
 export const deleteExpense = (id: string) =>
   req<void>(`/expenses/${id}`, { method: 'DELETE' })
 export const getExpenseCategories = () =>
-  req<ExpenseCategory[]>('/expense-categories', { cache: 'force-cache' })
+  req<ExpenseCategory[]>('/expense-categories', { cache: 'no-store' })
 
 // ── Reservations ───────────────────────────────────────────────────────────
 export const getReservations = (tripId: string) =>
