@@ -66,8 +66,24 @@ async def update_trip(trip_id: str, body: TripUpdate, db: AsyncSession = Depends
     if not trip:
         raise HTTPException(status_code=404, detail="Trip not found")
 
-    for field, value in body.model_dump(exclude_unset=True).items():
+    updated_fields = body.model_dump(exclude_unset=True)
+    for field, value in updated_fields.items():
         setattr(trip, field, value)
+
+    if "total_budget" in updated_fields:
+        base_code = trip.base_currency_code
+        new_budget = trip.total_budget
+        budget_result = await db.execute(
+            select(TripBudget).where(
+                TripBudget.trip_id == trip_id,
+                TripBudget.currency_code == base_code,
+            )
+        )
+        budget_alloc = budget_result.scalar_one_or_none()
+        if budget_alloc:
+            budget_alloc.amount = new_budget
+        else:
+            db.add(TripBudget(trip_id=trip_id, currency_code=base_code, amount=new_budget))
 
     await db.flush()
     await db.refresh(trip)
