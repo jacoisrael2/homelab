@@ -1,0 +1,14 @@
+# Copias diarias do banco no NAS (Synology NFS). O Flux nunca remove este PVC.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: backups
+  namespace: agente-ntt
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: synology-nfs
+  resources:
+    requests:
+      storage: 5Gi
