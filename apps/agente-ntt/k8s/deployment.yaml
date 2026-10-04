@@ -1,0 +1,71 @@
+# Segredos (fora do Git, criados com kubectl): agente-token, ghcr-credentials, painel-tls.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: servidor
+  namespace: agente-ntt
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate          # volume RWO e SQLite: nunca dois pods ao mesmo tempo
+  selector:
+    matchLabels:
+      app: servidor
+  template:
+    metadata:
+      labels:
+        app: servidor
+    spec:
+      # Fixo num no: o coletor usa o IP dele (Service com externalTrafficPolicy Local).
+      nodeSelector:
+        kubernetes.io/hostname: k8s-worker02
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        - name: ghcr-credentials
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: servidor
+          image: ghcr.io/jacoisrael2/agente-ntt-servidor:0.1.0
+          ports:
+            - containerPort: 8443
+          env:
+            - name: AGENTE_DB
+              value: /dados/agente.db
+            - name: AGENTE_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: agente-token
+                  key: AGENTE_TOKEN
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          readinessProbe:
+            httpGet: {path: /saude, port: 8443, scheme: HTTPS}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /saude, port: 8443, scheme: HTTPS}
+            periodSeconds: 30
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          volumeMounts:
+            - {name: dados, mountPath: /dados}
+            - {name: tls, mountPath: /tls, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: dados
+          persistentVolumeClaim:
+            claimName: dados
+        - name: tls
+          secret:
+            secretName: painel-tls
+        - name: tmp
+          emptyDir: {}

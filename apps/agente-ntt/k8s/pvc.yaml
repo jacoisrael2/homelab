@@ -1,0 +1,12 @@
+# Banco SQLite com dados de cliente. Retain: o volume nao some se o app for removido.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: dados
+  namespace: agente-ntt
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: synology-iscsi-storage
+  resources:
+    requests:
+      storage: 2Gi

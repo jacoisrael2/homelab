@@ -11,3 +11,5 @@ resources:
   - travel-log/k8s/flux/imageupdateautomation.yaml
   # finlog
   - finlog/flux/gitops.yaml
+  # agente-ntt
+  - agente-ntt/flux/kustomization.yaml

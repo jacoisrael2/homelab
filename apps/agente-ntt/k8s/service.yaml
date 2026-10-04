@@ -1,0 +1,16 @@
+# Acesso do coletor: https://192.168.1.243:30843 (IP do k8s-worker02).
+# Local preserva o IP de origem, para a NetworkPolicy filtrar pela LAN.
+apiVersion: v1
+kind: Service
+metadata:
+  name: servidor
+  namespace: agente-ntt
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    app: servidor
+  ports:
+    - port: 8443
+      targetPort: 8443
+      nodePort: 30843
