@@ -1,12 +1,16 @@
-# Banco SQLite com dados de cliente. Retain: o volume nao some se o app for removido.
+# Banco SQLite com dados de cliente, no disco do k8s-worker02 (onde o pod e fixado).
+# local-path apaga o volume junto com o PVC: o Flux nunca remove este PVC (prune desligado).
+# synology-iscsi-storage nao provisiona (driver nao acha o NAS); backup vai para o NFS.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: dados
   namespace: agente-ntt
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes: [ReadWriteOnce]
-  storageClassName: synology-iscsi-storage
+  storageClassName: local-path
   resources:
     requests:
       storage: 2Gi
