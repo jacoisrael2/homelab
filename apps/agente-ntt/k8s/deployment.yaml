@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: servidor
-          image: ghcr.io/jacoisrael2/agente-ntt-servidor:0.12.5
+          image: ghcr.io/jacoisrael2/agente-ntt-servidor:0.12.6
           ports:
             - containerPort: 8443
           env:
