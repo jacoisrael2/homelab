@@ -1,15 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  # travel-log
-  - travel-log/k8s/flux/gitrepository.yaml
-  - travel-log/k8s/flux/kustomization.yaml
-  - travel-log/k8s/flux/imagerepository-backend.yaml
-  - travel-log/k8s/flux/imagerepository-frontend.yaml
-  - travel-log/k8s/flux/imagepolicy-backend.yaml
-  - travel-log/k8s/flux/imagepolicy-frontend.yaml
-  - travel-log/k8s/flux/imageupdateautomation.yaml
-  # finlog
-  - finlog/flux/gitops.yaml
-  # agente-ntt
-  - agente-ntt/flux/kustomization.yaml
+- travel-log/k8s/flux/gitrepository.yaml
+- travel-log/k8s/flux/kustomization.yaml
+- travel-log/k8s/flux/imagerepository-backend.yaml
+- travel-log/k8s/flux/imagerepository-frontend.yaml
+- travel-log/k8s/flux/imagepolicy-backend.yaml
+- travel-log/k8s/flux/imagepolicy-frontend.yaml
+- travel-log/k8s/flux/imageupdateautomation.yaml
+- finlog/flux/gitops.yaml
+- agente-ntt/flux/kustomization.yaml
+- dc-insight/flux.yaml
