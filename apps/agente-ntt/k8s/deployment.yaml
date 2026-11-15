@@ -1,4 +1,4 @@
-# Segredos (fora do Git, criados com kubectl): agente-token, agente-painel, agente-openai, ghcr-credentials, painel-tls.
+# Segredos (fora do Git, criados com kubectl): agente-token, agente-painel, agente-openai, agente-anthropic (opcional), ghcr-credentials, painel-tls.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -37,6 +37,10 @@ spec:
           env:
             - name: AGENTE_DB
               value: /dados/agente.db
+            # Para usar Claude em vez de OpenAI: crie o Secret agente-anthropic com ANTHROPIC_API_KEY
+            # (kubectl -n agente-ntt create secret generic agente-anthropic --from-literal=ANTHROPIC_API_KEY=...)
+            # e descomente a linha abaixo (opcionalmente com AGENTE_MODELO tambem).
+            # - {name: AGENTE_PROVEDOR_IA, value: anthropic}
             - name: AGENTE_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -47,6 +51,9 @@ spec:
                 name: agente-painel    # AGENTE_SENHA_HASH e AGENTE_SESSAO_CHAVE
             - secretRef:
                 name: agente-openai    # OPENAI_API_KEY; sem ele a analise da IA fica desligada
+                optional: true
+            - secretRef:
+                name: agente-anthropic    # ANTHROPIC_API_KEY; so usado com AGENTE_PROVEDOR_IA=anthropic
                 optional: true
           securityContext:
             allowPrivilegeEscalation: false
