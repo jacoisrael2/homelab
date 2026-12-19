@@ -1,90 +1,114 @@
 # 🏠 My Homelab Platform
 
-This repository documents my DevOps and Cloud Native homelab, where I build and operate a small Kubernetes platform to experiment with modern DevOps tools, platform engineering practices, and self-hosted services.
+Documentation and configuration of my DevOps / Cloud Native homelab: a **bare-metal Kubernetes cluster running Talos Linux**,
+managed from a Raspberry Pi 5, used to learn and operate a small production-like platform (ingress, storage, databases,
+backups, observability, network automation).
 
-The goal is to simulate a Production-like environment where I can learn, test ideas, and work with technologies commonly used in real DevOps and Cloud platforms.
+> **Status (Dec 2026):** the cluster was migrated from **kubeadm on Ubuntu** to **Talos Linux**. See
+> [docs/kubeadm-to-talos-migration.md](docs/kubeadm-to-talos-migration.md) for what changed and why.
 
 ---
 
-# 🎯 Objectives
+## 🎯 Objectives
 
-This homelab helps me practice and explore:
-
-- Kubernetes platform engineering
-- GitOps workflows
-- Cloud-native databases
-- DevOps automation
-- Observability and monitoring
+- Kubernetes platform engineering on immutable infrastructure (Talos)
+- Bare-metal networking: Cilium, MetalLB, Traefik, Cloudflare Tunnel
+- Cloud-native databases (CloudNativePG) and backup/restore discipline
+- Network automation: Nautobot as Source of Truth + Ansible / Python
 - Self-hosted applications
-- Infrastructure architecture
 
 ---
 
-# 🖥️ Homelab Hardware
+## 🖥️ Hardware
 
 | Device | Specs | Role |
-|------|------|------|
-| Lenovo ThinkCentre | Intel i5 / 32GB RAM / 256GB SSD | Kubernetes Control Plane |
-| HP EliteDesk 800 | Intel i5 / 16GB RAM / 256GB SSD | Kubernetes Worker |
-| ThinkPad T470 (Pop!_OS) | Intel i5 / 8GB RAM | Management workstation + Worker |
-| Synology DS212J | 2TB HDD | Persistent Storage |
+|---|---|---|
+| Lenovo ThinkCentre M900 (`talos-01`, 192.168.1.241) | Intel i5 · 4 CPU · 32 GB RAM · 256 GB SSD | Talos control plane + workloads (heavy apps) |
+| HP EliteDesk 800 G2 Mini (`talos-02`, 192.168.1.242) | Intel i5 · 8 GB RAM · SSD | Talos control plane + workloads |
+| Lenovo ThinkPad T470 (`talos-03`, 192.168.1.243) | Intel i5 · 8 GB RAM · SSD | Talos control plane + workloads |
+| Raspberry Pi 5 | 16 GB RAM · 256 GB SSD (USB adapter) · **Ubuntu Server 26.04 LTS** | Management host: `talosctl`, `kubectl`, automatic backups; also a small single-node k3s for personal tools |
+| Synology DS212j | 2 TB HDD | Internal DNS (`*.jaco.lab`) and NFS for a few volumes |
 
-The Synology NAS provides **persistent storage for Kubernetes using NFS and iSCSI CSI drivers**.
+All three Talos nodes are control-plane members **and** run workloads (etcd with 3 members, floating VIP `192.168.1.240`).
 
 ---
 
-# ☸️ Kubernetes Platform
+## ☸️ Platform
 
-The core of this homelab is a **Kubernetes cluster bootstrapped with kubeadm**.
-
-Main components used in the cluster:
-
-| Component | Technology |
+| Layer | Technology |
 |---|---|
-| Cluster bootstrap | kubeadm |
-| Container runtime | containerd |
-| Networking | Cilium |
-| GitOps | FluxCD |
-| Storage | NFS + iSCSI CSI |
-| Ingress | Kubernetes Ingress |
-| DNS automation | ExternalDNS |
+| OS | **Talos Linux v1.14.8** (immutable, no SSH, API-managed) |
+| Kubernetes | v1.36 (containerd) — kubeadm is no longer used |
+| CNI / kube-proxy | **Cilium 1.20.5** replacing kube-proxy (KubePrism `localhost:7445`), NetworkPolicies |
+| Load balancer | **MetalLB 0.16** (L2): pool `192.168.1.110-119` (auto), `192.168.1.101-109` (manual) |
+| Ingress | **Traefik** (single ingress, 2 replicas on different nodes) — LB `192.168.1.110`, NodePorts `30922` (HTTP) / `30642` (HTTPS) |
+| Storage | `local-path-provisioner` (default; volumes live on the node's disk) + a few static NFS PVs |
+| Databases | **CloudNativePG** (`pg-main`, 3 instances), plus per-app StatefulSets |
+| Public access | **Cloudflare Tunnel** (`cloudflared`, HTTP/2) → Traefik, on `*.jaconetops.net` |
+| Management | `talosctl` / `kubectl` from the Pi 5; **Sidero Omni** for access from outside the LAN |
+| Metrics | metrics-server |
+| Backups | Daily systemd timer on the Pi 5 (etcd snapshot, DB dumps, volumes, encrypted Secrets) |
 
-This setup allows the cluster to run **stateful and cloud-native workloads**.
+GitOps with FluxCD was used on the old cluster and **was retired**; the platform is bootstrapped with the scripts in
+[`platform/`](platform) and apps are applied with `kustomize`.
 
----
-
-# Platform Architecture
+### Architecture
 
 ```mermaid
-graph TD
+flowchart LR
+    User[Browser on LAN] -->|app.jaco.lab| DNS[Synology DNS<br/>app.jaco.lab → 192.168.1.241]
+    DNS --> NP[NodePort 30922<br/>talos-01]
+    Internet[Internet] --> CF[Cloudflare<br/>*.jaconetops.net]
+    CF -->|outbound tunnel| CFD[cloudflared ×2]
 
-User[User / Browser]
+    subgraph Talos["Talos cluster — 3 control-plane nodes, VIP 192.168.1.240"]
+        NP --> TR[Traefik ×2<br/>LB 192.168.1.110]
+        CFD --> TR
+        TR --> APPS[Apps<br/>GitLab · Forgejo · NetBox · Nautobot<br/>Infrahub · Zabbix · Akvorado · …]
+        APPS --> PG[(CloudNativePG<br/>pg-main)]
+        APPS --> LP[(local-path<br/>volumes)]
+        CIL[Cilium<br/>kube-proxy replacement] -.- TR
+        MLB[MetalLB L2] -.- TR
+    end
 
-Router[Home Router]
+    PI[Raspberry Pi 5<br/>Ubuntu 26.04 · talosctl/kubectl] -->|API :50000 / :6443| Talos
+    PI --> BK[(Backups on Pi 5 SSD)]
+    OMNI[Sidero Omni] <-->|SideroLink WireGuard| Talos
+```
 
-subgraph KubernetesCluster["Kubernetes Cluster"]
+---
 
-ControlPlane[Lenovo ThinkCentre\nControl Plane]
+## 📦 Repository layout
 
-Worker1[HP EliteDesk\nWorker Node]
+| Path | Contents |
+|---|---|
+| [`platform/talos`](platform/talos) | Talos machine-config patches (no secrets), Image Factory schematic, per-node template |
+| [`platform/bootstrap`](platform/bootstrap) | Cilium install, then local-path + MetalLB + Traefik (`02-platform.sh`, `traefik-values.yaml`) |
+| [`platform/backup`](platform/backup) | Automatic cluster backup (`backup.sh` + systemd timer) |
+| [`apps/`](apps) | Applications built from this repo: `finlog`, `travel-log`, `agente-ntt` (source + Kubernetes manifests) |
+| [`nautobot/`](nautobot) | Nautobot study project: lab manifests, NetBox → Nautobot migration scripts, Ansible/Python automation |
+| [`docs/`](docs) | Migration notes (kubeadm → Talos) |
+| `.github/workflows` | CI that builds and pushes the app images to GHCR |
 
-Worker2[ThinkPad T470\nPopOS Worker + Management]
+Other workloads running in the cluster (GitLab, Forgejo, NetBox, Infrahub, Zabbix, Akvorado, Mealie, Homarr, DC Insight…)
+use upstream charts or live in their own repositories; they are not defined here.
 
-end
+---
 
-NAS[Synology NAS\nNFS + iSCSI Storage]
+## 🚀 Rebuilding the platform (summary)
 
-GitOps[FluxCD]
+1. Generate the Talos configs from `platform/talos` and install the 3 nodes (`talosctl gen config`, `apply-config`, `bootstrap`).
+2. `platform/bootstrap/01-cilium.sh` — CNI and kube-proxy replacement.
+3. `platform/bootstrap/02-platform.sh` — local-path, MetalLB, Traefik.
+4. Install CloudNativePG, metrics-server, `cloudflared` and the apps.
+5. `platform/backup` — enable the daily backup timer on the management host.
 
-Monitoring[Prometheus + Grafana]
+Secrets (`secrets.yaml`, `talosconfig`, `kubeconfig`, `age` key, tokens) are **never** stored in this repository.
 
-Apps[Self Hosted Applications]
+---
 
-User --> Router
-Router --> KubernetesCluster
+## 📚 Notes
 
-KubernetesCluster --> NAS
-
-KubernetesCluster --> GitOps
-KubernetesCluster --> Monitoring
-KubernetesCluster --> Apps
+- Internal DNS is the Synology DNS Server: each app has a record pointing at `talos-01`, so apps are reached on `http://<app>.jaco.lab:30922`. The LB address `192.168.1.110` serves the same ingress on port 80.
+- `local-path` volumes are pinned to the node where they were created: apps with data run on a fixed node and are covered by the backup.
+- Related repositories: `cluster-pi5` (the Pi 5's own k3s + docs) and `automation-jacosirael` (network/cloud automation).

@@ -1,0 +1,8 @@
+[Unit]
+Description=Backup do cluster talos-prod
+[Service]
+Type=oneshot
+ExecStart=%h/talos-prod/backup.sh   # adjust to where you keep backup.sh
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=idle

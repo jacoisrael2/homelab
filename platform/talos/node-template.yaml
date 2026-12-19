@@ -1,0 +1,35 @@
+# Per-node machine config patch (copy to talos-01/02/03.yaml and adjust). No secrets here.
+# Apply on top of the generated controlplane.yaml:
+#   talosctl machineconfig patch controlplane.yaml --patch @talos-0X.yaml -o node-0X.yaml
+apiVersion: v1alpha1
+kind: HostnameConfig
+hostname: talos-0X
+auto: off
+---
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: lan
+selector:
+  match: mac(link.permanent_addr) == "<MAC of the wired NIC>"
+---
+apiVersion: v1alpha1
+kind: LinkConfig
+name: lan
+addresses:
+  - address: 192.168.1.24X/24        # 241 / 242 / 243
+routes:
+  - gateway: 192.168.1.1
+---
+apiVersion: v1alpha1
+kind: Layer2VIPConfig                  # floating control-plane VIP shared by the 3 nodes
+name: 192.168.1.240
+link: lan
+---
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+  image: factory.talos.dev/metal-installer/<schematic-id>:v1.14.8   # schematic.yaml -> factory.talos.dev
+provisioning:
+  diskSelector:
+    match: '"/dev/disk/by-id/<disk-id>" in disk.symlinks'
+  wipe: true
