@@ -85,8 +85,8 @@ flowchart LR
 | [`platform/talos`](platform/talos) | Talos machine-config patches (no secrets), Image Factory schematic, per-node template |
 | [`platform/bootstrap`](platform/bootstrap) | Cilium install, then local-path + MetalLB + Traefik (`02-platform.sh`, `traefik-values.yaml`) |
 | [`platform/backup`](platform/backup) | Automatic cluster backup (`backup.sh` + systemd timer) |
-| [`apps/`](apps) | Applications built from this repo: `finlog`, `travel-log`, `agente-ntt` (source + Kubernetes manifests) |
-| [`nautobot/`](nautobot) | Nautobot study project: lab manifests, NetBox → Nautobot migration scripts, Ansible/Python automation |
+| [`apps/`](apps) | Applications: `finlog`, `travel-log`, `agente-ntt` (source + Kubernetes manifests) and `nautobot` |
+| [`apps/nautobot/`](apps/nautobot) | Nautobot study project: lab manifests, NetBox → Nautobot migration scripts, Ansible/Python automation |
 | [`docs/`](docs) | Migration notes (kubeadm → Talos) |
 | `.github/workflows` | CI that builds and pushes the app images to GHCR |
 
