@@ -1,0 +1,29 @@
+# Argo CD (chart argo/argo-cd) - acesso via Traefik, TLS terminado fora (modo insecure)
+global:
+  domain: argocd.jaco.lab
+configs:
+  params:
+    server.insecure: true
+server:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hostname: argocd.jaco.lab
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+controller:
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+repoServer:
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+applicationSet:
+  resources:
+    requests: {cpu: 25m, memory: 64Mi}
+redis:
+  resources:
+    requests: {cpu: 25m, memory: 32Mi}
+dex:
+  enabled: false
+notifications:
+  enabled: false
