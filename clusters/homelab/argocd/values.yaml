@@ -9,6 +9,9 @@ server:
     enabled: true
     ingressClassName: traefik
     hostname: argocd.jaco.lab
+    extraHosts:
+      - name: argocd.jaconetops.net
+        path: /
   resources:
     requests: {cpu: 50m, memory: 128Mi}
 controller:

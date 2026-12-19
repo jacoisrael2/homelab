@@ -12,7 +12,7 @@ clusters/
 | Component | Namespace | How it was installed | Access |
 |---|---|---|---|
 | Flux CD | `flux-system` | `flux bootstrap github` (syncs `clusters/homelab`) | CLI / Git |
-| Argo CD | `argocd` | Helm chart `argo/argo-cd` + `argocd/values.yaml` | `http://argocd.jaco.lab` (Traefik) |
+| Argo CD | `argocd` | Helm chart `argo/argo-cd` + `argocd/values.yaml` | `argocd.jaco.lab` (LAN) and `argocd.jaconetops.net` (Cloudflare Tunnel), both via Traefik |
 | CloudNativePG operator | `flux-system` | Helm | n/a |
 
 Cluster base layers (Talos, Cilium, MetalLB, Traefik) are documented in [`platform/`](../platform).
@@ -41,7 +41,7 @@ helm upgrade --install argocd argo/argo-cd -n argocd --create-namespace \
   -f clusters/homelab/argocd/values.yaml
 ```
 
-- UI behind Traefik at `argocd.jaco.lab` (needs a DNS record to the node IP on the Synology, port 30922).
+- UI behind Traefik at `argocd.jaco.lab` (LAN, needs a DNS record to the node IP on the Synology, port 30922) and `argocd.jaconetops.net` (public hostname in the Cloudflare Tunnel; protect it with Cloudflare Access).
 - Initial `admin` password: `kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d`
 - Dex and notifications are disabled. No `Application` exists yet.
 
