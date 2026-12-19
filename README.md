@@ -26,10 +26,34 @@ backups, observability, network automation).
 | Lenovo ThinkCentre M900 (`talos-01`, 192.168.1.241) | Intel i5 · 4 CPU · 32 GB RAM · 256 GB SSD | Talos control plane + workloads (heavy apps) |
 | HP EliteDesk 800 G2 Mini (`talos-02`, 192.168.1.242) | Intel i5 · 8 GB RAM · SSD | Talos control plane + workloads |
 | Lenovo ThinkPad T470 (`talos-03`, 192.168.1.243) | Intel i5 · 8 GB RAM · SSD | Talos control plane + workloads |
-| Raspberry Pi 5 | 16 GB RAM · 256 GB SSD (USB adapter) · **Ubuntu Server 26.04 LTS** | Management host: `talosctl`, `kubectl`, automatic backups; also a small single-node k3s for personal tools |
+| Raspberry Pi 5 (`pi5`, 192.168.1.230) | 16 GB RAM · 256 GB SSD (USB) · **Ubuntu Server 26.04 LTS** | **Management and automation hub** for the Talos cluster (see below) |
 | Synology DS212j | 2 TB HDD | Internal DNS (`*.jaco.lab`) and NFS for a few volumes |
 
 All three Talos nodes are control-plane members **and** run workloads (etcd with 3 members, floating VIP `192.168.1.240`).
+
+---
+
+## 🧠 Management & automation hub — Raspberry Pi 5
+
+The Talos nodes have no SSH, so everything that operates the cluster runs from one always-on host outside it:
+a **Raspberry Pi 5**. It is the single entry point for administration, backups and automation (including the AI coding assistant used to build this repo).
+
+| Spec | Detail |
+|---|---|
+| Board | Raspberry Pi 5 Model B Rev 1.1 · 4× Cortex-A76 · **16 GB RAM** |
+| Storage | **256 GB SSD** on a USB adapter (system + all cluster backups, ~48 GB used by backups) |
+| OS | **Ubuntu Server 26.04 LTS** (ARM64), kernel `7.0.0-1024-raspi` · LAN `192.168.1.230` (outside the cluster) |
+
+**What it does**
+
+- **Cluster access:** `talosctl` (v1.14.8, API on :50000) and `kubectl`/`kubectx`/`kubens`/`k9s` against the VIP `192.168.1.240`; `omnictl` (v1.14.2) for [Sidero Omni](https://omni.siderolabs.com) and access from outside the LAN.
+- **Automatic backup:** a systemd user timer runs [`platform/backup/backup.sh`](platform/backup) daily at 03:30 (etcd snapshot, database dumps, volumes, `age`-encrypted Secrets); a weekly run adds MinIO and Neo4j. Backups live only on this SSD.
+- **Platform bootstrap and operations:** `helm`, `kubectl`, `talosctl` scripts in [`platform/`](platform) install and upgrade Cilium, MetalLB, Traefik and local-path.
+- **Automation toolbox:** `ansible-core`, `terraform`, `uv`/Python, `docker`, `gh` and `age`. The Nautobot Source-of-Truth automations in [`apps/nautobot`](apps/nautobot) run from here.
+- **Its own small k3s** (single node, Flux-managed from the `cluster-pi5` repo) for personal tools: Horas, Vault, cert-manager, linkding, CloudNativePG, cloudflared.
+- **AI assistant:** [Claude Code](https://claude.com/claude-code) runs on this host, with `kubectl`/`talosctl` access, to operate and document the lab.
+
+Secrets such as `secrets.yaml`, `talosconfig`, `kubeconfig` and the `age` key live only on this host (mode 700, outside git).
 
 ---
 
@@ -45,7 +69,7 @@ All three Talos nodes are control-plane members **and** run workloads (etcd with
 | Storage | `local-path-provisioner` (default; volumes live on the node's disk) + a few static NFS PVs |
 | Databases | **CloudNativePG** (`pg-main`, 3 instances), plus per-app StatefulSets |
 | Public access | **Cloudflare Tunnel** (`cloudflared`, HTTP/2) → Traefik, on `*.jaconetops.net` |
-| Management | `talosctl` / `kubectl` from the Pi 5; **Sidero Omni** for access from outside the LAN |
+| Management | `talosctl` / `kubectl` from the [Pi 5 hub](#-management--automation-hub--raspberry-pi-5); **Sidero Omni** for access from outside the LAN |
 | Metrics | metrics-server |
 | Backups | Daily systemd timer on the Pi 5 (etcd snapshot, DB dumps, volumes, encrypted Secrets) |
 
