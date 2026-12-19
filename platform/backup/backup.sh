@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Backup do cluster talos-prod para o disco da Pi5.
-# Uso: backup.sh            (diário; no domingo faz também o semanal)
-#      backup.sh semanal    (força o semanal: MinIO do dc-insight e Neo4j a frio, para o infrahub por alguns minutos)
+# Usage: backup.sh            (daily; on Sundays it also runs the weekly set)
+#        backup.sh semanal    (forces the weekly set: object-store volume and cold copies, scaling some apps down for a few minutes)
 set -uo pipefail
 umask 077
 export PATH=/usr/local/bin:/usr/bin:/bin KUBECONFIG=$HOME/.kube/config
@@ -11,7 +11,7 @@ CHAVE=$HOME/backups/age-k8s.key
 MANTER_DIARIOS=7
 MANTER_SEMANAIS=2
 mkdir -p "$RAIZ"/{diario,semanal}
-exec 9>"$RAIZ/.lock"; flock -n 9 || { echo "já há um backup rodando"; exit 1; }
+exec 9>"$RAIZ/.lock"; flock -n 9 || { echo "another backup is already running"; exit 1; }
 R=$(age-keygen -y "$CHAVE") || exit 1
 K(){ kubectl --context talos-prod --request-timeout=0 "$@"; }
 FALHAS=()
@@ -62,7 +62,7 @@ gitlab_bkp(){
   return $rc
 }
 gitlab_etc(){ K exec -n gitlab deploy/gitlab -- tar -C /etc/gitlab -cf - . | age -r "$R" > cluster/gitlab-etc.tar.age; }
-# Lê um volume por um pod auxiliar (só leitura), sem depender de tar na imagem do app
+# Reads a volume through a helper pod (read-only), without relying on tar inside the app image
 volume(){ # namespace pvc
   local ns=$1 pvc=$2 p="bkp-$(echo -n $2 | md5sum | cut -c1-8)" f="files/$1-$2.tar.gz" rc=0 t
   K -n $ns delete pod $p --ignore-not-found --wait=true >/dev/null
@@ -114,7 +114,7 @@ fechar(){ # pasta tipo quantos_manter
   cd "$RAIZ"
   if [ ${#FALHAS[@]} -eq 0 ]; then
     mv "$1" "${1%-incompleto}"
-    # apaga os antigos só depois de um backup completo
+    # delete old backups only after a complete run
     ls -1d $2/*/ | grep -v incompleto | sort | head -n -$3 | xargs -r rm -rf
     ls -1d $2/*-incompleto/ 2>/dev/null | xargs -r rm -rf
   else

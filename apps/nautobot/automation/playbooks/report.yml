@@ -1,41 +1,40 @@
-# Playbook SOMENTE LEITURA: nao conecta nos equipamentos (connection: local).
-# Mostra o que o Nautobot (SoT) sabe sobre cada device e valida regras simples.
-- name: Relatorio do inventario vindo do Nautobot
+# Read-only playbook: it never connects to the devices (connection: local).
+# It reports what Nautobot (the source of truth) knows about each device and checks a few simple rules.
+- name: Inventory report from Nautobot
   hosts: all
   connection: local
   gather_facts: false
   tasks:
-    - name: Resumo do device
+    - name: Device summary
       ansible.builtin.debug:
         msg: >-
           {{ inventory_hostname }} | role={{ device_roles | default([]) | join(',') }} |
-          tipo={{ device_types | default([]) | join(',') }} | status={{ status.name | default('?') }} |
-          IP-mgmt={{ ansible_host | default('sem IP primario') }} |
+          type={{ device_types | default([]) | join(',') }} | status={{ status.name | default('?') }} |
+          mgmt-ip={{ ansible_host | default('no primary IP') }} |
           junos={{ custom_fields.junos_version | default('-', true) }}
-      tags: resumo
+      tags: summary
 
-    - name: Regra - todo device ativo precisa de IP primario
+    - name: Rule - every active device needs a primary IP
       ansible.builtin.assert:
         that: (ansible_host | default('', true)) | length > 0
-        fail_msg: "{{ inventory_hostname }}: SEM IP primario no Nautobot"
+        fail_msg: "{{ inventory_hostname }}: no primary IP in Nautobot"
         quiet: true
       when: (status.name | default('')) == 'Active'
       ignore_errors: true
-      tags: validacao
+      tags: validation
 
-    - name: Regra - versao do Junos diferente da alvo (candidato a upgrade)
+    - name: Rule - Junos version differs from the target (upgrade candidate)
       ansible.builtin.debug:
-        msg: "{{ inventory_hostname }}: {{ custom_fields.junos_version }} -> alvo {{ custom_fields.junos_target_version }}"
+        msg: "{{ inventory_hostname }}: {{ custom_fields.junos_version }} -> target {{ custom_fields.junos_target_version }}"
       when:
         - custom_fields.junos_version | default('', true) | length > 0
         - custom_fields.junos_target_version | default('', true) | length > 0
         - custom_fields.junos_version != custom_fields.junos_target_version
-      tags: versao
+      tags: version
 
-    - name: "Interfaces com IP (requer interfaces=true no nautobot.yml)"
+    - name: "Interfaces with IPs (requires interfaces: true in nautobot.yml)"
       ansible.builtin.debug:
         msg: "{{ item.name }}: {{ item.ip_addresses | map(attribute='address') | list }}"
       loop: "{{ (interfaces | default([])) | selectattr('ip_addresses', 'defined') | selectattr('ip_addresses') | list }}"
       loop_control: {label: "{{ item.name }}"}
-      when: ver_interfaces | default(false) | bool
-      tags: interfaces
+      when: show_interfaces | default(false) | bool

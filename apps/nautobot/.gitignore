@@ -1,8 +1,8 @@
-# NUNCA versionar: dados de producao exportados, credenciais e ambientes locais
+# Never commit: exported production data, credentials and local environments
 export/
 *.log
 .venv/
-colecoes/
+collections/
 nautobot-admin.txt
 *.token
 .env

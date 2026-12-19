@@ -1,16 +1,17 @@
-# Automatic cluster backup (runs on the Raspberry Pi 5)
+# Scheduled cluster backups
 
-`backup.sh` is run daily at 03:30 by a systemd **user** timer (`talos-backup.timer`, `Persistent=true`, linger enabled).
-Everything is stored **only on the Pi 5 disk** (`~/backups/talos/{diario,semanal}/<date>/` + `STATUS.txt`).
+`backup.sh` runs daily at 03:30 from a systemd user timer on the management host (`Persistent=true`, so a missed run
+happens at the next boot). Backups are written to local disk, organized by daily and weekly folders and dated per run, with a
+`STATUS.txt` summary per run.
 
-| Scope | What |
+| Scope | What is backed up |
 |---|---|
-| Daily | etcd snapshot (`talosctl etcd snapshot`), Talos config, every Kubernetes object as YAML (Secrets encrypted with `age`), logical dumps of PostgreSQL / MariaDB / ClickHouse, GitLab backup, app volumes copied by a read-only helper pod |
-| Weekly (Sunday) | MinIO volume and a cold Neo4j copy (the Infrahub apps are scaled to 0 for a few minutes and restored by a trap) |
-| Retention | 7 daily + 2 weekly; old backups are deleted only after a successful run; free-space guards; `flock` lock |
+| Daily | etcd snapshot, Talos configuration, every Kubernetes object as YAML (Secrets encrypted with `age`), logical dumps of the databases, application volumes copied through a read-only helper pod |
+| Weekly | Larger object-store volumes and cold copies of stateful services that cannot be dumped online |
+| Retention | 7 daily and 2 weekly copies. Old backups are removed only after a successful run. Free-space guards and a `flock` lock prevent overlapping or disk-filling runs |
 
-Not covered: Kafka/Redis/Valkey data, an off-box copy and failure alerts (only `STATUS.txt`).
-The `age` private key (`~/backups/age-k8s.key`) is **not** in this repo and is required to open the encrypted files.
+Known gaps: no off-box copy yet, no alerting on failure (only `STATUS.txt`), and caches such as Redis are not covered.
+The `age` private key is not in this repository and is required to open the encrypted exports.
 
 ```sh
 install -D talos-backup.service talos-backup.timer ~/.config/systemd/user/

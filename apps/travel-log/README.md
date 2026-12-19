@@ -1,322 +1,131 @@
-# TravelLog ✈️
+# TravelLog
 
-[![Build Backend](https://github.com/jacoisrael2/homelab/actions/workflows/build-backend.yaml/badge.svg)](https://github.com/jacoisrael2/homelab/actions/workflows/build-backend.yaml)
-[![Build Frontend](https://github.com/jacoisrael2/homelab/actions/workflows/build-frontend.yaml/badge.svg)](https://github.com/jacoisrael2/homelab/actions/workflows/build-frontend.yaml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Build](https://github.com/jacoisrael2/homelab/actions/workflows/travel-log.yml/badge.svg)](https://github.com/jacoisrael2/homelab/actions/workflows/travel-log.yml)
 
-A mobile-first travel itinerary and budget tracker with multi-currency support. Built as a **DevOps portfolio project** showcasing real-world GitOps, CI/CD, Kubernetes, and modern full-stack skills.
-
----
+A mobile-first trip itinerary and budget tracker with multi-currency support. It started as a tool for my own
+trip planning and doubles as a realistic stateful workload for the cluster: an API, a server-rendered frontend,
+a PostgreSQL StatefulSet, scheduled backups and a CI pipeline that publishes container images.
 
 ## Features
 
-- **Itinerary management** — cities, dates, accommodation, transport per stop
-- **Trip timeline** — card-based route view with upcoming/current/completed status
-- **Multi-currency budgets** — per-currency "cofrinhos" (BRL, EUR, USD, USDT, etc.) — independent budget allocations per trip
-- **Multi-currency expenses** — log in any currency; conversion to base currency is automatic and stored permanently
-- **Daily limit** — smart per-day budget calculated from remaining balance ÷ days left; shows today's spend vs limit
-- **Wise Card scheduled charges** — track future debits (hotel check-ins, flight payments) and see what's truly available
-- **Comidas Típicas com IA** — Claude AI suggests 8 typical local dishes per city, respecting dietary restrictions
-- **Cofre de documentos** — upload and store passports, visas, tickets, hotel confirmations (PDF/images); view inline or download
-- **Live conversion** — expense form shows converted amount in base currency as you type
-- **Exchange rate cache** — rates fetched from external API and stored in PostgreSQL; never called on every request
-- **Visual analytics** — Recharts: pie by category, bar by city, line chart over time
-- **PT-BR localization** — all UI labels, dates and currency formatting in Brazilian Portuguese
-- **Dark / light mode** — system-aware, toggleable
-- **Mobile-first** — responsive layout with collapsible sidebar
-
----
+- **Itinerary:** cities, dates, accommodation and transport per stop, shown as a timeline
+- **Multi-currency budgets:** an independent budget per currency for each trip
+- **Multi-currency expenses:** log in any currency; the conversion to the trip's base currency is stored with the expense
+- **Daily limit:** remaining balance divided by remaining days, compared with what was spent today
+- **Scheduled charges:** track upcoming card debits so the available balance reflects them
+- **Document vault:** passports, visas, tickets and confirmations stored in PostgreSQL, viewable inline
+- **Local food suggestions:** typical dishes per city, filtered by dietary restrictions, generated through an LLM API (optional)
+- **Analytics:** spending by category, by city and over time
+- **Exchange rates:** fetched from an external API and cached in PostgreSQL, never on every request
+- Dark and light themes, responsive layout
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    User["👤 User (browser / mobile)"]
-    Traefik["🔀 Traefik Ingress\nNodePort 80:30922 / 443:30642"]
-    FE["🖥️ Next.js 14\nfrontend:3000"]
-    BE["⚙️ FastAPI\nbackend:8000"]
-    DB["🗄️ PostgreSQL 16\nStatefulSet"]
-    PVC["💾 local-path PVC\n10Gi RWO"]
-
-    GH["📦 GitHub"]
-    GHCR["📦 GHCR\nghcr.io/jacoisrael2/travel-log-*"]
-    GHA["🔧 GitHub Actions\nbuild + push on path change"]
-    FluxIR["🔍 FluxCD\nImage Reflector\n(polls GHCR)"]
-    FluxIA["✏️ FluxCD\nImage Automation\n(updates Git)"]
-    FluxKS["🚀 FluxCD\nKustomize Controller\n(applies manifests)"]
+    User["User (browser / mobile)"]
+    Traefik["Traefik ingress"]
+    FE["Next.js frontend"]
+    BE["FastAPI backend"]
+    DB["PostgreSQL 16<br/>StatefulSet"]
+    PVC["local-path PVC"]
+    GHA["GitHub Actions"]
+    GHCR["GHCR images"]
 
     User --> Traefik
     Traefik -- "/api/*" --> BE
     Traefik -- "/*" --> FE
-    FE -- "fetch /api" --> BE
-    BE --> DB
-    DB --> PVC
-
-    GH -- "git push" --> GHA --> GHCR
-    GHCR --> FluxIR --> FluxIA
-    FluxIA -- "commit image tag to Git" --> GH
-    GH --> FluxKS --> Traefik
+    BE --> DB --> PVC
+    GHA -- "build and push" --> GHCR
+    GHCR -. "image tag in k8s manifests" .-> Traefik
 ```
 
----
+## Stack
 
-## Tech Stack
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 14 (App Router), Tailwind CSS, Recharts |
+| Backend | FastAPI (Python 3.12), SQLAlchemy 2 async, asyncpg, Alembic migrations |
+| Database | PostgreSQL 16 on a local-path volume |
+| Containers | Multi-stage Docker builds |
+| Orchestration | Kubernetes on Talos Linux, Kustomize base and overlays (dev: 1 replica, prod: 2) |
+| Ingress | Traefik |
+| CI | GitHub Actions with path filters, GHCR registry |
+| Shared storage | Static NFS volume for uploads |
 
-| Layer         | Technology                          | Why                                              |
-|---------------|-------------------------------------|--------------------------------------------------|
-| Frontend      | Next.js 14 (App Router)             | Modern, SSR, mobile-first, interview-relevant    |
-| Styling       | Tailwind CSS                        | Utility-first, dark mode, responsive             |
-| Charts        | Recharts                            | React-native, composable budget visualizations   |
-| Backend       | FastAPI (Python 3.12)               | Fast, async, auto-generates OpenAPI docs         |
-| Database      | PostgreSQL 16                       | Proven, ACID, great with SQLAlchemy async        |
-| ORM           | SQLAlchemy 2.0 (async) + asyncpg    | Non-blocking, type-safe                          |
-| Migrations    | Alembic                             | Schema versioning, runs at container start       |
-| Container     | Docker multi-stage builds           | Lean images (~60% smaller with standalone)       |
-| Orchestration | Kubernetes v1.36 on Talos Linux     | Bare-metal homelab cluster (3 nodes)             |
-| Ingress       | Traefik                             | Already running in cluster, native K8s support   |
-| Deploy        | kustomize (kubectl apply -k)        | Manual deploy; Flux was retired with the kubeadm cluster |
-| CI/CD         | GitHub Actions                      | Path-filtered builds, GHA cache, GHCR push       |
-| Registry      | GHCR                                | Free, integrated with GitHub Actions             |
-| Storage (DB)  | local-path (RWO)                    | Fast local disk for PostgreSQL writes            |
-| Storage (App) | NFS on the Synology (static PV, RWX) | Shared uploads; no CSI driver after the Talos migration |
+## Repository layout
 
----
-
-## Multi-Currency Support
-
-| Type        | Currency       | Code   | Symbol | Notes                          |
-|-------------|----------------|--------|--------|--------------------------------|
-| Fiat        | Brazilian Real | BRL    | R$     | Base currency for this trip    |
-| Fiat        | Euro           | EUR    | €      |                                |
-| Fiat        | US Dollar      | USD    | $      |                                |
-| Stablecoin  | USD Coin       | USDC   | USDC   | Pegged 1:1 to USD by default   |
-| Stablecoin  | Tether         | USDT   | USDT   | Pegged 1:1 to USD by default   |
-
-- Each trip has a **base currency** — all reporting and budget tracking uses this
-- Expenses can be logged in **any supported currency**
-- Conversion happens at time of logging and is **stored permanently** (historical accuracy)
-- Exchange rates are **cached in PostgreSQL** for 24h — no external API call per request
-- USDC/USDT custom rate overrides available per trip in currency settings
-
----
-
-## Repository Structure
-
-```
-apps/travel-log/
-├── backend/                   # FastAPI application
-│   ├── app/
-│   │   ├── api/routes/        # trips, budgets, expenses, reservations, food, documents, ...
-│   │   ├── models/            # SQLAlchemy 2.0 models (trip, expense, budget, reservation, food, document, ...)
-│   │   ├── schemas/           # Pydantic v2 schemas
-│   │   ├── services/          # exchange_rate_service, currency_service
-│   │   ├── database/          # async engine, session, Base
-│   │   └── main.py            # FastAPI app + CORS + router registration
-│   ├── alembic/               # 15 database migrations
-│   ├── schema.sql             # Full DDL (reference)
-│   ├── Dockerfile             # Multi-stage build
-│   └── requirements.txt
-├── frontend/                  # Next.js 14 application
-│   ├── app/                   # App Router pages
-│   │   ├── trips/[id]/        # Trip detail, destinations, expenses, reservations, budget
-│   │   ├── expenses/          # Global expenses view (trip selector)
-│   │   ├── reservations/      # Global reservations view (trip selector)
-│   │   ├── food/              # AI food suggestions per city
-│   │   └── documents/         # Document safe (upload, view, download)
-│   ├── components/            # layout, budget, expenses, reservations, currency, ai, ...
-│   ├── lib/                   # api.ts, types.ts, utils.ts
-│   └── Dockerfile             # Multi-stage build (standalone output)
-├── docker-compose.yml         # Local development stack
-├── k8s/
-│   ├── base/                  # All K8s manifests (namespace → ingress)
-│   ├── flux/                  # FluxCD GitRepository, Kustomization, Image Automation
-│   └── overlays/              # dev (replicas=1) / prod (replicas=2, higher limits)
-└── .github/workflows/         # build-backend.yaml, build-frontend.yaml
+```text
+travel-log/
+├── backend/            # FastAPI app: routes, models, schemas, services, Alembic migrations
+├── frontend/           # Next.js app: pages, components, API client
+├── docker-compose.yml  # local development stack
+└── k8s/
+    ├── base/           # namespace, Deployments, Services, Ingress, PostgreSQL, PVCs, backup CronJob
+    └── overlays/       # dev and prod
 ```
 
----
-
-## Getting Started
-
-### Prerequisites
-
-- `kubectl` configured for your cluster
-- FluxCD installed in the cluster (`flux-system` namespace)
-- GHCR access token (for image pulls in the cluster)
-
-### 1. Create the GHCR pull secret in the cluster
+## Run locally
 
 ```bash
-kubectl create secret docker-registry ghcr-auth \
-  --docker-server=ghcr.io \
-  --docker-username=jacoisrael2 \
-  --docker-password=YOUR_GITHUB_PAT \
-  -n flux-system
-```
-
-### 2. Update the K8s secret with real credentials
-
-```bash
-# Edit k8s/base/secret.yaml — replace placeholder values
-# ANTHROPIC_API_KEY is required for the /food AI features
-kubectl apply -f apps/travel-log/k8s/base/secret.yaml
-```
-
-### 3. Apply FluxCD manifests
-
-```bash
-kubectl apply -f apps/travel-log/k8s/flux/
-```
-
-### 4. Verify
-
-```bash
-kubectl get pods -n travel-log
-kubectl get kustomization -n flux-system
-kubectl get imagepolicy -n flux-system
-```
-
-FluxCD will apply the base manifests automatically. The backend runs `alembic upgrade head` on startup to create all tables and seed data.
-
----
-
-## CI/CD Pipeline
-
-```
-git push (main, path: backend/**)
-    ↓
-GitHub Actions: build-backend.yaml
-    → docker build (multi-stage)
-    → push ghcr.io/jacoisrael2/travel-log-backend:sha-abc123
-    → push ghcr.io/jacoisrael2/travel-log-backend:0.1.0
-    ↓
-FluxCD Image Reflector
-    → detects new tag in GHCR (polls every 1m)
-    ↓
-FluxCD Image Policy
-    → selects latest semver tag ≥ 0.1.0
-    ↓
-FluxCD Image Automation
-    → updates image tag in k8s/base/deployment-backend.yaml
-    → commits "chore: update travel-log images" back to Git
-    ↓
-FluxCD Kustomize Controller
-    → detects new commit, applies updated manifests (prune: true)
-    ↓
-✅ travel-log.jaco.lab live with new version
-```
-
----
-
-## Local Development (docker compose)
-
-```bash
-# Clone and start
 git clone https://github.com/jacoisrael2/homelab
 cd homelab/apps/travel-log
-
-# Start all services (postgres + backend + frontend)
 docker compose up --build
-
-# With AI food feature enabled:
-ANTHROPIC_API_KEY=sk-ant-... docker compose up --build
 ```
 
-Services after startup:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000/api
-- Swagger UI: http://localhost:8000/api/docs
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| API | http://localhost:8000/api |
+| Swagger UI | http://localhost:8000/api/docs |
 
-The backend runs `alembic upgrade head` on startup automatically.
+The backend runs `alembic upgrade head` on startup, so the schema is created automatically.
 
----
+## Deploy to Kubernetes
 
-## Configurando IA de Comidas
+```bash
+# image pull secret for GHCR and application secrets (created out of band, never committed)
+kubectl create namespace travel-log
+kubectl -n travel-log create secret docker-registry ghcr-auth \
+  --docker-server=ghcr.io --docker-username=<user> --docker-password=<token>
+kubectl -n travel-log create secret generic travel-log-secret \
+  --from-literal=DATABASE_URL='postgresql+asyncpg://<user>:<password>@<host>:5432/travellog' \
+  --from-literal=ANTHROPIC_API_KEY='<optional>'
 
-The `/food` page uses the [Anthropic Claude API](https://console.anthropic.com) to suggest typical local dishes per city, respecting dietary restrictions configured per trip.
+kubectl apply -k k8s/overlays/prod
+kubectl -n travel-log get pods
+```
 
-**Setup:**
+## CI pipeline
 
-1. Get an API key at https://console.anthropic.com
-2. Set it as a secret:
+The workflow `.github/workflows/travel-log.yml` builds the backend and frontend images when their paths change and
+pushes them to GHCR, tagged with the commit SHA (or the version for `travel-log/v*` tags). The frontend bakes the
+public API URL in at build time, so changing the ingress port requires a rebuild.
 
-   ```bash
-   # docker compose (local dev)
-   ANTHROPIC_API_KEY=sk-ant-... docker compose up
+## Multi-currency model
 
-   # Kubernetes
-   kubectl edit secret travel-log-secret -n travel-log
-   # Set ANTHROPIC_API_KEY to your key (base64-encoded)
-   ```
+- Each trip has a base currency used for budgets and reports.
+- Expenses can be logged in any supported currency (BRL, EUR, USD, USDC, USDT).
+- The conversion is computed when the expense is logged and stored with it, so historical totals do not drift.
+- Exchange rates are cached for 24 hours. Stablecoin rates can be overridden per trip.
 
-**Configuration per trip:**
-
-In the trip creation / edit form, set:
-- **Restrições Alimentares**: JSON array of dietary restrictions, e.g. `["sem pimenta", "sem frutos do mar"]`
-- **Notas Gastronômicas**: Free-text notes about preferences
-
-The AI prompt includes these restrictions as mandatory — dishes are marked `is_safe: false` when they violate them.
-
-Suggestions are cached in the `food_suggestions` table for 24 hours to minimize API calls. Force a refresh with the "Atualizar IA" button.
-
----
-
-## Gerenciamento de Documentos
-
-The `/documents` page stores travel documents (passports, visas, tickets, hotel PDFs) directly in PostgreSQL as binary data — no S3 or external storage needed.
-
-- **Supported formats**: PDF, JPG, JPEG, PNG, WEBP, GIF, HEIC (up to 20 MB each)
-- **Categories**: Passaporte, Vistos, Passagens, Hotéis, Seguros, Identidade, Vacinação, Outros
-- **Thumbnails**: Image thumbnails generated server-side with Pillow
-- **Sensitive flag**: 🔒 badge marks confidential documents
-
----
-
-## Environment Variables
+## Configuration
 
 | Variable | Required | Description |
-|----------|----------|-------------|
-| `DATABASE_URL` | ✅ | PostgreSQL async connection string |
-| `CORS_ORIGINS` | ✅ | JSON array of allowed origins |
-| `EXCHANGE_RATE_API_KEY` | ❌ | ExchangeRate-API.com key (optional; falls back to open API) |
-| `EXCHANGE_RATE_CACHE_HOURS` | ❌ | Hours to cache exchange rates (default: 24) |
-| `ANTHROPIC_API_KEY` | ❌ | Required only for `/food` AI suggestions |
+|---|---|---|
+| `DATABASE_URL` | yes | PostgreSQL async connection string |
+| `CORS_ORIGINS` | yes | JSON array of allowed origins |
+| `EXCHANGE_RATE_API_KEY` | no | ExchangeRate-API key; falls back to the open API |
+| `EXCHANGE_RATE_CACHE_HOURS` | no | Rate cache duration (default 24) |
+| `ANTHROPIC_API_KEY` | no | Only for the food-suggestion feature |
 
----
+## Documents and AI suggestions
 
-## API Documentation
-
-FastAPI auto-generates interactive API docs (accessible inside the cluster):
-
-- **Swagger UI**: `http://travel-log.jaco.lab/api/docs`
-- **ReDoc**: `http://travel-log.jaco.lab/api/redoc`
-- **OpenAPI JSON**: `http://travel-log.jaco.lab/api/openapi.json`
-
----
-
-## My Trip
-
-The first real use case for this app — a 28-day route through Europe:
-
-| # | City       | Country  |
-|---|------------|----------|
-| 1 | Lisboa     | Portugal |
-| 2 | Roma       | Italy    |
-| 3 | Assisi     | Italy    |
-| 4 | Firenze    | Italy    |
-| 5 | Padova     | Italy    |
-| 6 | Mestre     | Italy    |
-| 7 | Venezia    | Italy    |
-| 8 | Bergamo    | Italy    |
-| 9 | Paris      | France   |
-| 10 | Lisboa   | Portugal |
-| 11 | Fátima   | Portugal |
-| 12 | Brasil   | Brazil   |
-
-**Dates**: April 8 – May 5, 2026 · **Base currency**: BRL
-
----
+- Documents (PDF and common image formats, up to 20 MB each) are stored as binary data in PostgreSQL, so no object
+  storage is needed. Thumbnails are generated server-side.
+- Food suggestions are cached for 24 hours per city to limit API calls. Dietary restrictions are part of the prompt,
+  and dishes that break them are flagged as unsafe.
 
 ## License
 
-MIT © Israel Pinheiro
+MIT

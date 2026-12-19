@@ -1,6 +1,6 @@
 # Banco SQLite com dados de cliente, no disco do talos-03 (onde o pod e fixado).
 # local-path apaga o volume junto com o PVC: nunca apague este PVC (dados de cliente).
-# local-path: o volume fica preso ao node onde foi criado (talos-03); nao ha storage replicado.
+# local-path: the volume is pinned to the node where it was created; there is no replicated storage.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

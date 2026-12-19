@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Migracao NetBox (JSON exportado) -> Nautobot 3.x via API. Idempotente (get-or-create).
-Uso: NT=<token nautobot> python3 migrar.py piloto|completo
-Token do Nautobot via env NT. Nao grava segredos."""
+"""NetBox (exported JSON) -> Nautobot 3.x migration through the REST API. Idempotent (get-or-create).
+Usage: NT=<nautobot token> python3 migrate.py pilot|full
+The Nautobot token is read from the NT environment variable; no secrets are written to disk."""
 import os, sys, json, re, time, ipaddress, collections as C
 import requests
 
 BASE = os.environ.get("NAUTOBOT_URL", "http://192.168.1.241:30922")
 HOST = os.environ.get("NAUTOBOT_HOST", "nautobot.jaco.lab")
-EXP = os.environ.get("NETBOX_EXPORT_DIR", os.path.expanduser("~/talos-prod/migracao-nautobot/export"))
-MODO = sys.argv[1] if len(sys.argv) > 1 else "piloto"
+EXP = os.environ.get("NETBOX_EXPORT_DIR", "./export")
+MODO = sys.argv[1] if len(sys.argv) > 1 else "pilot"
 
 S = requests.Session()
 S.headers.update({"Authorization": f"Token {os.environ['NT']}", "Accept": "application/json",
@@ -390,7 +390,7 @@ def ips(ips_nb, ns, ifmap, devid, dev_by_nbid):
 def main():
     t0 = time.time()
     dev_all = L("dcim_devices")
-    if MODO == "piloto":
+    if MODO in ("pilot", "piloto"):
         sites_ok = {"SP1", "PA1"}
         dev_nb = [d for d in dev_all if d["site"]["name"] in sites_ok]
         ids_dev = {d["id"] for d in dev_nb}

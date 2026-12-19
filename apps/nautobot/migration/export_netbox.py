@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exporta (somente leitura) o inventario do NetBox via API para JSON. Token via env NB_TOKEN."""
+"""Exports the NetBox inventory (read-only) to JSON through the API. Token in env NB_TOKEN."""
 import os, json, sys, requests
 BASE = os.environ.get("NB_URL", "http://192.168.1.241:30922")
 HOST = os.environ.get("NB_HOST", "netbox.jaco.lab")
@@ -12,7 +12,7 @@ circuits/providers circuits/circuit-types circuits/circuits circuits/circuit-ter
 virtualization/cluster-types virtualization/cluster-groups virtualization/clusters virtualization/virtual-machines virtualization/interfaces virtualization/virtual-disks
 tenancy/tenant-groups tenancy/tenants tenancy/contact-groups tenancy/contacts tenancy/contact-roles
 extras/tags extras/custom-fields extras/custom-field-choice-sets extras/config-contexts extras/config-templates""".split()
-out = os.environ.get("NETBOX_EXPORT_DIR", os.path.expanduser("~/talos-prod/migracao-nautobot/export")); os.makedirs(out, exist_ok=True)
+out = os.environ.get("NETBOX_EXPORT_DIR", "./export"); os.makedirs(out, exist_ok=True)
 for ep in EP:
     url = f"{BASE}/api/{ep}/?limit=1000"; rows = []
     while url:

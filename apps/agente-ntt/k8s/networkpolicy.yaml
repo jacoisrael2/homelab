@@ -1,6 +1,6 @@
-# Entrada: so a LAN de casa na porta do servidor.
-# Saida: DNS do cluster e HTTPS (443) para a internet - a API da OpenAI usada na analise.
-# LAN, pods e servicos do cluster continuam bloqueados (except).
+# Ingress: only the home LAN, on the server port.
+# Egress: cluster DNS and public HTTPS (443) for the AI provider API.
+# LAN, pods and cluster services stay blocked (except).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

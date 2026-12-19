@@ -1,0 +1,19 @@
+# Dynamic inventory: devices come from Nautobot (read-only).
+plugin: networktocode.nautobot.inventory
+api_endpoint: http://127.0.0.1:8080        # lab port-forward (see run.sh); in production: https://nautobot.example.com
+validate_certs: false
+# the token comes from the NAUTOBOT_TOKEN environment variable (never stored in a file)
+config_context: false
+interfaces: false                           # true also fetches interfaces/IPs per device (slower: ~2,500 interfaces in the pilot)
+ip_addresses: false
+fetch_all: true
+group_by:
+  - device_roles
+  - locations
+  - platforms
+  - tenants
+  - status
+compose:
+query_filters:
+  - location: SP1
+  - location: PA1

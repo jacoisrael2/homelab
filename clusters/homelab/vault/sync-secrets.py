@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Copia os segredos do Talos e das apps para o Vault (homelab/talos/*, homelab/apps/*).
-Usa o AppRole talos-writer. Nunca imprime valores; so os caminhos gravados."""
+"""Copies Talos and application secrets into Vault (homelab/talos/*, homelab/apps/*).
+Uses the talos-writer AppRole. Never prints values, only the paths written."""
 import base64, json, os, subprocess, urllib.request
 from pathlib import Path
 
@@ -17,7 +17,7 @@ TOKEN = call("auth/approle/login", {"role_id": env["VAULT_ROLE_ID"], "secret_id"
 
 def put(path, data):
     call(f"homelab/data/{path}", {"data": data}, TOKEN)
-    print("gravado:", path, f"({len(data)} campos)")
+    print("written:", path, f"({len(data)} fields)")
 
 def file_(p): return Path(p).expanduser().read_text()
 

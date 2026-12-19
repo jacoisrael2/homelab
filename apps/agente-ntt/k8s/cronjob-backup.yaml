@@ -1,5 +1,5 @@
-# Copia diaria do SQLite para o PVC backups (local-path), mantendo 14 dias. Roda no talos-03,
-# onde esta o volume local dos dados.
+# Daily copy of the SQLite database to the backups PVC (local-path), keeping 14 days.
+# Runs on the node that holds the local data volume.
 apiVersion: batch/v1
 kind: CronJob
 metadata:

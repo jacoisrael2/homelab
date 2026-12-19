@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Valida o piloto: compara NetBox (JSON exportado) x Nautobot (API). Token em env NT."""
+"""Validates the pilot run: compares the NetBox export (JSON) against Nautobot (API). Token in env NT."""
 import os, json, requests, collections as C
-B = os.environ.get("NAUTOBOT_URL", "http://192.168.1.241:30922"); E = os.environ.get("NETBOX_EXPORT_DIR", os.path.expanduser("~/talos-prod/migracao-nautobot/export"))
+B = os.environ.get("NAUTOBOT_URL", "http://192.168.1.241:30922"); E = os.environ.get("NETBOX_EXPORT_DIR", "./export")
 S = requests.Session(); S.headers.update({"Authorization": f"Token {os.environ['NT']}", "Host": "nautobot.jaco.lab", "Accept": "application/json"})
 L = lambda n: json.load(open(f"{E}/{n}.json"))
 def cnt(p, **q): return S.get(f"{B}/api/{p}/", params=dict(q, limit=1, depth=0)).json()["count"]

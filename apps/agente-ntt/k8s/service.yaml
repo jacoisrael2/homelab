@@ -1,5 +1,5 @@
-# Acesso do coletor: https://192.168.1.243:30843 (IP do talos-03, NodePort).
-# Local preserva o IP de origem, para a NetworkPolicy filtrar pela LAN.
+# Collector access: NodePort on the pinned node.
+# Local traffic policy preserves the source IP so the NetworkPolicy can filter by LAN.
 apiVersion: v1
 kind: Service
 metadata:

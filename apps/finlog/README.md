@@ -1,253 +1,95 @@
-# 💰 FinLog
+# FinLog
 
-> Gestão financeira pessoal com inteligência artificial — pronta para Kubernetes, GitOps e CI/CD.
+Personal finance tracker with statement import and AI-assisted categorization. It is a full-stack application
+used as a realistic workload for the cluster: a stateless API, a React frontend, PostgreSQL, container images
+built in CI and Kustomize overlays per environment.
 
-![Stack](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python-009688?style=flat-square)
-![Stack](https://img.shields.io/badge/Frontend-React%20%2B%20Tailwind-61DAFB?style=flat-square)
-![Stack](https://img.shields.io/badge/Deploy-Kubernetes%20on%20Talos-326CE5?style=flat-square)
-![Stack](https://img.shields.io/badge/AI-OpenAI%20GPT--4o--mini-412991?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python-009688?style=flat-square)
+![Frontend](https://img.shields.io/badge/Frontend-React%20%2B%20Tailwind-61DAFB?style=flat-square)
+![Deploy](https://img.shields.io/badge/Deploy-Kubernetes%20on%20Talos-326CE5?style=flat-square)
 
----
+## Features
 
-## ✨ Funcionalidades
+- Income, expense and transfer tracking with categories
+- Statement import (OFX, QFX, CSV, Excel) with automatic de-duplication
+- Optional AI classification of transactions and monthly insights through the OpenAI API
+- Investment portfolio (Brazilian and international assets)
+- Dashboard with monthly trend and category breakdown
+- JWT authentication
 
-- **Gestão de transações** — receitas, despesas e transferências com categorização
-- **Importação de extratos** — OFX, QFX, CSV, Excel com deduplicação automática
-- **Classificação por IA** — transações classificadas automaticamente via OpenAI
-- **Investimentos** — portfólio BR (Tesouro, CDB, Ações, FII) + internacional (Stocks, ETF, Cripto)
-- **Dashboard** — gráficos de evolução mensal e breakdown por categoria
-- **AI Insights** — análise personalizada mensal com alertas e sugestões
-- **Auth JWT** — registro e login com categorias padrão criadas automaticamente
+## Layout
 
----
-
-## 🏗️ Arquitetura
-
-```
+```text
 finlog/
-├── backend/          # FastAPI + SQLAlchemy + PostgreSQL
-├── frontend/         # React + Tailwind + Vite
-├── k8s/
-│   ├── base/         # Manifests base (Deployment, Service, Ingress)
-│   └── overlays/
-│       ├── dev/      # Overlay desenvolvimento
-│       └── prod/     # Overlay produção (HA, recursos maiores)
-└── .github/
-    └── workflows/    # CI/CD: lint → build → push → update tag
+├── backend/            # FastAPI, SQLAlchemy (async), PostgreSQL
+├── frontend/           # React, TypeScript, Tailwind, Vite
+├── docker-compose.yml  # local development stack
+└── k8s/
+    ├── base/           # Deployments, Services, Ingress, PostgreSQL
+    └── overlays/       # dev and prod Kustomize overlays
 ```
 
----
-
-## 🚀 Setup Local (sem Docker)
-
-### Pré-requisitos
-- Python 3.12+
-- Node.js 20+
-- PostgreSQL 15+
-
-### Backend
+## Run locally
 
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env
-# Edite .env com sua DATABASE_URL e OPENAI_API_KEY
-
-uvicorn app.main:app --reload
-# API disponível em http://localhost:8000
-# Docs em http://localhost:8000/api/docs
-```
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-# App disponível em http://localhost:3000
-```
-
----
-
-## 🐳 Docker Compose (recomendado para dev)
-
-```bash
-# Na raiz do projeto
-cp backend/.env.example .env
-# Edite .env com OPENAI_API_KEY
-
+cp backend/.env.example .env      # set DATABASE_URL, SECRET_KEY and, optionally, OPENAI_API_KEY
 docker compose up -d
-
-# Aguarde os serviços subirem
-docker compose ps
-
-# Logs
-docker compose logs -f backend
 ```
 
-| Serviço   | URL                        |
-|-----------|----------------------------|
-| Frontend  | http://localhost:3000       |
-| Backend   | http://localhost:8000       |
-| API Docs  | http://localhost:8000/api/docs |
-| PostgreSQL| localhost:5432              |
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| API | http://localhost:8000 |
+| API docs | http://localhost:8000/api/docs |
 
----
-
-## ☸️ Deploy no Kubernetes
-
-### 1. Criar namespace e secrets
+## Deploy to Kubernetes
 
 ```bash
 kubectl create namespace finlog
+kubectl -n finlog create secret generic finlog-secrets \
+  --from-literal=DATABASE_URL='postgresql+asyncpg://<user>:<password>@<host>:5432/finlog' \
+  --from-literal=SECRET_KEY='<random string, at least 32 characters>' \
+  --from-literal=OPENAI_API_KEY='<optional>'
 
-# Criar secret com credenciais reais
-kubectl create secret generic finlog-secrets \
-  --namespace finlog \
-  --from-literal=DATABASE_URL="postgresql+asyncpg://user:pass@host:5432/finlog" \
-  --from-literal=SECRET_KEY="sua-chave-secreta-min-32-chars" \
-  --from-literal=OPENAI_API_KEY="sk-..."
-```
-
-### 2. Deploy via Kustomize (manual)
-
-```bash
-# Desenvolvimento
-kubectl apply -k k8s/overlays/dev
-
-# Produção
 kubectl apply -k k8s/overlays/prod
-
-# Verificar
-kubectl get pods -n finlog
-kubectl get ingress -n finlog
+kubectl -n finlog rollout status deploy/finlog-backend
 ```
 
-### 3. Alterar hostname do Ingress
+The Ingress uses the `traefik` class. In the lab, images are built by GitHub Actions
+(`.github/workflows/finlog-backend.yml` and `finlog-frontend.yml`), published to GHCR and rolled out by
+updating the image tag with `kustomize edit set image`.
 
-Edite `k8s/base/ingress.yaml` e troque `finlog.local` pelo seu domínio real.
+Secrets are created out of band and never committed. For a production-grade setup, use Sealed Secrets or the
+External Secrets Operator backed by Vault.
 
-Para HTTPS com cert-manager adicione as annotations:
+## Configuration
 
-```yaml
-annotations:
-  cert-manager.io/cluster-issuer: letsencrypt-prod
-spec:
-  tls:
-    - hosts: [finlog.seudominio.com]
-      secretName: finlog-tls
-```
+| Variable | Description | Default |
+|---|---|---|
+| `DATABASE_URL` | Async PostgreSQL URL | required |
+| `SECRET_KEY` | JWT signing key (32+ characters) | required |
+| `OPENAI_API_KEY` | Enables AI features | optional |
+| `OPENAI_MODEL` | Model used for AI features | `gpt-4o-mini` |
+| `AI_ENABLED` | Toggle AI features | `true` |
+| `ALLOWED_ORIGINS` | Comma-separated CORS origins | localhost |
 
----
+## API overview
 
-## 🚀 Deploy no cluster Talos
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | Create an account, sign in |
+| GET, POST | `/api/transactions` | List and create transactions |
+| POST | `/api/imports/upload` | Import a statement |
+| GET | `/api/dashboard/summary`, `/api/dashboard/monthly-trend` | Dashboard data |
+| GET | `/api/ai/insights` | AI-generated insights |
+| GET | `/api/investments` | Investment portfolio |
 
-O FluxCD foi aposentado junto com o cluster kubeadm. O deploy agora é manual com kustomize:
+## Stack
 
-```bash
-kubectl --context talos-prod apply -k k8s/overlays/prod
-kubectl --context talos-prod -n finlog rollout status deploy/finlog-backend
-```
+- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2 (async), asyncpg, Pydantic v2, pandas, ofxparse
+- **Frontend:** React 18, TypeScript, Tailwind CSS, Vite, Recharts, Zustand
+- **Delivery:** multi-stage Docker builds, Kustomize, GitHub Actions, GHCR
 
-O acesso local é `http://finlog.jaco.lab:30922` (Ingress `traefik`). A imagem é publicada no GHCR pelo CI;
-para atualizar, troque a tag com `kustomize edit set image` e aplique de novo.
+## License
 
----
-
-## ⚙️ CI/CD (GitHub Actions)
-
-O pipeline em `.github/workflows/ci-cd.yml` executa:
-
-| Etapa | Trigger | Ação |
-|-------|---------|------|
-| Lint backend | todo push/PR | ruff check |
-| Build frontend | todo push/PR | npm run build |
-| Build & Push Docker | push main/tags | build multi-stage + push GHCR |
-| Update GitOps tag | push main → overlay dev | kustomize edit + commit |
-| Update GitOps tag | push tag v* → overlay prod | kustomize edit + commit |
-
-### Configurar no GitHub
-
-1. Vá em **Settings → Actions → Workflow permissions** → habilite *Read and write permissions*
-2. Substitua `YOUR_GITHUB_USER` nos arquivos de kustomization
-
-### Tagging para produção
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-# CI/CD faz build e atualiza overlay/prod automaticamente
-```
-
----
-
-## 🔐 Segurança
-
-### Secrets no Kubernetes
-
-Para produção, use [Sealed Secrets](https://github.com/bitnami-labs/sealed-secrets):
-
-```bash
-# Instalar kubeseal
-brew install kubeseal
-
-# Criptografar secret
-kubectl create secret generic finlog-secrets \
-  --dry-run=client -o yaml | \
-  kubeseal --format yaml > k8s/base/sealed-secret.yaml
-
-# Commitar sealed-secret.yaml com segurança (chave pública)
-```
-
-Ou use [External Secrets Operator](https://external-secrets.io/) com Vault/AWS SSM.
-
----
-
-## 📡 API Endpoints
-
-| Método | Endpoint | Descrição |
-|--------|----------|-----------|
-| POST | `/api/auth/register` | Criar conta |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/transactions` | Listar transações |
-| POST | `/api/transactions` | Criar transação |
-| POST | `/api/imports/upload` | Importar extrato |
-| GET | `/api/dashboard/summary` | Resumo financeiro |
-| GET | `/api/dashboard/monthly-trend` | Tendência mensal |
-| GET | `/api/ai/insights` | Insights de IA |
-| GET | `/api/investments` | Listar investimentos |
-
-Documentação interativa: `http://localhost:8000/api/docs`
-
----
-
-## 🌍 Variáveis de Ambiente
-
-| Variável | Descrição | Padrão |
-|----------|-----------|--------|
-| `DATABASE_URL` | URL PostgreSQL async | obrigatório |
-| `SECRET_KEY` | Chave JWT (min 32 chars) | obrigatório |
-| `OPENAI_API_KEY` | Chave API OpenAI | opcional |
-| `OPENAI_MODEL` | Modelo OpenAI | `gpt-4o-mini` |
-| `AI_ENABLED` | Habilitar IA | `true` |
-| `ENVIRONMENT` | `development` ou `production` | `development` |
-| `ALLOWED_ORIGINS` | CORS origins (vírgula) | localhost |
-
----
-
-## 🛠️ Tecnologias
-
-**Backend:** Python 3.12 · FastAPI · SQLAlchemy (async) · PostgreSQL · asyncpg · Pydantic v2 · JWT · OpenAI SDK · ofxparse · pandas
-
-**Frontend:** React 18 · TypeScript · Tailwind CSS · Vite · Recharts · Zustand · Axios · React Router v6
-
-**DevOps:** Docker multi-stage · Kubernetes · Kustomize · GitHub Actions · GHCR
-
----
-
-## 📄 Licença
-
-MIT © Israel
+MIT

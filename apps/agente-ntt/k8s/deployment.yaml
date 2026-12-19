@@ -1,4 +1,4 @@
-# Segredos (fora do Git, criados com kubectl): agente-token, agente-painel, agente-openai, agente-anthropic (opcional), ghcr-credentials, painel-tls.
+# Secrets (created out of band, never committed): agente-token, agente-painel, agente-openai, agente-anthropic (optional), ghcr-credentials, painel-tls.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -7,7 +7,7 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate          # volume RWO e SQLite: nunca dois pods ao mesmo tempo
+    type: Recreate          # RWO volume and SQLite: never two pods at the same time
   selector:
     matchLabels:
       app: servidor
@@ -16,7 +16,7 @@ spec:
       labels:
         app: servidor
     spec:
-      # Fixo num no: o coletor usa o IP dele (Service com externalTrafficPolicy Local).
+      # Pinned to one node: the collector uses its IP (Service with externalTrafficPolicy Local).
       nodeSelector:
         kubernetes.io/hostname: talos-03
       automountServiceAccountToken: false
@@ -37,9 +37,8 @@ spec:
           env:
             - name: AGENTE_DB
               value: /dados/agente.db
-            # Para usar Claude em vez de OpenAI: crie o Secret agente-anthropic com ANTHROPIC_API_KEY
-            # (kubectl -n agente-ntt create secret generic agente-anthropic --from-literal=ANTHROPIC_API_KEY=...)
-            # e descomente a linha abaixo (opcionalmente com AGENTE_MODELO tambem).
+            # AI provider for the optional analysis: create the Secret agente-anthropic (ANTHROPIC_API_KEY)
+            # or agente-openai (OPENAI_API_KEY) and select the provider below.
             - {name: AGENTE_PROVEDOR_IA, value: anthropic}
             - name: AGENTE_TOKEN
               valueFrom:
@@ -48,12 +47,12 @@ spec:
                   key: AGENTE_TOKEN
           envFrom:
             - secretRef:
-                name: agente-painel    # AGENTE_SENHA_HASH e AGENTE_SESSAO_CHAVE
+                name: agente-painel    # panel password hash and session key
             - secretRef:
-                name: agente-openai    # OPENAI_API_KEY; sem ele a analise da IA fica desligada
+                name: agente-openai    # OPENAI_API_KEY; without it the AI analysis stays off
                 optional: true
             - secretRef:
-                name: agente-anthropic    # ANTHROPIC_API_KEY; so usado com AGENTE_PROVEDOR_IA=anthropic
+                name: agente-anthropic    # ANTHROPIC_API_KEY; only used with AGENTE_PROVEDOR_IA=anthropic
                 optional: true
           securityContext:
             allowPrivilegeEscalation: false

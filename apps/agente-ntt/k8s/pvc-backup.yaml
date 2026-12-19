@@ -1,6 +1,6 @@
 # Copias diarias do banco, em local-path no talos-03 (mesmo no do pod e do CronJob).
-# Protege contra corrupcao/erro humano; NAO protege contra perda do disco do talos-03.
-# Sem Synology por decisao do dono do cluster.
+# Protects against corruption and human error; it does NOT protect against losing the node's disk.
+# Kept on the same node by design (no off-node copy).
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

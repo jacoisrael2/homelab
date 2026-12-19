@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Cria no Vault (k3s do Pi5) a policy + AppRole que grava os segredos do Talos e das apps.
-# Idempotente. Precisa de um token root/sudo (usado so em memoria, nunca gravado).
+# Creates the policy and AppRole that write Talos and application secrets to Vault.
+# Idempotent. Needs a root/sudo token (kept in memory only, never written to disk).
 #   VAULT_TOKEN=<root> ./bootstrap-talos-writer.sh
-# Saida: ~/.config/homelab-vault/talos-writer.env (chmod 600)
+# Output: ~/.config/homelab-vault/talos-writer.env (chmod 600)
 set -euo pipefail
-: "${VAULT_TOKEN:?defina VAULT_TOKEN (root/sudo)}"
+: "${VAULT_TOKEN:?set VAULT_TOKEN (root/sudo)}"
 kexec() { kubectl --context "${K3S_CTX:-k3s-homelab}" -n vault exec -i vault-0 -- env VAULT_ADDR=http://127.0.0.1:8200 VAULT_TOKEN="$VAULT_TOKEN" "$@"; }
 
 kexec sh -s <<'IN'
@@ -24,4 +24,4 @@ RID=$(kexec vault read -field=role_id auth/approle/role/talos-writer/role-id)
 SID=$(kexec vault write -f -field=secret_id auth/approle/role/talos-writer/secret-id)
 umask 077; mkdir -p ~/.config/homelab-vault
 printf 'VAULT_ADDR=http://10.43.164.161:8200\nVAULT_ROLE_ID=%s\nVAULT_SECRET_ID=%s\n' "$RID" "$SID" > ~/.config/homelab-vault/talos-writer.env
-echo "OK: talos-writer.env criado (valores nao exibidos)"
+echo "OK: talos-writer.env created (values not shown)"

@@ -1,29 +1,40 @@
-# Migration notes: kubeadm (Ubuntu) → Talos Linux
+# Migrating the homelab from kubeadm to Talos Linux
 
-The homelab started as a 3-node **kubeadm** cluster on Ubuntu Server (1 control plane + 2 workers, FluxCD, NFS/iSCSI CSI on the Synology).
-In December 2026 it was rebuilt as a **3-node Talos Linux** cluster directly on the same SSDs (no Ubuntu left on the nodes),
-with the workloads restored from backups. This page records what changed and what was learned.
+The lab started as a three-node **kubeadm** cluster on Ubuntu Server (one control plane, two workers, Flux CD,
+NFS and iSCSI CSI drivers on the Synology NAS). In December 2026 I rebuilt it as a three-node **Talos Linux**
+cluster, installed directly on the same SSDs, and restored the workloads from backups.
+
+This page records what changed and what I learned along the way.
+
+## Approach
+
+1. Assess the existing cluster: certificates, workloads, storage, ingress, public access.
+2. Take backups first: etcd snapshot, every Kubernetes object, database dumps and application volumes.
+3. Renew the expiring cluster certificates before touching anything else.
+4. Install Talos node by node on the existing disks, bootstrap etcd, then add Cilium, MetalLB and Traefik.
+5. Restore the workloads and bring public access (Cloudflare Tunnel) back.
+6. Add scheduled backups and remote management (Omni) once the cluster was stable.
 
 ## What changed
 
-| Area | Before (kubeadm) | Now (Talos) |
+| Area | Before (kubeadm) | After (Talos) |
 |---|---|---|
-| OS / access | Ubuntu, SSH | Talos v1.14.8, **no SSH**, API only (`talosctl`, port 50000) |
-| Topology | 1 control plane + 2 workers | 3 control planes that also run workloads, etcd with 3 members, VIP `192.168.1.240` |
-| CNI / kube-proxy | Cilium + kube-proxy | Cilium 1.20.5 **replacing** kube-proxy (KubePrism on `localhost:7445`) |
-| Ingress | ingress-nginx (+ Traefik for some apps) | **Traefik only** (2 replicas, MetalLB `192.168.1.110`, NodePorts 30922/30642) |
-| Storage | Synology NFS + iSCSI CSI | `local-path` (volumes pinned to the node), a few static NFS PVs; CloudNativePG for new PostgreSQL |
-| GitOps | FluxCD in this repo | Retired. Platform = scripts in `platform/`; apps applied with kustomize |
-| Public access | Cloudflare Tunnel → ingress-nginx | Cloudflare Tunnel (`http2` transport) → Traefik (a `ingress-nginx` ExternalName Service keeps the old tunnel routes working) |
-| Management | kubectl on the master | Raspberry Pi 5 (talosctl/kubectl/backups) + Sidero Omni for remote access |
-| Backups | ad hoc | Daily systemd timer on the Pi 5 (see `platform/backup`) |
+| Operating system and access | Ubuntu with SSH | Talos, API only (`talosctl`), no SSH |
+| Topology | 1 control plane, 2 workers | 3 control planes that also run workloads, 3-member etcd, shared virtual IP |
+| CNI and kube-proxy | Cilium with kube-proxy | Cilium replacing kube-proxy |
+| Ingress | ingress-nginx and Traefik | Traefik only, 2 replicas, MetalLB address |
+| Storage | Synology NFS and iSCSI CSI | `local-path` volumes pinned to nodes, a few static NFS volumes, CloudNativePG for new databases |
+| GitOps | Flux CD for applications | Applications applied with kustomize; Flux CD and Argo CD reinstalled for later use |
+| Public access | Cloudflare Tunnel to ingress-nginx | Cloudflare Tunnel to Traefik (HTTP/2 transport) |
+| Management | `kubectl` on the control-plane host | Raspberry Pi 5 management host, plus Sidero Omni |
+| Backups | Ad hoc | Daily scheduled job on the management host |
 
-## Lessons
+## Lessons learned
 
-- **Namespaces need `pod-security.kubernetes.io/enforce=privileged`** for MetalLB, local-path, GitLab/Forgejo runners and similar.
-- **Local volumes are node-local**: pods with data are pinned to a node; a node loss means restoring from backup.
-- **NodePorts changed** (Traefik web/websecure `30350/31104` → `30922/30642`). Anything with the old port baked in must be rebuilt.
-- **Cilium + `ipBlock` does not match the kube-apiserver**: use a `CiliumNetworkPolicy` with `toEntities: [kube-apiserver]`.
-- **QUIC/UDP to Cloudflare was blocked** on this network: `cloudflared` runs with `TUNNEL_TRANSPORT_PROTOCOL=http2`.
-- **Spread critical replicas** (CoreDNS, Traefik) across nodes with anti-affinity; reserve CPU requests by measuring with metrics-server, not by guessing.
-- **Keep secrets out of git**: `secrets.yaml`, `talosconfig`, `kubeconfig` and the `age` key live outside the repo.
+- **Pod Security labels matter.** Components such as MetalLB and local-path need `pod-security.kubernetes.io/enforce=privileged` on their namespaces.
+- **Local volumes are node-local.** Pods with data are pinned to a node, so losing a node means restoring from backup. This is a deliberate trade-off for a lab.
+- **Port changes break baked-in URLs.** The ingress NodePorts changed, and any frontend that embedded the old port at build time had to be rebuilt.
+- **Cilium and the API server.** An `ipBlock` rule does not match the kube-apiserver; use a `CiliumNetworkPolicy` with `toEntities: [kube-apiserver]`.
+- **QUIC was blocked on this network.** `cloudflared` runs with the HTTP/2 transport instead.
+- **Spread critical replicas.** CoreDNS and Traefik use anti-affinity across nodes, and CPU requests were tuned from measured usage (metrics-server) instead of guesses.
+- **Keep secrets out of Git.** Talos secrets, kubeconfig files and the backup encryption key live outside the repository (and in Vault).
