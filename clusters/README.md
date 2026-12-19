@@ -49,3 +49,19 @@ helm upgrade --install argocd argo/argo-cd -n argocd --create-namespace \
 
 Both can reconcile Git. To avoid two tools fighting over the same objects, **each resource has one owner**:
 Flux for cluster infrastructure, Argo CD for applications (or the reverse), never both on the same manifest.
+
+## Vault (secrets)
+
+Talos and application secrets are stored in the Vault that runs on the Raspberry Pi 5 (k3s), in the KV v2 mount `homelab/`:
+
+| Path | Content |
+|---|---|
+| `homelab/talos/*` | `secrets.yaml`, `talosconfig`, `kubeconfig`, machine configs, Omni config, backup age key |
+| `homelab/apps/*` | Argo CD admin, Nautobot (superuser, DB, Django, Redis), `pg-main` |
+
+Scripts in [`homelab/vault/`](homelab/vault):
+
+- `bootstrap-talos-writer.sh`: creates the `talos-writer` policy and AppRole (needs a root token, used only in memory).
+- `sync-secrets.py`: copies the secrets into Vault; never prints values. Re-run it after rotating anything.
+
+Secret values are never committed to this repository.
