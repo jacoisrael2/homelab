@@ -4,6 +4,12 @@ global:
 configs:
   params:
     server.insecure: true
+  cm:
+    accounts.israel: login,apiKey
+  rbac:
+    policy.default: role:readonly
+    policy.csv: |
+      g, israel, role:admin
 server:
   ingress:
     enabled: true
