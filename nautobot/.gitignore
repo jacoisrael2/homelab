@@ -1,0 +1,9 @@
+# NUNCA versionar: dados de producao exportados, credenciais e ambientes locais
+export/
+*.log
+.venv/
+colecoes/
+nautobot-admin.txt
+*.token
+.env
+__pycache__/

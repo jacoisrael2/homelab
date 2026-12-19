@@ -1,0 +1,35 @@
+nautobot:
+  image: {tag: "3.3.0-py3.13", pullPolicy: IfNotPresent}
+  replicaCount: 1
+  nodeSelector: {kubernetes.io/hostname: talos-01}
+  resources:
+    requests: {cpu: 100m, memory: 1Gi}
+    limits: {cpu: "2", memory: 3Gi}
+  db:
+    host: pg-main-rw.postgres.svc
+    name: nautobot
+    existingSecret: nautobot-db
+  redis:
+    host: nautobot-redis
+    existingSecret: nautobot-redis
+    existingSecretPasswordKey: password
+  django:
+    existingSecret: nautobot-django
+    existingSecretSecretKeyKey: secret-key
+  superUser:
+    enabled: true
+    existingSecret: nautobot-superuser
+    existingSecretPasswordKey: password
+    existingSecretApiTokenKey: api-token
+  metrics: false
+  extraEnvVars:
+    - {name: NAUTOBOT_CSRF_TRUSTED_ORIGINS, value: "http://nautobot.jaco.lab:30922,https://nautobot.jaco.lab:30642,http://nautobot.jaco.lab,https://nautobot.jaconetops.net"}
+celery:
+  replicaCount: 1
+  nodeSelector: {kubernetes.io/hostname: talos-01}
+  resources:
+    requests: {cpu: 100m, memory: 512Mi}
+    limits: {cpu: "2", memory: 3Gi}
+ingress: {enabled: false}
+postgresql: {enabled: false}
+redis: {enabled: false}

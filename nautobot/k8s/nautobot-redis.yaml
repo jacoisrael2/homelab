@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: nautobot-redis, namespace: nautobot}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: nautobot-redis}}
+  template:
+    metadata: {labels: {app: nautobot-redis}}
+    spec:
+      containers:
+      - name: redis
+        image: redis:7.4.11-alpine
+        args: ["sh","-c","exec redis-server --requirepass \"$REDIS_PASSWORD\" --save '' --appendonly no"]
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom: {secretKeyRef: {name: nautobot-redis, key: password}}
+        ports: [{containerPort: 6379}]
+        resources: {requests: {cpu: 20m, memory: 64Mi}, limits: {memory: 256Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: nautobot-redis, namespace: nautobot}
+spec:
+  selector: {app: nautobot-redis}
+  ports: [{port: 6379, targetPort: 6379}]
