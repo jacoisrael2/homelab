@@ -1,6 +1,6 @@
-# Copias diarias do banco, em local-path no worker02 (mesmo no do pod e do CronJob).
-# Protege contra corrupcao/erro humano; NAO protege contra perda do disco do worker02.
-# Sem Synology por decisao do dono do cluster. O Flux nunca remove este PVC.
+# Copias diarias do banco, em local-path no talos-03 (mesmo no do pod e do CronJob).
+# Protege contra corrupcao/erro humano; NAO protege contra perda do disco do talos-03.
+# Sem Synology por decisao do dono do cluster.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

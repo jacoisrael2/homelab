@@ -1,4 +1,4 @@
-# Copia diaria do SQLite para o PVC backups (local-path), mantendo 14 dias. Roda no worker02,
+# Copia diaria do SQLite para o PVC backups (local-path), mantendo 14 dias. Roda no talos-03,
 # onde esta o volume local dos dados.
 apiVersion: batch/v1
 kind: CronJob
@@ -18,7 +18,7 @@ spec:
         spec:
           restartPolicy: Never
           nodeSelector:
-            kubernetes.io/hostname: k8s-worker02
+            kubernetes.io/hostname: talos-03
           automountServiceAccountToken: false
           imagePullSecrets:
             - name: ghcr-credentials

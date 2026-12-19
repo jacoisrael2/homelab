@@ -32,7 +32,7 @@ A mobile-first travel itinerary and budget tracker with multi-currency support. 
 ```mermaid
 flowchart TD
     User["👤 User (browser / mobile)"]
-    Traefik["🔀 Traefik Ingress\nNodePort 80:30350 / 443:31104"]
+    Traefik["🔀 Traefik Ingress\nNodePort 80:30922 / 443:30642"]
     FE["🖥️ Next.js 14\nfrontend:3000"]
     BE["⚙️ FastAPI\nbackend:8000"]
     DB["🗄️ PostgreSQL 16\nStatefulSet"]
@@ -72,13 +72,13 @@ flowchart TD
 | ORM           | SQLAlchemy 2.0 (async) + asyncpg    | Non-blocking, type-safe                          |
 | Migrations    | Alembic                             | Schema versioning, runs at container start       |
 | Container     | Docker multi-stage builds           | Lean images (~60% smaller with standalone)       |
-| Orchestration | Kubernetes v1.29.15 (kubeadm)       | Bare-metal homelab cluster                       |
+| Orchestration | Kubernetes v1.36 on Talos Linux     | Bare-metal homelab cluster (3 nodes)             |
 | Ingress       | Traefik                             | Already running in cluster, native K8s support   |
-| GitOps        | FluxCD                              | Image automation, kustomize, health checks       |
+| Deploy        | kustomize (kubectl apply -k)        | Manual deploy; Flux was retired with the kubeadm cluster |
 | CI/CD         | GitHub Actions                      | Path-filtered builds, GHA cache, GHCR push       |
 | Registry      | GHCR                                | Free, integrated with GitHub Actions             |
 | Storage (DB)  | local-path (RWO)                    | Fast local disk for PostgreSQL writes            |
-| Storage (App) | synology-nfs (RWX)                  | Shared uploads across replicas                   |
+| Storage (App) | NFS on the Synology (static PV, RWX) | Shared uploads; no CSI driver after the Talos migration |
 
 ---
 

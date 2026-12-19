@@ -4,7 +4,7 @@
 
 ![Stack](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python-009688?style=flat-square)
 ![Stack](https://img.shields.io/badge/Frontend-React%20%2B%20Tailwind-61DAFB?style=flat-square)
-![Stack](https://img.shields.io/badge/Deploy-Kubernetes%20%2B%20FluxCD-326CE5?style=flat-square)
+![Stack](https://img.shields.io/badge/Deploy-Kubernetes%20on%20Talos-326CE5?style=flat-square)
 ![Stack](https://img.shields.io/badge/AI-OpenAI%20GPT--4o--mini-412991?style=flat-square)
 
 ---
@@ -32,7 +32,6 @@ finlog/
 │   └── overlays/
 │       ├── dev/      # Overlay desenvolvimento
 │       └── prod/     # Overlay produção (HA, recursos maiores)
-├── flux/             # FluxCD GitRepository + Kustomization
 └── .github/
     └── workflows/    # CI/CD: lint → build → push → update tag
 ```
@@ -144,45 +143,17 @@ spec:
 
 ---
 
-## 🔄 FluxCD (GitOps)
+## 🚀 Deploy no cluster Talos
 
-### 1. Configurar acesso ao repositório
-
-```bash
-# Criar secret com seu GitHub PAT (com permissão repo)
-kubectl create secret generic finlog-github-token \
-  --namespace flux-system \
-  --from-literal=username=git \
-  --from-literal=password=ghp_SEU_TOKEN_AQUI
-```
-
-### 2. Substituir URL do repositório
-
-Edite `flux/gitops.yaml` e troque `YOUR_GITHUB_USER` pelo seu usuário GitHub.
-
-### 3. Aplicar manifests FluxCD
+O FluxCD foi aposentado junto com o cluster kubeadm. O deploy agora é manual com kustomize:
 
 ```bash
-kubectl apply -f flux/gitops.yaml
-
-# Verificar sync
-flux get kustomizations
-flux get sources git
+kubectl --context talos-prod apply -k k8s/overlays/prod
+kubectl --context talos-prod -n finlog rollout status deploy/finlog-backend
 ```
 
-### 4. Fluxo GitOps completo
-
-```
-Push para main
-    ↓
-GitHub Actions (CI/CD)
-    ↓ lint + build + push image → GHCR
-    ↓ kustomize edit set image → atualiza tag no repositório
-    ↓ git commit + push
-FluxCD detecta mudança (1 min)
-    ↓ kubectl apply -k k8s/overlays/dev ou prod
-    ↓ Deployment rolling update automático
-```
+O acesso local é `http://finlog.jaco.lab:30922` (Ingress `traefik`). A imagem é publicada no GHCR pelo CI;
+para atualizar, troque a tag com `kustomize edit set image` e aplique de novo.
 
 ---
 
@@ -273,7 +244,7 @@ Documentação interativa: `http://localhost:8000/api/docs`
 
 **Frontend:** React 18 · TypeScript · Tailwind CSS · Vite · Recharts · Zustand · Axios · React Router v6
 
-**DevOps:** Docker multi-stage · Kubernetes · Kustomize · FluxCD · GitHub Actions · GHCR
+**DevOps:** Docker multi-stage · Kubernetes · Kustomize · GitHub Actions · GHCR
 
 ---
 

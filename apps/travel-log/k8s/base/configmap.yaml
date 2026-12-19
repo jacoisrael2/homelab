@@ -9,6 +9,6 @@ data:
   BACKEND_PORT: "8000"
   FRONTEND_PORT: "3000"
   EXCHANGE_RATE_CACHE_HOURS: "24"
-  CORS_ORIGINS: '["http://travel-log.jaco.lab","http://travel-log.jaco.lab:30350","https://travel-log.jaco.lab","http://localhost:3000","http://localhost:30350"]'
-  NEXT_PUBLIC_API_URL: "http://travel-log.jaco.lab:30350/api"
+  CORS_ORIGINS: '["http://travel-log.jaco.lab","http://travel-log.jaco.lab:30922","https://travel-log.jaco.lab","http://localhost:3000","http://localhost:30922"]'
+  NEXT_PUBLIC_API_URL: "http://travel-log.jaco.lab:30922/api"
   INTERNAL_API_URL: "http://backend.travel-log.svc.cluster.local:8000/api"

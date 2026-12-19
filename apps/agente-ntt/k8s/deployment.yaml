@@ -18,7 +18,7 @@ spec:
     spec:
       # Fixo num no: o coletor usa o IP dele (Service com externalTrafficPolicy Local).
       nodeSelector:
-        kubernetes.io/hostname: k8s-worker02
+        kubernetes.io/hostname: talos-03
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: ghcr-credentials

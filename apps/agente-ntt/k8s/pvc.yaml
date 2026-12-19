@@ -1,6 +1,6 @@
-# Banco SQLite com dados de cliente, no disco do k8s-worker02 (onde o pod e fixado).
-# local-path apaga o volume junto com o PVC: o Flux nunca remove este PVC (prune desligado).
-# synology-iscsi-storage nao provisiona (driver nao acha o NAS); backup vai para o NFS.
+# Banco SQLite com dados de cliente, no disco do talos-03 (onde o pod e fixado).
+# local-path apaga o volume junto com o PVC: nunca apague este PVC (dados de cliente).
+# local-path: o volume fica preso ao node onde foi criado (talos-03); nao ha storage replicado.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
