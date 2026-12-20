@@ -27,18 +27,20 @@
   <symbol id="i-dns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
   <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
   <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/><circle cx="17" cy="12" r="1"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></symbol>
   <symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M9 10h6"/></symbol>
   <marker id="m-user" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#1D4ED8"/></marker>
   <marker id="m-tunnel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#C2410C"/></marker>
   <marker id="m-mgmt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#526176"/></marker>
   <marker id="m-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#137535"/></marker>
   <marker id="m-repl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#9333EA"/></marker>
+  <marker id="m-lab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#B45309"/></marker>
   </defs>
   <rect width="1920" height="1200" fill="#F6F8FB"/>
   
   <!-- ====== HEADER ====== -->
   <text x="40" y="54" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">Homelab - Talos Linux Kubernetes Platform</text>
-  <text x="40" y="80" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">3 bare-metal nodes  ·  Talos Linux  ·  Kubernetes  ·  Cilium eBPF  ·  MetalLB  ·  Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps</text>
+  <text x="40" y="80" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">3 bare-metal nodes  ·  Talos Linux  ·  Kubernetes  ·  Cilium eBPF  ·  MetalLB  ·  Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps  ·  VMware ESXi lab</text>
   
   <!-- ====== ZONES ====== -->
   <rect x="40" y="104" width="1440" height="136" rx="14" fill="#EEF1FB" stroke="#5B6CC2" stroke-width="1.5"/>
@@ -46,7 +48,7 @@
   <rect x="40" y="264" width="1440" height="888" rx="14" fill="#EAF6F3" stroke="#2F8F83" stroke-width="1.5"/>
   <text x="58" y="290" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#1F6F65" text-anchor="start" letter-spacing="1.2">HOME NETWORK</text>
   <text x="194.74375" y="290" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">LAN 192.168.1.0/24</text>
-  <rect x="424" y="312" width="1040" height="824" rx="14" fill="#EDF2F8" stroke="#3B5B82" stroke-width="1.5"/>
+  <rect x="424" y="312" width="1040" height="768" rx="14" fill="#EDF2F8" stroke="#3B5B82" stroke-width="1.5"/>
   <text x="442" y="338" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2C4A6E" text-anchor="start" letter-spacing="1.2">TALOS LINUX KUBERNETES CLUSTER</text>
   <rect x="1264" y="352" width="184" height="352" rx="14" fill="#E4EAF2" stroke="#7B93B0" stroke-width="1.5"/>
   <text x="1282" y="378" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#3B5B82" text-anchor="start" letter-spacing="1.2">PLATFORM</text>
@@ -82,8 +84,8 @@
   
   <!-- ====== LAN: router, clients, NAS, Raspberry Pi 5 ====== -->
   <g data-node="Home router / gateway">
-  <rect x="64" y="304" width="336" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="64.6" y="314" width="3" height="60" rx="1.5" fill="#2F8F83" stroke="none" stroke-width="0"/>
+  <rect x="64" y="304" width="336" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64.6" y="314" width="3" height="52" rx="1.5" fill="#2F8F83" stroke="none" stroke-width="0"/>
   <use href="#i-router" x="78" y="317" width="26" height="26" style="color:#2F8F83" stroke-width="1.48"/>
   <text x="114" y="330" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Home router / gateway</text>
   <text x="114" y="347" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.1</text>
@@ -92,60 +94,97 @@
   <rect x="232" y="340" width="156" height="22" rx="11.0" fill="#FEF3E2" stroke="#B45309" stroke-width="1"/>
   <text x="310.0" y="354.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#B45309" text-anchor="middle">No inbound ports open</text>
   <g data-node="LAN clients">
-  <rect x="64" y="400" width="336" height="76" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="64.6" y="410" width="3" height="56" rx="1.5" fill="#1D4ED8" stroke="none" stroke-width="0"/>
-  <use href="#i-laptop" x="78" y="413" width="26" height="26" style="color:#1D4ED8" stroke-width="1.48"/>
-  <text x="114" y="426" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">LAN clients</text>
-  <text x="114" y="443" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">https://*.jaco.lab</text>
-  <text x="114" y="459" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Browser via MetalLB .110 or NodePort</text>
+  <rect x="64" y="388" width="336" height="68" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64.6" y="398" width="3" height="48" rx="1.5" fill="#1D4ED8" stroke="none" stroke-width="0"/>
+  <use href="#i-laptop" x="78" y="401" width="26" height="26" style="color:#1D4ED8" stroke-width="1.48"/>
+  <text x="114" y="414" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">LAN clients</text>
+  <text x="114" y="431" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">https://*.jaco.lab</text>
+  <text x="114" y="447" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Browser via MetalLB .110 or NodePort</text>
   </g>
   <g data-node="Synology NAS">
-  <rect x="64" y="504" width="336" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="64.6" y="514" width="3" height="84" rx="1.5" fill="#2F8F83" stroke="none" stroke-width="0"/>
-  <use href="#i-nas" x="78" y="517" width="26" height="26" style="color:#2F8F83" stroke-width="1.48"/>
-  <text x="114" y="530" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Synology NAS</text>
-  <text x="114" y="547" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.11</text>
-  <text x="114" y="563" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Internal DNS: zone jaco.lab</text>
-  <text x="114" y="579.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">File storage over NFS</text>
+  <rect x="64" y="468" width="336" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64.6" y="478" width="3" height="60" rx="1.5" fill="#2F8F83" stroke="none" stroke-width="0"/>
+  <use href="#i-nas" x="78" y="481" width="26" height="26" style="color:#2F8F83" stroke-width="1.48"/>
+  <text x="114" y="494" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Synology NAS</text>
+  <text x="114" y="511" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.11</text>
+  <text x="114" y="527" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">DNS (zone jaco.lab)  ·  NFS  ·  iSCSI target</text>
   </g>
   <g data-node="Raspberry Pi 5">
-  <rect x="64" y="640" width="336" height="480" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="64.6" y="650" width="3" height="460" rx="1.5" fill="#526176" stroke="none" stroke-width="0"/>
-  <use href="#i-board" x="78" y="653" width="26" height="26" style="color:#526176" stroke-width="1.48"/>
-  <text x="114" y="666" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Raspberry Pi 5  ·  Management host</text>
-  <text x="114" y="683" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.230</text>
-  <text x="114" y="699" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Ubuntu Server  ·  16 GB RAM  ·  256 GB SSD</text>
-  <text x="114" y="715.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Outside the cluster</text>
-  <text x="80" y="752" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">CLUSTER TOOLING</text>
-  <rect x="80" y="760" width="73.0" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="116.5" y="775.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">talosctl</text>
-  <rect x="161.0" y="760" width="66.375" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="194.1875" y="775.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">kubectl</text>
-  <rect x="235.375" y="760" width="52" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="261.375" y="775.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">helm</text>
-  <rect x="295.375" y="760" width="73.0" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="331.875" y="775.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Flux CLI</text>
-  <text x="80" y="814" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">AUTOMATION</text>
-  <rect x="80" y="822" width="66.375" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="113.1875" y="837.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Ansible</text>
-  <rect x="154.375" y="822" width="79.625" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="194.1875" y="837.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Terraform</text>
-  <rect x="242.0" y="822" width="59.75" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="271.875" y="837.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Python</text>
-  <rect x="80" y="852" width="86.25" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="123.125" y="867.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">pynautobot</text>
-  <text x="80" y="906" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">SECRETS</text>
-  <rect x="80" y="914" width="238.625" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="199.3125" y="929.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">HashiCorp Vault (single-node k3s)</text>
-  <text x="80" y="968" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">SCHEDULED BACKUPS (SYSTEMD TIMER)</text>
-  <rect x="80" y="976" width="106.125" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="133.0625" y="991.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">etcd snapshot</text>
-  <rect x="194.125" y="976" width="132.625" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="260.4375" y="991.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">K8s objects (age)</text>
-  <rect x="80" y="1006" width="73.0" height="24" rx="12.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="116.5" y="1021.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">DB dumps</text>
-  <text x="80" y="1076" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Ansible + Python read Nautobot as</text>
-  <text x="80" y="1092" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">a read-only dynamic inventory (GraphQL)</text>
+  <rect x="64" y="560" width="336" height="220" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64.6" y="570" width="3" height="200" rx="1.5" fill="#526176" stroke="none" stroke-width="0"/>
+  <use href="#i-board" x="78" y="573" width="26" height="26" style="color:#526176" stroke-width="1.48"/>
+  <text x="114" y="586" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Raspberry Pi 5  ·  Management host</text>
+  <text x="114" y="603" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.230</text>
+  <text x="114" y="619" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Ubuntu Server  ·  16 GB RAM  ·  256 GB SSD</text>
+  <text x="80" y="640" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">TOOLING</text>
+  <rect x="80" y="648" width="73.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="116.5" y="662.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">talosctl</text>
+  <rect x="161.0" y="648" width="66.375" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="194.1875" y="662.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">kubectl</text>
+  <rect x="235.375" y="648" width="46.5" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="258.625" y="662.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">helm</text>
+  <rect x="289.875" y="648" width="73.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="326.375" y="662.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Flux CLI</text>
+  <rect x="80" y="676" width="66.375" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="113.1875" y="690.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Ansible</text>
+  <rect x="154.375" y="676" width="79.625" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="194.1875" y="690.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Terraform</text>
+  <rect x="242.0" y="676" width="59.75" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="271.875" y="690.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">Python</text>
+  <rect x="80" y="704" width="86.25" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="123.125" y="718.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">pynautobot</text>
+  <rect x="174.25" y="704" width="159.125" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="253.8125" y="718.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#0F172A" text-anchor="middle">HashiCorp Vault (k3s)</text>
+  <text x="80" y="748" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">SCHEDULED BACKUPS (SYSTEMD TIMER)</text>
+  <text x="80" y="766" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">etcd snapshot  ·  K8s objects (age)  ·  DB dumps</text>
+  </g>
+  
+  <!-- ====== LAN: dedicated lab server (VMware ESXi) ====== -->
+  <g data-node="ESXi lab server">
+  <rect x="64" y="796" width="336" height="340" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="64.6" y="806" width="3" height="320" rx="1.5" fill="#2F8F83" stroke="none" stroke-width="0"/>
+  <use href="#i-server" x="78" y="809" width="26" height="26" style="color:#2F8F83" stroke-width="1.48"/>
+  <text x="114" y="822" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">Dedicated lab server</text>
+  <text x="114" y="839" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#475569" text-anchor="start">192.168.1.250</text>
+  <text x="114" y="855" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">VMware ESXi 8.0 U3</text>
+  <text x="114" y="871" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Xeon E5-2695 v4  ·  18C / 36T  ·  128 GB RAM</text>
+  <text x="114" y="887" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">1 TB NVMe + 700 GB iSCSI LUN  ·  1x 1 GbE</text>
+  <g data-node="Network emulation">
+  <rect x="80" y="900" width="148" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="89" y="916" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="start">Network emulation</text>
+  <text x="89" y="931.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">EVE-NG</text>
+  <text x="89" y="944.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">containerlab host</text>
+  <text x="89" y="958.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">nested virt / KVM</text>
+  </g>
+  <g data-node="OpenStack">
+  <rect x="236" y="900" width="148" height="68" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="245" y="916" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="start">OpenStack</text>
+  <text x="245" y="931.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">all-in-one  ·  controller</text>
+  <text x="245" y="944.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">2 compute nodes</text>
+  <text x="245" y="958.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Atmosphere all-in-one</text>
+  </g>
+  <g data-node="Data center fabric">
+  <rect x="80" y="976" width="148" height="38" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="89" y="992" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="start">Data center fabric</text>
+  <text x="89" y="1007.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Cisco ACI simulator</text>
+  </g>
+  <g data-node="Earlier Talos trials">
+  <rect x="236" y="976" width="148" height="38" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="245" y="999" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#5B6B80" text-anchor="start">Earlier Talos trials</text>
+  </g>
+  <g data-node="vSwitch0">
+  <rect x="80" y="1022" width="304" height="28" rx="6" fill="#E3EAF4" stroke="#2F8F83" stroke-width="1.2"/>
+  <text x="90" y="1040.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">vSwitch0</text>
+  <text x="374" y="1040.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="end">1 GbE uplink  ·  mgmt + VM network</text>
+  </g>
+  <g data-node="vSwitch-Lab-JuniperOS">
+  <rect x="80" y="1058" width="304" height="44" rx="6" fill="#FEF3E2" stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <use href="#i-block" x="88" y="1064" width="16" height="16" style="color:#B45309" stroke-width="2.40"/>
+  <text x="110" y="1076.5" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700" fill="#0F172A" text-anchor="start">vSwitch-Lab-JuniperOS</text>
+  <text x="374" y="1076.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B45309" text-anchor="end">isolated</text>
+  <text x="110" y="1093" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">No uplink  ·  MTU 9000  ·  all VLANs (trunk)</text>
+  </g>
+  <text x="80" y="1122" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5B6B80" text-anchor="start">Lab VMs run per scenario (not all powered on at once)</text>
   </g>
   
   <!-- ====== CLUSTER: networking row ====== -->
@@ -188,31 +227,31 @@
   
   <!-- ====== CLUSTER: applications row ====== -->
   <g data-node="Nautobot">
-  <rect x="440" y="496" width="148" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="440.6" y="506" width="3" height="84" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
+  <rect x="440" y="496" width="148" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="440.6" y="506" width="3" height="100" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
   <use href="#i-app" x="454" y="509" width="22" height="22" style="color:#3B5B82" stroke-width="1.75"/>
   <text x="486" y="522" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">Nautobot</text>
   <text x="454" y="545" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Network source of truth</text>
   <text x="454" y="561" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Django · Celery · Redis</text>
   </g>
   <g data-node="finlog">
-  <rect x="605" y="496" width="148" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="605.6" y="506" width="3" height="84" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
+  <rect x="605" y="496" width="148" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="605.6" y="506" width="3" height="100" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
   <use href="#i-app" x="619" y="509" width="22" height="22" style="color:#3B5B82" stroke-width="1.75"/>
   <text x="651" y="522" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">finlog</text>
   <text x="619" y="545" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">FastAPI · React</text>
   </g>
   <g data-node="travel-log">
-  <rect x="770" y="496" width="148" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="770.6" y="506" width="3" height="84" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
+  <rect x="770" y="496" width="148" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="770.6" y="506" width="3" height="100" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
   <use href="#i-app" x="784" y="509" width="22" height="22" style="color:#3B5B82" stroke-width="1.75"/>
   <text x="816" y="522" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">travel-log</text>
   <text x="784" y="545" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">FastAPI · Next.js</text>
   <text x="784" y="561" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">PostgreSQL</text>
   </g>
   <g data-node="agente-ntt">
-  <rect x="935" y="496" width="148" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="935.6" y="506" width="3" height="84" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
+  <rect x="935" y="496" width="148" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="935.6" y="506" width="3" height="100" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
   <use href="#i-app" x="949" y="509" width="22" height="22" style="color:#3B5B82" stroke-width="1.75"/>
   <text x="981" y="522" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">agente-ntt</text>
   <text x="949" y="545" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Collector / server</text>
@@ -220,28 +259,32 @@
   <text x="949" y="577" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">NetworkPolicy</text>
   </g>
   <g data-node="Other apps">
-  <rect x="1100" y="496" width="148" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <rect x="1100.6" y="506" width="3" height="84" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
+  <rect x="1100" y="496" width="148" height="120" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1100.6" y="506" width="3" height="100" rx="1.5" fill="#3B5B82" stroke="none" stroke-width="0"/>
   <use href="#i-app" x="1114" y="509" width="22" height="22" style="color:#3B5B82" stroke-width="1.75"/>
   <text x="1146" y="522" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0F172A" text-anchor="start">Other apps</text>
-  <text x="1114" y="545" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Other self-hosted</text>
-  <text x="1114" y="561" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">applications</text>
   </g>
+  <text x="1114" y="540.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#C2410C" text-anchor="start">Portfolio (public)</text>
+  <text x="1114" y="553.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">NetBox  ·  Infrahub</text>
+  <text x="1114" y="567.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Akvorado</text>
+  <text x="1114" y="580.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Zabbix + Grafana</text>
+  <text x="1114" y="594.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">GitLab  ·  Forgejo</text>
+  <text x="1114" y="607.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#475569" text-anchor="start">Homarr  ·  Mealie</text>
   
   <!-- ====== CLUSTER: PostgreSQL pg-main (CloudNativePG) ====== -->
   <g data-node="pg-main">
-  <rect x="440" y="632" width="808" height="72" rx="8" fill="#ECF8EF" stroke="#15803D" stroke-width="1.4"/>
-  <use href="#i-db" x="456" y="646" width="28" height="28" style="color:#15803D" stroke-width="1.37"/>
-  <text x="496" y="662" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">PostgreSQL  pg-main</text>
-  <text x="496" y="680" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">CloudNativePG  ·  1 primary + 2 replicas</text>
-  <text x="496" y="695" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Pod anti-affinity by hostname (one instance per node)</text>
-  <text x="906" y="662" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">SERVICES</text>
-  <rect x="906" y="670" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
-  <text x="958.0" y="684.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-rw</text>
-  <rect x="1018" y="670" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
-  <text x="1070.0" y="684.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-ro</text>
-  <rect x="1130" y="670" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
-  <text x="1182.0" y="684.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-r</text>
+  <rect x="440" y="630" width="808" height="66" rx="8" fill="#ECF8EF" stroke="#15803D" stroke-width="1.4"/>
+  <use href="#i-db" x="456" y="642" width="28" height="28" style="color:#15803D" stroke-width="1.37"/>
+  <text x="496" y="655" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="start">PostgreSQL  pg-main</text>
+  <text x="496" y="672" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">CloudNativePG  ·  1 primary + 2 replicas</text>
+  <text x="496" y="687" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Pod anti-affinity by hostname (one instance per node)</text>
+  <text x="906" y="655" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">SERVICES</text>
+  <rect x="906" y="664" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
+  <text x="958.0" y="678.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-rw</text>
+  <rect x="1018" y="664" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
+  <text x="1070.0" y="678.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-ro</text>
+  <rect x="1130" y="664" width="104" height="22" rx="11.0" fill="#F1F5F9" stroke="#15803D" stroke-width="1"/>
+  <text x="1182.0" y="678.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">pg-main-r</text>
   </g>
   
   <!-- ====== CLUSTER: platform services column ====== -->
@@ -284,120 +327,120 @@
   
   <!-- ====== CLUSTER: control-plane VIP ====== -->
   <g data-node="vip">
-  <rect x="440" y="720" width="808" height="36" rx="6" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <use href="#i-anchor" x="452" y="728" width="20" height="20" style="color:#2C4A6E" stroke-width="1.92"/>
-  <text x="480" y="743" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2C4A6E" text-anchor="start">Control-plane VIP</text>
-  <text x="602" y="743" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">192.168.1.240:6443</text>
-  <text x="1236" y="743" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="end">kube-apiserver  ·  shared by the 3 nodes, one holder at a time</text>
+  <rect x="440" y="706" width="808" height="26" rx="6" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <use href="#i-anchor" x="452" y="709" width="20" height="20" style="color:#2C4A6E" stroke-width="1.92"/>
+  <text x="480" y="724" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2C4A6E" text-anchor="start">Control-plane VIP</text>
+  <text x="602" y="724" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">192.168.1.240:6443</text>
+  <text x="1236" y="724" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="end">kube-apiserver  ·  shared by the 3 nodes, one holder at a time</text>
   </g>
   
   <!-- ====== CLUSTER: physical nodes (chassis) ====== -->
   <g data-node="talos-01">
-  <rect x="440" y="772" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
-  <rect x="441" y="773" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <rect x="441" y="792" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <use href="#i-server" x="450" y="779" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
-  <text x="480" y="795" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-01</text>
-  <text x="684" y="795" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.241</text>
-  <text x="454" y="828" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">Lenovo ThinkCentre M900</text>
-  <text x="454" y="845" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  32 GB RAM</text>
-  <rect x="454" y="856" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="496.1484375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
-  <rect x="544.296875" y="856" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="564.5234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
-  <rect x="590.75" y="856" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="626.234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
-  <text x="454" y="896" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
-  <rect x="454" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="509.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
-  <rect x="572.0" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="627.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
-  <rect x="454" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="509.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
-  <rect x="572.0" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="627.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
-  <rect x="454" y="960" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="568.0" y="974.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
-  <rect x="454" y="992" width="228" height="54" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
-  <use href="#i-db" x="462" y="1011.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
-  <text x="484" y="1009" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">pg-main  ·  primary</text>
-  <text x="484" y="1025" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">local-path PV (node-pinned)</text>
-  <text x="484" y="1040" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Served by pg-main-rw</text>
+  <rect x="440" y="776" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
+  <rect x="441" y="777" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <rect x="441" y="796" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <use href="#i-server" x="450" y="783" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
+  <text x="480" y="799" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-01</text>
+  <text x="684" y="799" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.241</text>
+  <text x="454" y="832" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">Lenovo ThinkCentre M900</text>
+  <text x="454" y="849" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  32 GB RAM</text>
+  <rect x="454" y="860" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="496.1484375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
+  <rect x="544.296875" y="860" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="564.5234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
+  <rect x="590.75" y="860" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="626.234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
+  <text x="454" y="900" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
+  <rect x="454" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="509.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
+  <rect x="572.0" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="627.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
+  <rect x="454" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="509.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
+  <rect x="572.0" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="627.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
+  <rect x="454" y="964" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="568.0" y="978.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
+  <rect x="454" y="996" width="228" height="54" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
+  <use href="#i-db" x="462" y="1015.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
+  <text x="484" y="1013" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="start">pg-main  ·  primary</text>
+  <text x="484" y="1029" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">local-path PV (node-pinned)</text>
+  <text x="484" y="1044" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Served by pg-main-rw</text>
   </g>
   <g data-node="talos-02">
-  <rect x="716" y="772" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
-  <rect x="717" y="773" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <rect x="717" y="792" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <use href="#i-server" x="726" y="779" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
-  <text x="756" y="795" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-02</text>
-  <text x="960" y="795" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.242</text>
-  <text x="730" y="828" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">HP EliteDesk 800</text>
-  <text x="730" y="845" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  8 GB RAM</text>
-  <rect x="730" y="856" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="772.1484375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
-  <rect x="820.296875" y="856" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="840.5234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
-  <rect x="866.75" y="856" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="902.234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
-  <text x="730" y="896" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
-  <rect x="730" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="785.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
-  <rect x="848.0" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="903.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
-  <rect x="730" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="785.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
-  <rect x="848.0" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="903.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
-  <rect x="730" y="960" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="844.0" y="974.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
-  <rect x="730" y="992" width="228" height="24" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
-  <use href="#i-db" x="738" y="996.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
-  <text x="760" y="1008" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">pg-main  ·  replica  ·  local-path PV</text>
+  <rect x="716" y="776" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
+  <rect x="717" y="777" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <rect x="717" y="796" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <use href="#i-server" x="726" y="783" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
+  <text x="756" y="799" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-02</text>
+  <text x="960" y="799" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.242</text>
+  <text x="730" y="832" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">HP EliteDesk 800</text>
+  <text x="730" y="849" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  8 GB RAM</text>
+  <rect x="730" y="860" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="772.1484375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
+  <rect x="820.296875" y="860" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="840.5234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
+  <rect x="866.75" y="860" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="902.234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
+  <text x="730" y="900" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
+  <rect x="730" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="785.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
+  <rect x="848.0" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="903.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
+  <rect x="730" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="785.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
+  <rect x="848.0" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="903.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
+  <rect x="730" y="964" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="844.0" y="978.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
+  <rect x="730" y="996" width="228" height="24" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
+  <use href="#i-db" x="738" y="1000.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
+  <text x="760" y="1012" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">pg-main  ·  replica  ·  local-path PV</text>
   </g>
   <g data-node="talos-03">
-  <rect x="992" y="772" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
-  <rect x="993" y="773" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <rect x="993" y="792" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
-  <use href="#i-server" x="1002" y="779" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
-  <text x="1032" y="795" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-03</text>
-  <text x="1236" y="795" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.243</text>
-  <text x="1006" y="828" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">Lenovo ThinkPad T470</text>
-  <text x="1006" y="845" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  8 GB RAM</text>
-  <rect x="1006" y="856" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="1048.1484375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
-  <rect x="1096.296875" y="856" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="1116.5234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
-  <rect x="1142.75" y="856" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
-  <text x="1178.234375" y="869.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
-  <text x="1006" y="896" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
-  <rect x="1006" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="1061.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
-  <rect x="1124.0" y="904" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="1179.0" y="918.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
-  <rect x="1006" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="1061.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
-  <rect x="1124.0" y="932" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="1179.0" y="946.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
-  <rect x="1006" y="960" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="1120.0" y="974.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
-  <rect x="1006" y="1022" width="228" height="24" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
-  <use href="#i-db" x="1014" y="1026.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
-  <text x="1036" y="1038" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">pg-main  ·  replica  ·  local-path PV</text>
+  <rect x="992" y="776" width="256" height="288" rx="8" fill="#FFFFFF" stroke="#3B5B82" stroke-width="1.4"/>
+  <rect x="993" y="777" width="254" height="34" rx="7" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <rect x="993" y="796" width="254" height="15" rx="0" fill="#E3EAF4" stroke="none" stroke-width="0"/>
+  <use href="#i-server" x="1002" y="783" width="22" height="22" style="color:#2C4A6E" stroke-width="1.75"/>
+  <text x="1032" y="799" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A" text-anchor="start">talos-03</text>
+  <text x="1236" y="799" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="600" fill="#0F172A" text-anchor="end">192.168.1.243</text>
+  <text x="1006" y="832" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A" text-anchor="start">Lenovo ThinkPad T470</text>
+  <text x="1006" y="849" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Intel Core i5  ·  8 GB RAM</text>
+  <rect x="1006" y="860" width="84.296875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="1048.1484375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">control plane</text>
+  <rect x="1096.296875" y="860" width="40.453125" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="1116.5234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">etcd</text>
+  <rect x="1142.75" y="860" width="70.96875" height="20" rx="10.0" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1"/>
+  <text x="1178.234375" y="873.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2C4A6E" text-anchor="middle">workloads</text>
+  <text x="1006" y="900" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#5B6B80" text-anchor="start" letter-spacing="0.8">KEY PODS</text>
+  <rect x="1006" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1061.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">etcd</text>
+  <rect x="1124.0" y="908" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1179.0" y="922.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">kube-apiserver</text>
+  <rect x="1006" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1061.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">cilium-agent</text>
+  <rect x="1124.0" y="936" width="110.0" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1179.0" y="950.78" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">metallb-speaker</text>
+  <rect x="1006" y="964" width="228" height="22" rx="11.0" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1120.0" y="978.78" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="500" fill="#0F172A" text-anchor="middle">app pods (scheduled by Kubernetes)</text>
+  <rect x="1006" y="1026" width="228" height="24" rx="6" fill="#ECF8EF" stroke="#15803D" stroke-width="1.2"/>
+  <use href="#i-db" x="1014" y="1030.0" width="16" height="16" style="color:#15803D" stroke-width="2.40"/>
+  <text x="1036" y="1042" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A" text-anchor="start">pg-main  ·  replica  ·  local-path PV</text>
   </g>
   
   <!-- ====== REPLICATION: primary -> replicas ====== -->
-  <path data-kind="repl" d="M682 1004 L730 1004" fill="none" stroke="#9333EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
-  <path data-kind="repl" d="M682 1034 L1006 1034" fill="none" stroke="#9333EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
-  <rect x="786.4" y="1020.5" width="115.3" height="15.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="0"/>
-  <text x="844" y="1030" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9333EA" text-anchor="middle" data-kind="repl">streaming replication</text>
+  <path data-kind="repl" d="M682 1008 L730 1008" fill="none" stroke="#9333EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
+  <path data-kind="repl" d="M682 1038 L1006 1038" fill="none" stroke="#9333EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
+  <rect x="786.4" y="1024.5" width="115.3" height="15.5" rx="3" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <text x="844" y="1034" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#9333EA" text-anchor="middle" data-kind="repl">streaming replication</text>
   
   <!-- ====== CLUSTER: Talos API on every node ====== -->
   <g data-node="talos-api">
-  <rect x="440" y="1076" width="808" height="32" rx="6" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1.2" stroke-dasharray="5 3"/>
-  <use href="#i-shield" x="452" y="1082" width="20" height="20" style="color:#2C4A6E" stroke-width="1.92"/>
-  <text x="480" y="1097" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2C4A6E" text-anchor="start">Talos API (apid)</text>
-  <text x="590" y="1097" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">:50000</text>
-  <text x="1236" y="1097" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="end">on every node  ·  immutable OS, API-only management, no SSH</text>
+  <rect x="440" y="738" width="808" height="26" rx="6" fill="#E3EAF4" stroke="#3B5B82" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <use href="#i-shield" x="452" y="741" width="20" height="20" style="color:#2C4A6E" stroke-width="1.92"/>
+  <text x="480" y="756" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2C4A6E" text-anchor="start">Talos API (apid)</text>
+  <text x="590" y="756" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#0F172A" text-anchor="start">:50000</text>
+  <text x="1236" y="756" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="end">on every node  ·  immutable OS, API-only management, no SSH</text>
   </g>
   
   <!-- ====== CI/CD & AUTOMATION lane ====== -->
@@ -429,10 +472,10 @@
   <rect x="1520.6" y="434" width="3" height="104" rx="1.5" fill="#B7791F" stroke="none" stroke-width="0"/>
   <use href="#i-sync" x="1534" y="437" width="26" height="26" style="color:#B7791F" stroke-width="1.48"/>
   <text x="1570" y="450" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#0F172A" text-anchor="start">GitOps</text>
-  <text x="1570" y="467" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Flux CD: bootstrapped from the repo</text>
-  <text x="1570" y="483.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Argo CD: installed</text>
-  <text x="1570" y="500.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Apps today: kustomize / kubectl apply</text>
-  <text x="1570" y="516.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Source of truth: Git</text>
+  <text x="1570" y="467" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Flux CD syncs from GitHub</text>
+  <text x="1570" y="483.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Flux delivers the portfolio website</text>
+  <text x="1570" y="500.0" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Argo CD: installed</text>
+  <text x="1570" y="516.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Other apps: kustomize / kubectl apply</text>
   </g>
   <path data-kind="mgmt" d="M1848 174 L1864 174 L1864 470 L1848 470" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   <g data-node="Inventory">
@@ -471,18 +514,20 @@
   <path d="M1524 1004 L1584 1004" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   <text x="1600" y="1008" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Management / API</text>
   <path d="M1524 1030 L1584 1030" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
-  <text x="1600" y="1034" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Data (database connections)</text>
+  <text x="1600" y="1034" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Data (database, iSCSI)</text>
   <path d="M1524 1056 L1584 1056" fill="none" stroke="#9333EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
   <text x="1600" y="1060" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Replication</text>
-  <rect x="1524" y="1094" width="18" height="14" rx="3" fill="#EEF1FB" stroke="#5B6CC2" stroke-width="1.4"/>
-  <text x="1548" y="1105.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Edge</text>
-  <rect x="1593.703125" y="1094" width="18" height="14" rx="3" fill="#EAF6F3" stroke="#2F8F83" stroke-width="1.4"/>
-  <text x="1617.703125" y="1105.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">LAN</text>
-  <rect x="1658.8125" y="1094" width="18" height="14" rx="3" fill="#EDF2F8" stroke="#3B5B82" stroke-width="1.4"/>
-  <text x="1682.8125" y="1105.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Cluster</text>
-  <rect x="1739.546875" y="1094" width="18" height="14" rx="3" fill="#FBF4E8" stroke="#B7791F" stroke-width="1.4"/>
-  <text x="1763.546875" y="1105.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">CI/CD</text>
-  <text x="1524" y="1132" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Dashed outline: shared virtual endpoint</text>
+  <rect x="1524" y="1075" width="60" height="14" rx="3" fill="#FEF3E2" stroke="#B45309" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="1600" y="1086" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#0F172A" text-anchor="start">Isolated lab network (no uplink)</text>
+  <rect x="1524" y="1104" width="18" height="14" rx="3" fill="#EEF1FB" stroke="#5B6CC2" stroke-width="1.4"/>
+  <text x="1548" y="1115.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Edge</text>
+  <rect x="1593.703125" y="1104" width="18" height="14" rx="3" fill="#EAF6F3" stroke="#2F8F83" stroke-width="1.4"/>
+  <text x="1617.703125" y="1115.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">LAN</text>
+  <rect x="1658.8125" y="1104" width="18" height="14" rx="3" fill="#EDF2F8" stroke="#3B5B82" stroke-width="1.4"/>
+  <text x="1682.8125" y="1115.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Cluster</text>
+  <rect x="1739.546875" y="1104" width="18" height="14" rx="3" fill="#FBF4E8" stroke="#B7791F" stroke-width="1.4"/>
+  <text x="1763.546875" y="1115.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">CI/CD</text>
+  <text x="1524" y="1138" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#475569" text-anchor="start">Dashed outline: shared virtual endpoint</text>
   
   <!-- ====== CONNECTIONS ====== -->
   <path data-kind="user" d="M304 182 L792 182" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
@@ -492,10 +537,10 @@
   <path data-kind="tunnel" d="M874 406 L842 406" fill="none" stroke="#C2410C" stroke-width="3" stroke-linejoin="round" marker-end="url(#m-tunnel)"/>
   <path data-kind="mgmt" d="M368 304 L368 240" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5"/>
   <text x="358" y="258" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6B80" text-anchor="end">WAN uplink</text>
-  <path data-kind="user" d="M400 426 L440 426" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <path data-kind="user" d="M400 422 L440 422" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
   <path data-kind="user" d="M600 406 L632 406" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
-  <path data-kind="user" d="M232 476 L232 504" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
-  <text x="242" y="494" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#1D4ED8" text-anchor="start">DNS lookup</text>
+  <path data-kind="user" d="M232 456 L232 468" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <text x="242" y="466" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="start">DNS lookup</text>
   <path data-kind="user" d="M737 452 L737 474" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
   <path data-kind="user" d="M514.0 474 L1174.0 474" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
   <path data-kind="user" d="M514.0 474 L514.0 496" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
@@ -504,19 +549,21 @@
   <path data-kind="user" d="M1009.0 474 L1009.0 496" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
   <path data-kind="user" d="M1174.0 474 L1174.0 496" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
   <text x="1100" y="470" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#1D4ED8" text-anchor="middle" data-kind="user">Services  →  Pods</text>
-  <path data-kind="data" d="M514.0 600 L514.0 632" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
-  <path data-kind="data" d="M679.0 600 L679.0 632" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
-  <path data-kind="data" d="M844.0 600 L844.0 632" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
-  <text x="949.0" y="622" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#137535" text-anchor="start" data-kind="data">SQL via pg-main-rw / -ro</text>
+  <path data-kind="data" d="M514.0 616 L514.0 630" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <path data-kind="data" d="M679.0 616 L679.0 630" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <path data-kind="data" d="M844.0 616 L844.0 630" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
   <path data-kind="mgmt" d="M1276 667 L1248 667" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
-  <path data-kind="mgmt" d="M400 738 L440 738" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
-  <path data-kind="mgmt" d="M400 1092 L440 1092" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
-  <path data-kind="mgmt" d="M400 664 L412 664 L412 556 L440 556" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <path data-kind="mgmt" d="M400 719 L440 719" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <path data-kind="mgmt" d="M400 751 L440 751" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <path data-kind="mgmt" d="M400 600 L412 600 L412 556 L440 556" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   <path data-kind="mgmt" d="M1316 224 L1316 312" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   <text x="1306" y="290" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#526176" text-anchor="end" data-kind="mgmt">SideroLink (WireGuard, outbound)</text>
   <path data-kind="mgmt" d="M1520 336 L1464 336" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   <text x="1456" y="330" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#526176" text-anchor="end">image pulls</text>
   <path data-kind="mgmt" d="M1520 511 L1436 511" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <path data-kind="mgmt" d="M1276 511 L1248 511" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <path data-kind="data" d="M80 1036 L56 1036 L56 520 L64 520" fill="none" stroke="#137535" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <path data-kind="mgmt" d="M80 1046 L48 1046 L48 340 L64 340" fill="none" stroke="#526176" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
   
   <!-- ====== FOOTER ====== -->
   <text x="40" y="1182" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#475569" text-anchor="start">Bare-metal, production-style</text>

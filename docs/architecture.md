@@ -6,7 +6,26 @@
 </picture>
 
 [High-resolution PNG](img/topology.png). There is also an interactive version, [`img/topology.html`](img/topology.html),
-which works offline if you download it (GitHub only shows its source).
+which works offline if you download it (GitHub only shows its source). It includes all four views.
+
+## Network automation workflow
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/network-automation-workflow-dark.svg">
+  <img alt="Network automation workflow: source of truth, render, lab validation, deploy, verify" src="img/network-automation-workflow.svg">
+</picture>
+
+The project behind this diagram is in [`apps/network-automation`](../apps/network-automation). Filled blocks run in the
+lab today; dashed blocks are planned.
+
+## Lab hypervisor
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/esxi-lab-dark.svg">
+  <img alt="ESXi lab server: hardware, datastores, virtual switches and lab VMs" src="img/esxi-lab.svg">
+</picture>
+
+Details of the server and its virtual networks: [`platform/esxi`](../platform/esxi).
 
 ## How traffic flows
 

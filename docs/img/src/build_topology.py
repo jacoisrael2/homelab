@@ -2,11 +2,11 @@
 """
 Homelab topology diagram generator.
 
-Builds four SVG files from one layout description:
-  topology.svg               full diagram, light theme (1920x1200)
-  topology-dark.svg          full diagram, dark theme  (1920x1200)
-  topology-compact.svg       README header, light theme (1200x700)
-  topology-compact-dark.svg  README header, dark theme  (1200x700)
+Builds eight SVG files:
+  topology.svg / topology-dark.svg                          full topology (1920x1200)
+  topology-compact.svg / topology-compact-dark.svg          README header (1200x700)
+  network-automation-workflow.svg / -dark.svg               automation workflow (1920x900)
+  esxi-lab.svg / esxi-lab-dark.svg                          lab hypervisor detail (1600x900)
 
 Everything is plain SVG (no external fonts, images or scripts) so it renders
 the same on GitHub, in browsers and in vector editors.
@@ -38,7 +38,7 @@ THEMES = {
         "z_cicd": ("#FBF4E8", "#B7791F", "#8A5A12"),
         "z_legend": ("#FFFFFF", "#CBD5E1", "#334155"),
         # connection types
-        "user": "#1D4ED8", "tunnel": "#C2410C", "mgmt": "#526176", "data": "#137535", "repl": "#9333EA",
+        "user": "#1D4ED8", "tunnel": "#C2410C", "mgmt": "#526176", "data": "#137535", "repl": "#9333EA", "lab": "#B45309",
         # accents
         "acc_db": "#15803D", "db_fill": "#ECF8EF", "acc_warn": "#B45309", "warn_fill": "#FEF3E2",
         "vip_fill": "#E3EAF4", "icon": "#334155",
@@ -52,7 +52,7 @@ THEMES = {
         "z_plat": ("#17233A", "#4E6A8E", "#A3BEDF"),
         "z_cicd": ("#231C10", "#D69E2E", "#F0C36B"),
         "z_legend": ("#131C2E", "#2E3B52", "#CBD5E1"),
-        "user": "#60A5FA", "tunnel": "#FB8C3C", "mgmt": "#94A3B8", "data": "#4ADE80", "repl": "#C084FC",
+        "user": "#60A5FA", "tunnel": "#FB8C3C", "mgmt": "#94A3B8", "data": "#4ADE80", "repl": "#C084FC", "lab": "#F6AD55",
         "acc_db": "#4ADE80", "db_fill": "#10261A", "acc_warn": "#F6AD55", "warn_fill": "#2A1E0E",
         "vip_fill": "#1A2740", "icon": "#C7D2E0",
     },
@@ -113,6 +113,7 @@ ICONS = {
     "dns": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
     "gauge": '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
     "disk": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/><circle cx="17" cy="12" r="1"/>',
+    "block": '<circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/>',
     "anchor": '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M9 10h6"/>',
 }
 
@@ -212,7 +213,7 @@ class SVG:
     def line(self, pts, kind, end=True, start=False, width=None, tag=True):
         t = self.t
         col = t[kind]
-        sw = width or {"user": 2, "tunnel": 3, "mgmt": 1.6, "data": 2, "repl": 2}[kind]
+        sw = width or {"user": 2, "tunnel": 3, "mgmt": 1.6, "data": 2, "repl": 2, "lab": 2.5}[kind]
         dash = {"mgmt": "7 5", "repl": "2 4", "dnsq": "4 4"}.get(kind)
         d = "M" + " L".join(f"{px} {py}" for px, py in pts)
         attrs = f'fill="none" stroke="{col}" stroke-width="{sw}" stroke-linejoin="round"'
@@ -242,7 +243,7 @@ class SVG:
         for name, body in ICONS.items():
             defs.append(f'<symbol id="i-{name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
                         f'stroke-linecap="round" stroke-linejoin="round">{body}</symbol>')
-        for kind in ("user", "tunnel", "mgmt", "data", "repl"):
+        for kind in ("user", "tunnel", "mgmt", "data", "repl", "lab"):
             defs.append(f'<marker id="m-{kind}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" '
                         f'markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">'
                         f'<path d="M0 0.8L9.2 5L0 9.2z" fill="{t[kind]}"/></marker>')
@@ -276,13 +277,13 @@ def build_full(theme):
     s.comment("HEADER")
     s.text(40, 54, "Homelab - Talos Linux Kubernetes Platform", size=30, weight=700)
     s.text(40, 80, "3 bare-metal nodes  ·  Talos Linux  ·  Kubernetes  ·  Cilium eBPF  ·  MetalLB  ·  "
-           "Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps", size=14, color=t["muted"])
+           "Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps  ·  VMware ESXi lab", size=14, color=t["muted"])
 
     # ------------------------------------------------------------ zones
     s.comment("ZONES")
     s.zone(40, 104, 1440, 136, "z_edge", "Internet / Edge")
     s.zone(40, 264, 1440, 888, "z_lan", "Home network", "LAN 192.168.1.0/24")
-    s.zone(424, 312, 1040, 824, "z_k8s", "Talos Linux Kubernetes cluster")
+    s.zone(424, 312, 1040, 768, "z_k8s", "Talos Linux Kubernetes cluster")
     s.zone(1264, 352, 184, 352, "z_plat", "Platform")
     s.zone(1504, 104, 376, 776, "z_cicd", "CI/CD & automation")
 
@@ -299,44 +300,81 @@ def build_full(theme):
 
     # ------------------------------------------------------------ LAN left column
     s.comment("LAN: router, clients, NAS, Raspberry Pi 5")
-    s.card(64, 304, 336, 80, "router", "Home router / gateway", ["Default gateway"],
+    s.card(64, 304, 336, 72, "router", "Home router / gateway", ["Default gateway"],
            accent=t["z_lan"][1], sub="192.168.1.1")
     s.chip(232, 340, 156, 22, "No inbound ports open", fill=t["warn_fill"], stroke=t["acc_warn"],
            color=t["acc_warn"], size=10.5, weight=600)
-    s.card(64, 400, 336, 76, "laptop", "LAN clients", ["Browser via MetalLB .110 or NodePort"],
+    s.card(64, 388, 336, 68, "laptop", "LAN clients", ["Browser via MetalLB .110 or NodePort"],
            accent=t["user"], sub="https://*.jaco.lab")
-    s.card(64, 504, 336, 104, "nas", "Synology NAS", ["Internal DNS: zone jaco.lab",
-                                                      "File storage over NFS"],
+    s.card(64, 468, 336, 80, "nas", "Synology NAS", ["DNS (zone jaco.lab)  ·  NFS  ·  iSCSI target"],
            accent=t["z_lan"][1], sub="192.168.1.11")
 
     # Raspberry Pi 5: management host
-    px, py, pw, ph = 64, 640, 336, 480
+    px, py, pw, ph = 64, 560, 336, 220
     s.begin("Raspberry Pi 5")
     s.card(px, py, pw, ph, "board", "Raspberry Pi 5  ·  Management host",
-           ["Ubuntu Server  ·  16 GB RAM  ·  256 GB SSD", "Outside the cluster"],
+           ["Ubuntu Server  ·  16 GB RAM  ·  256 GB SSD"],
            accent=t["mgmt"], sub="192.168.1.230", node=False)
-    groups = [
-        ("Cluster tooling", ["talosctl", "kubectl", "helm", "Flux CLI"]),
-        ("Automation", ["Ansible", "Terraform", "Python", "pynautobot"]),
-        ("Secrets", ["HashiCorp Vault (single-node k3s)"]),
-        ("Scheduled backups (systemd timer)", ["etcd snapshot", "K8s objects (age)", "DB dumps"]),
-    ]
-    gy = py + 112
-    for gname, items in groups:
-        s.text(px + 16, gy, gname, size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True,
-               maxw=pw - 32)
-        cx, cy = px + 16, gy + 8
+    s.text(px + 16, py + 80, "Tooling", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    rows = [["talosctl", "kubectl", "helm", "Flux CLI"], ["Ansible", "Terraform", "Python"],
+            ["pynautobot", "HashiCorp Vault (k3s)"]]
+    for r, items in enumerate(rows):
+        cx, cy = px + 16, py + 88 + r * 28
         for it in items:
-            w = max(52, text_width(it, 11, 500, True) + 20)
-            if cx + w > px + pw - 16:
-                cx, cy = px + 16, cy + 30
-            s.chip(cx, cy, w, 24, it, mono=True, size=11)
+            w = text_width(it, 11, 500, True) + 20
+            s.chip(cx, cy, w, 22, it, mono=True, size=11)
             cx += w + 8
-        gy = cy + 24 + 30
-    if gy - 30 > py + ph - 60:
-        WARNINGS.append("Pi card overflow")
-    s.text(px + 16, py + ph - 44, "Ansible + Python read Nautobot as", size=11, color=t["muted"])
-    s.text(px + 16, py + ph - 28, "a read-only dynamic inventory (GraphQL)", size=11, color=t["muted"])
+        if cx - 8 > px + pw - 16:
+            WARNINGS.append(f"Pi chip row {r} overflow")
+    s.text(px + 16, py + 188, "Scheduled backups (systemd timer)", size=10.5, weight=700, color=t["faint"],
+           ls=0.8, upper=True, maxw=pw - 32)
+    s.text(px + 16, py + 206, "etcd snapshot  ·  K8s objects (age)  ·  DB dumps", size=11.5, color=t["muted"],
+           maxw=pw - 32)
+    s.end()
+
+    # Dedicated lab server: VMware ESXi host for network and cloud labs (outside the cluster)
+    s.comment("LAN: dedicated lab server (VMware ESXi)")
+    ex, ey, ew, eh = 64, 796, 336, 340
+    s.begin("ESXi lab server")
+    s.card(ex, ey, ew, eh, "server", "Dedicated lab server",
+           ["VMware ESXi 8.0 U3", "Xeon E5-2695 v4  ·  18C / 36T  ·  128 GB RAM",
+            "1 TB NVMe + 700 GB iSCSI LUN  ·  1x 1 GbE"],
+           accent=t["z_lan"][1], sub="192.168.1.250", line_size=11, node=False)
+    groups = [
+        (ex + 16, ey + 104, 148, 68, "Network emulation", ["EVE-NG", "containerlab host", "nested virt / KVM"]),
+        (ex + 172, ey + 104, 148, 68, "OpenStack", ["all-in-one  ·  controller", "2 compute nodes",
+                                                    "Atmosphere all-in-one"]),
+        (ex + 16, ey + 180, 148, 38, "Data center fabric", ["Cisco ACI simulator"]),
+        (ex + 172, ey + 180, 148, 38, "Earlier Talos trials", []),
+    ]
+    for gx, gy, gw, gh, gname, items in groups:
+        dim = not items
+        s.begin(gname)
+        s.rect(gx, gy, gw, gh, t["chip"] if not dim else t["card"], t["chip_stroke"], rx=6, sw=1,
+               dash="3 3" if dim else None)
+        s.text(gx + 9, gy + (16 if items else 23), gname, size=11.5, weight=600,
+               color=t["faint"] if dim else t["text"], maxw=gw - 14)
+        for k, it in enumerate(items):
+            s.text(gx + 9, gy + 31 + k * 13.5, it, size=10.5, color=t["muted"], maxw=gw - 14)
+        s.end()
+    # vSwitch0: physical uplink to the LAN
+    s.begin("vSwitch0")
+    s.rect(ex + 16, ey + 226, ew - 32, 28, t["vip_fill"], t["z_lan"][1], rx=6, sw=1.2)
+    s.text(ex + 26, ey + 244.5, "vSwitch0", size=11.5, weight=700, mono=True)
+    s.text(ex + ew - 26, ey + 244.5, "1 GbE uplink  ·  mgmt + VM network", size=10.5, color=t["muted"],
+           anchor="end")
+    s.end()
+    # isolated lab vSwitch: no uplink
+    s.begin("vSwitch-Lab-JuniperOS")
+    s.rect(ex + 16, ey + 262, ew - 32, 44, t["warn_fill"], t["acc_warn"], rx=6, sw=1.4, dash="5 3")
+    s.icon("block", ex + 24, ey + 268, 16, color=t["acc_warn"])
+    s.text(ex + 46, ey + 280.5, "vSwitch-Lab-JuniperOS", size=11, weight=700, mono=True)
+    s.text(ex + ew - 26, ey + 280.5, "isolated", size=10.5, weight=700, color=t["acc_warn"], anchor="end")
+    s.text(ex + 46, ey + 297, "No uplink  ·  MTU 9000  ·  all VLANs (trunk)", size=10.5, color=t["muted"],
+           maxw=ew - 72)
+    s.end()
+    s.text(ex + 16, ey + 326, "Lab VMs run per scenario (not all powered on at once)", size=10.5,
+           color=t["faint"], maxw=ew - 32)
     s.end()
 
     # ------------------------------------------------------------ cluster: networking row
@@ -356,16 +394,26 @@ def build_full(theme):
 
     # ------------------------------------------------------------ cluster: applications row
     s.comment("CLUSTER: applications row")
-    ay, aw, ah = 496, 148, 104
+    ay, aw, ah = 496, 148, 120
     apps = [
         ("Nautobot", ["Network source of truth", "Django · Celery · Redis"]),
         ("finlog", ["FastAPI · React"]),
         ("travel-log", ["FastAPI · Next.js", "PostgreSQL"]),
         ("agente-ntt", ["Collector / server", "Restricted", "NetworkPolicy"]),
-        ("Other apps", ["Other self-hosted", "applications"]),
+        ("Other apps", []),
     ]
     for i, (name, lines) in enumerate(apps):
         x = 440 + i * (aw + 17)
+        if name == "Other apps":
+            # other self-hosted apps; the portfolio is public through the Cloudflare Tunnel
+            s.card(x, ay, aw, ah, "app", name, [], accent=t["z_k8s"][1], icon_size=22, title_size=13.5)
+            other = [("Portfolio (public)", t["tunnel"], 600), ("NetBox  ·  Infrahub", None, 400),
+                     ("Akvorado", None, 400), ("Zabbix + Grafana", None, 400),
+                     ("GitLab  ·  Forgejo", None, 400), ("Homarr  ·  Mealie", None, 400)]
+            for k, (txt, col, wt) in enumerate(other):
+                s.text(x + 14, ay + 44 + k * 13.5, txt, size=10.5, weight=wt, color=col or t["muted"],
+                       maxw=aw - 24)
+            continue
         s.card(x, ay, aw, ah, "app", name, lines, accent=t["z_k8s"][1], icon_size=22, title_size=13.5,
                line_size=11, lines_x=x + 14)
     app_cx = [440 + i * (aw + 17) + aw / 2 for i in range(5)]
@@ -373,16 +421,16 @@ def build_full(theme):
     # ------------------------------------------------------------ cluster: data row
     s.comment("CLUSTER: PostgreSQL pg-main (CloudNativePG)")
     s.begin("pg-main")
-    s.rect(440, 632, 808, 72, t["db_fill"], t["acc_db"], rx=8, sw=1.4)
-    s.icon("db", 456, 646, 28, color=t["acc_db"])
-    s.text(496, 662, "PostgreSQL  pg-main", size=14, weight=700)
-    s.text(496, 680, "CloudNativePG  ·  1 primary + 2 replicas", size=11.5, color=t["muted"])
-    s.text(496, 695, "Pod anti-affinity by hostname (one instance per node)", size=11, color=t["muted"])
-    s.text(906, 662, "Services", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    s.rect(440, 630, 808, 66, t["db_fill"], t["acc_db"], rx=8, sw=1.4)
+    s.icon("db", 456, 642, 28, color=t["acc_db"])
+    s.text(496, 655, "PostgreSQL  pg-main", size=14, weight=700)
+    s.text(496, 672, "CloudNativePG  ·  1 primary + 2 replicas", size=11.5, color=t["muted"])
+    s.text(496, 687, "Pod anti-affinity by hostname (one instance per node)", size=11, color=t["muted"])
+    s.text(906, 655, "Services", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
     for i, (nm, d) in enumerate([("pg-main-rw", "read-write"), ("pg-main-ro", "read-only"),
                                  ("pg-main-r", "any instance")]):
         cx = 906 + i * 112
-        s.chip(cx, 670, 104, 22, nm, mono=True, size=10.5, stroke=t["acc_db"])
+        s.chip(cx, 664, 104, 22, nm, mono=True, size=10.5, stroke=t["acc_db"])
     s.end()
     # Platform column cards
     s.comment("CLUSTER: platform services column")
@@ -408,11 +456,11 @@ def build_full(theme):
     # ------------------------------------------------------------ VIP bar + nodes + Talos API bar
     s.comment("CLUSTER: control-plane VIP")
     s.begin("vip")
-    s.rect(440, 720, 808, 36, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
-    s.icon("anchor", 452, 728, 20, color=t["z_k8s"][2])
-    s.text(480, 743, "Control-plane VIP", size=12.5, weight=700, color=t["z_k8s"][2])
-    s.text(602, 743, "192.168.1.240:6443", size=12.5, weight=600, mono=True)
-    s.text(1236, 743, "kube-apiserver  ·  shared by the 3 nodes, one holder at a time", size=11,
+    s.rect(440, 706, 808, 26, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
+    s.icon("anchor", 452, 709, 20, color=t["z_k8s"][2])
+    s.text(480, 724, "Control-plane VIP", size=12.5, weight=700, color=t["z_k8s"][2])
+    s.text(602, 724, "192.168.1.240:6443", size=12.5, weight=600, mono=True)
+    s.text(1236, 724, "kube-apiserver  ·  shared by the 3 nodes, one holder at a time", size=11,
            color=t["muted"], anchor="end")
     s.end()
 
@@ -422,7 +470,7 @@ def build_full(theme):
         ("talos-02", "192.168.1.242", "HP EliteDesk 800", "Intel Core i5  ·  8 GB RAM", "replica"),
         ("talos-03", "192.168.1.243", "Lenovo ThinkPad T470", "Intel Core i5  ·  8 GB RAM", "replica"),
     ]
-    nw, ngap, ny0, nh = 256, 20, 772, 288
+    nw, ngap, ny0, nh = 256, 20, 776, 288
     pg_rows = {}
     for i, (name, ip, hw1, hw2, role) in enumerate(nodes):
         x = 440 + i * (nw + ngap)
@@ -478,11 +526,11 @@ def build_full(theme):
 
     s.comment("CLUSTER: Talos API on every node")
     s.begin("talos-api")
-    s.rect(440, 1076, 808, 32, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
-    s.icon("shield", 452, 1082, 20, color=t["z_k8s"][2])
-    s.text(480, 1097, "Talos API (apid)", size=12.5, weight=700, color=t["z_k8s"][2])
-    s.text(590, 1097, ":50000", size=12.5, weight=600, mono=True)
-    s.text(1236, 1097, "on every node  ·  immutable OS, API-only management, no SSH", size=11,
+    s.rect(440, 738, 808, 26, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
+    s.icon("shield", 452, 741, 20, color=t["z_k8s"][2])
+    s.text(480, 756, "Talos API (apid)", size=12.5, weight=700, color=t["z_k8s"][2])
+    s.text(590, 756, ":50000", size=12.5, weight=600, mono=True)
+    s.text(1236, 756, "on every node  ·  immutable OS, API-only management, no SSH", size=11,
            color=t["muted"], anchor="end")
     s.end()
 
@@ -496,10 +544,10 @@ def build_full(theme):
     s.line([(lx + 40, 204), (lx + 40, 232)], "mgmt")
     s.line([(lx + 40, 292), (lx + 40, 320)], "mgmt")
     # GitOps
-    s.card(lx, 424, lw, 124, "sync", "GitOps", ["Flux CD: bootstrapped from the repo",
+    s.card(lx, 424, lw, 124, "sync", "GitOps", ["Flux CD syncs from GitHub",
+                                                 "Flux delivers the portfolio website",
                                                  "Argo CD: installed",
-                                                 "Apps today: kustomize / kubectl apply",
-                                                 "Source of truth: Git"],
+                                                 "Other apps: kustomize / kubectl apply"],
            accent=t["z_cicd"][1])
     # GitHub -> GitOps along the lane's right edge
     s.line([(lx + lw, 174), (lx + lw + 16, 174), (lx + lw + 16, 470), (lx + lw, 470)], "mgmt")
@@ -518,20 +566,22 @@ def build_full(theme):
     s.comment("LEGEND")
     s.zone(1504, 904, 376, 248, "z_legend", "Legend")
     items = [("user", "User traffic"), ("tunnel", "Public traffic via Cloudflare Tunnel"),
-             ("mgmt", "Management / API"), ("data", "Data (database connections)"),
+             ("mgmt", "Management / API"), ("data", "Data (database, iSCSI)"),
              ("repl", "Replication")]
     for i, (k, lab) in enumerate(items):
         y = 952 + i * 26
         s.line([(1524, y), (1584, y)], k, tag=False)
         s.text(1600, y + 4, lab, size=12, maxw=260)
-    zy = 1094
+    s.rect(1524, 952 + 5 * 26 - 7, 60, 14, t["warn_fill"], t["acc_warn"], rx=3, sw=1.4, dash="4 2")
+    s.text(1600, 952 + 5 * 26 + 4, "Isolated lab network (no uplink)", size=12, maxw=260)
+    zy = 1104
     zx = 1524
     for key, lab in (("z_edge", "Edge"), ("z_lan", "LAN"), ("z_k8s", "Cluster"), ("z_cicd", "CI/CD")):
         f, st, _ = t[key]
         s.rect(zx, zy, 18, 14, f, st, rx=3, sw=1.4)
         w = s.text(zx + 24, zy + 11.5, lab, size=11.5, color=t["muted"])
         zx += 24 + w + 18
-    s.text(1524, 1132, "Dashed outline: shared virtual endpoint", size=11, color=t["muted"])
+    s.text(1524, 1138, "Dashed outline: shared virtual endpoint", size=11, color=t["muted"])
 
     # ------------------------------------------------------------ connections
     s.comment("CONNECTIONS")
@@ -547,12 +597,12 @@ def build_full(theme):
     s.line([(368, 304), (368, 240)], "mgmt", end=False)
     s.text(358, 258, "WAN uplink", size=11, color=t["faint"], anchor="end")
     # LAN client -> MetalLB (blue)
-    s.line([(400, 426), (440, 426)], "user")
+    s.line([(400, 422), (440, 422)], "user")
     # MetalLB -> Traefik
     s.line([(600, 406), (632, 406)], "user")
     # LAN client -> NAS DNS lookup
-    s.line([(232, 476), (232, 504)], "user")
-    s.text(242, 494, "DNS lookup", size=11, weight=600, color=t["user"])
+    s.line([(232, 456), (232, 468)], "user")
+    s.text(242, 466, "DNS lookup", size=10.5, weight=600, color=t["user"])
     # Traefik -> Services -> Pods bus
     bus_y = 474
     s.line([(737, 452), (737, bus_y)], "user", end=False)
@@ -562,16 +612,15 @@ def build_full(theme):
     s.line_label(1100, 470, "Services  →  Pods", "user", anchor="middle", size=10.5)
     # Apps -> pg-main (data)
     for cxp in app_cx[:3]:
-        s.line([(cxp, ay + ah), (cxp, 632)], "data")
-    s.line_label(app_cx[3] - 60, 622, "SQL via pg-main-rw / -ro", "data", anchor="start", size=10.5)
+        s.line([(cxp, ay + ah), (cxp, 630)], "data")
     # CNPG operator -> pg-main
     s.line([(1276, cnpg_y), (1248, cnpg_y)], "mgmt")
     # Pi -> VIP (kube-apiserver)
-    s.line([(400, 738), (440, 738)], "mgmt")
+    s.line([(400, 719), (440, 719)], "mgmt")
     # Pi -> Talos API
-    s.line([(400, 1092), (440, 1092)], "mgmt")
+    s.line([(400, 751), (440, 751)], "mgmt")
     # Pi -> Nautobot (read-only inventory), routed through the LAN/cluster gutter
-    s.line([(400, 664), (412, 664), (412, 556), (440, 556)], "mgmt")
+    s.line([(400, 600), (412, 600), (412, 556), (440, 556)], "mgmt")
     # Omni -> cluster (SideroLink)
     s.line([(1316, 224), (1316, 312)], "mgmt")
     s.line_label(1306, 290, "SideroLink (WireGuard, outbound)", "mgmt", anchor="end")
@@ -580,6 +629,11 @@ def build_full(theme):
     s.text(1456, 330, "image pulls", size=10.5, weight=600, color=t["mgmt"], anchor="end")
     # GitOps -> Flux CD
     s.line([(1520, flux_y), (1436, flux_y)], "mgmt")
+    # Flux CD -> portfolio (Other apps card)
+    s.line([(1276, flux_y), (1248, flux_y)], "mgmt")
+    # Lab server: iSCSI to the NAS (data) and 1 GbE uplink to the LAN (management), via the left gutter
+    s.line([(80, 1036), (56, 1036), (56, 520), (64, 520)], "data")
+    s.line([(80, 1046), (48, 1046), (48, 340), (64, 340)], "mgmt")
 
     # ------------------------------------------------------------ footer
     s.comment("FOOTER")
@@ -660,7 +714,7 @@ def build_compact(theme):
 
     s.comment("PI 5: management host")
     s.begin("Raspberry Pi 5")
-    s.card(48, 268, 248, 384, "board", "Raspberry Pi 5", ["Management host", "Ubuntu Server  ·  16 GB RAM"],
+    s.card(48, 268, 248, 272, "board", "Raspberry Pi 5", ["Management host", "Ubuntu Server  ·  16 GB RAM"],
            accent=t["mgmt"], sub="192.168.1.230", line_size=11.5, node=False)
     cx, cy = 62, 358
     for it in ["talosctl", "kubectl", "helm", "Flux CLI", "Ansible", "Terraform", "Python", "Vault"]:
@@ -669,13 +723,17 @@ def build_compact(theme):
             cx, cy = 62, cy + 28
         s.chip(cx, cy, w, 22, it, mono=True, size=11)
         cx += w + 8
-    s.text(62, 506, "Scheduled backups", size=11, color=t["muted"])
-    s.text(62, 521, "(systemd timer)", size=11, color=t["muted"])
     s.text(282, 456, "kube-apiserver", size=11, weight=600, color=t["mgmt"], anchor="end")
     s.text(282, 471, "via VIP :6443", size=11, color=t["muted"], anchor="end")
-    s.text(282, 551, "Talos API", size=11, weight=600, color=t["mgmt"], anchor="end")
-    s.text(282, 566, ":50000 on each node", size=11, color=t["muted"], anchor="end")
+    s.text(282, 506, "Talos API", size=11, weight=600, color=t["mgmt"], anchor="end")
+    s.text(282, 521, ":50000 on each node", size=11, color=t["muted"], anchor="end")
     s.end()
+
+    s.comment("ESXi lab server")
+    s.card(48, 556, 248, 96, "server", "Dedicated lab server", ["ESXi 8.0 U3  ·  Xeon  ·  128 GB",
+                                                                "EVE-NG  ·  containerlab",
+                                                                "OpenStack  ·  Cisco ACI sim"],
+           accent=t["z_lan"][1], line_size=11, node="ESXi lab server")
 
     s.comment("CONNECTIONS")
     s.line([(276, 160), (456, 160)], "user")
@@ -686,13 +744,315 @@ def build_compact(theme):
     s.line([(704, 354), (736, 354)], "user")
     s.line([(920, 354), (952, 354)], "data")
     s.line([(296, 451), (336, 451)], "mgmt")
-    s.line([(296, 556), (336, 556)], "mgmt")
+    s.line([(296, 512), (336, 512)], "mgmt")
     # legend strip
     lx = 664
     for k, lab in (("user", "User"), ("tunnel", "Tunnel"), ("data", "Data"), ("mgmt", "Management")):
         s.line([(lx, 686), (lx + 28, 686)], k, tag=False)
         w = s.text(lx + 36, 690, lab, size=11.5, color=t["muted"])
         lx += 36 + w + 22
+    return s.render()
+
+
+# ==========================================================================
+# Shared helpers for the status-marked diagrams
+# ==========================================================================
+def status_box(s, x, y, w, h, name, desc=None, status=None, mono=False, node=None):
+    """A tool block. status: 'running' (filled), 'planned' (dashed, lighter) or None (not marked)."""
+    t = s.t
+    s.begin(node or name)
+    if status == "running":
+        s.rect(x, y, w, h, t["db_fill"], t["acc_db"], rx=6, sw=1.3)
+    elif status == "planned":
+        s.rect(x, y, w, h, t["card"], t["faint"], rx=6, sw=1.3, dash="5 4")
+    else:
+        s.rect(x, y, w, h, t["chip"], t["chip_stroke"], rx=6, sw=1)
+    col = t["muted"] if status == "planned" else t["text"]
+    badge = {"running": ("Running in lab", t["acc_db"]), "planned": ("Planned", t["faint"])}.get(status)
+    bw = text_width(badge[0], 10, 700) if badge else 0
+    s.text(x + 10, y + (19 if desc else h / 2 + 4.5), name, size=12.5, weight=600, color=col, mono=mono,
+           maxw=w - 26 - bw)
+    if desc:
+        s.text(x + 10, y + 35, desc, size=11, color=t["faint"] if status == "planned" else t["muted"],
+               maxw=w - 20)
+    if badge:
+        s.text(x + w - 10, y + 19 if desc else y + h / 2 + 4, badge[0], size=10, weight=700, color=badge[1],
+               anchor="end")
+    s.end()
+
+
+def status_legend(s, x, y):
+    t = s.t
+    s.rect(x, y - 11, 28, 16, t["db_fill"], t["acc_db"], rx=4, sw=1.3)
+    w = s.text(x + 36, y + 2, "Running in lab", size=12, color=t["muted"])
+    x += 36 + w + 24
+    s.rect(x, y - 11, 28, 16, t["card"], t["faint"], rx=4, sw=1.3, dash="4 3")
+    w = s.text(x + 36, y + 2, "Planned", size=12, color=t["muted"])
+    x += 36 + w + 24
+    s.rect(x, y - 11, 28, 16, t["chip"], t["chip_stroke"], rx=4, sw=1)
+    s.text(x + 36, y + 2, "Status not marked", size=12, color=t["muted"])
+
+
+# ==========================================================================
+# NETWORK AUTOMATION WORKFLOW 1920 x 900
+# ==========================================================================
+def build_workflow(theme):
+    s = SVG(1920, 900, theme, "Network automation workflow",
+            "Network automation workflow: source of truth (NetBox, Nautobot), rendering with Jinja2 and Python, "
+            "validation in a containerlab lab on the ESXi server, deployment with Ansible and PyEZ using commit "
+            "confirmed, and verification with Zabbix, Grafana, Loki and Akvorado; targets Juniper QFX, MX, SRX "
+            "and OpenStack Neutron.")
+    s.t = themed(theme)
+    t = s.t
+    s.comment("HEADER")
+    s.text(40, 54, "Network automation workflow", size=30, weight=700)
+    s.text(40, 80, "Source of truth  ·  render  ·  validate in the lab  ·  deploy with rollback  ·  verify and observe",
+           size=14, color=t["muted"])
+    status_legend(s, 1400, 62)
+
+    # ------------------------------------------------------------ CI pipeline band (planned)
+    s.comment("CI PIPELINE (planned)")
+    s.zone(40, 104, 1840, 92, "z_cicd", "CI pipeline", "Planned")
+    steps = ["lint", "render + diff", "lab validation", "deploy on merge"]
+    sx0, sw_, sgap = 420, 250, 70
+    for i, st in enumerate(steps):
+        x = sx0 + i * (sw_ + sgap)
+        s.begin("CI pipeline")
+        s.rect(x, 134, sw_, 40, t["card"], t["faint"], rx=6, sw=1.3, dash="5 4")
+        s.text(x + sw_ / 2, 159, st, size=13, weight=600, color=t["muted"], anchor="middle", mono=True)
+        s.end()
+        if i:
+            s.line([(x - sgap, 154), (x, 154)], "mgmt")
+
+    # ------------------------------------------------------------ five stages
+    s.comment("WORKFLOW STAGES")
+    cw, cgap, cy0, ch = 328, 42, 256, 352
+    xs = [56 + i * (cw + cgap) for i in range(5)]
+    stages = [
+        ("1", "Source of truth", "Intent as data", "db"),
+        ("2", "Render", "Templates + data", "layers"),
+        ("3", "Validate in lab", "Before any real device", "box"),
+        ("4", "Deploy", "Safe changes", "play"),
+        ("5", "Verify and observe", "Close the loop", "gauge"),
+    ]
+    for i, (num, title, sub, ic) in enumerate(stages):
+        x = xs[i]
+        s.begin("stage-" + num)
+        s.rect(x, cy0, cw, ch, t["card"], t["z_k8s"][1], rx=10, sw=1.4)
+        s.raw(f'<circle cx="{x + 30}" cy="{cy0 + 32}" r="15" fill="{t["z_k8s"][1]}"/>')
+        s.text(x + 30, cy0 + 37, num, size=14, weight=700, color=t["card"], anchor="middle")
+        s.text(x + 56, cy0 + 30, title, size=16, weight=700, maxw=cw - 100)
+        s.text(x + 56, cy0 + 48, sub, size=11.5, color=t["muted"])
+        s.icon(ic, x + cw - 38, cy0 + 18, 24, color=t["z_k8s"][2])
+        s.end()
+    bx = lambda i: xs[i] + 14
+    bw = cw - 28
+    # 1. Source of truth
+    status_box(s, bx(0), cy0 + 72, bw, 48, "NetBox", "Production", "running")
+    status_box(s, bx(0), cy0 + 128, bw, 48, "Nautobot", "Study", "running")
+    s.text(bx(0), cy0 + 202, "Data", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    cx, cyy = bx(0), cy0 + 212
+    for it in ["sites", "devices", "interfaces", "VLANs", "VRFs", "prefixes", "tenants"]:
+        w = text_width(it, 11, 500, True) + 18
+        if cx + w > bx(0) + bw:
+            cx, cyy = bx(0), cyy + 30
+        s.chip(cx, cyy, w, 24, it, mono=True, size=11)
+        cx += w + 8
+    # 2. Render
+    status_box(s, bx(1), cy0 + 72, bw, 48, "Jinja2 + Python", "Configuration rendering")
+    s.begin("same-data")
+    s.rect(bx(1), cy0 + 136, bw, 60, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
+    s.text(bx(1) + bw / 2, cy0 + 172, "Same data, same config", size=14, weight=700, color=t["z_k8s"][2],
+           anchor="middle")
+    s.end()
+    # 3. Validate in lab
+    status_box(s, bx(2), cy0 + 72, bw, 48, "containerlab", "cRPD, vJunos", mono=True)
+    status_box(s, bx(2), cy0 + 128, bw, 48, "Firewall image")
+    s.text(bx(2), cy0 + 198, "Hosted on the ESXi lab server", size=11.5, color=t["muted"])
+    s.text(bx(2), cy0 + 226, "Checks", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    for k, chk in enumerate(["BGP / EVPN", "Reachability", "Expected routes"]):
+        s.chip(bx(2), cy0 + 236 + k * 30, bw, 24, chk, size=11.5, anchor="start")
+    # 4. Deploy
+    status_box(s, bx(3), cy0 + 72, bw, 48, "Ansible", "junipernetworks.junos")
+    status_box(s, bx(3), cy0 + 128, bw, 48, "PyEZ", "Junos PyEZ (Python)")
+    s.begin("commit-confirmed")
+    s.rect(bx(3), cy0 + 192, bw, 84, t["vip_fill"], t["z_k8s"][1], rx=6, sw=1.2, dash="5 3")
+    s.icon("shield", bx(3) + 12, cy0 + 204, 22, color=t["z_k8s"][2])
+    for k, ln in enumerate(["Diff", "Commit confirmed", "Automatic rollback"]):
+        s.text(bx(3) + 44, cy0 + 219 + k * 20, ln, size=13, weight=600, color=t["z_k8s"][2])
+    s.end()
+    # 5. Verify and observe
+    for k, (nm, d, st) in enumerate([("Zabbix", "Monitoring", "running"), ("Grafana", "Dashboards", "running"),
+                                     ("Loki", "Logs", "planned"), ("Akvorado", "Flow analytics", "running")]):
+        status_box(s, bx(4), cy0 + 72 + k * 56, bw, 48, nm, d, st)
+
+    # arrows between stages
+    for i in range(4):
+        s.line([(xs[i] + cw, cy0 + 176), (xs[i + 1], cy0 + 176)], "user", width=3)
+    # feedback: verify -> source of truth (above the cards)
+    fy = 228
+    s.line([(xs[4] + cw / 2, cy0), (xs[4] + cw / 2, fy), (xs[0] + cw / 2, fy), (xs[0] + cw / 2, cy0)], "repl")
+    s.line_label(960, fy + 4, "Feedback: observed state back to the source of truth", "repl", anchor="middle",
+                 size=11.5, bg=t["bg"])
+
+    # ------------------------------------------------------------ targets
+    s.comment("TARGETS")
+    s.zone(40, 660, 1840, 128, "z_lan", "Targets")
+    tw, tgap = 430, 16
+    targets = [
+        ("Juniper QFX", "Spine-leaf fabric, EVPN-VXLAN", None, None),
+        ("Juniper MX", "Edge routing", None, None),
+        ("Juniper SRX", "Security policy", "planned", None),
+        ("OpenStack Neutron", "Networks, subnets, security groups via Terraform / Ansible", "planned", None),
+    ]
+    for i, (nm, d, st, d2) in enumerate(targets):
+        x = 64 + i * (tw + tgap)
+        status_box(s, x, 700, tw, 60, nm, d, st)
+        if d2:
+            s.text(x + 10, 778, d2, size=11, color=t["faint"])
+    # deploy -> targets, targets -> verify
+    xd = xs[3] + cw / 2
+    xv = xs[4] + cw / 2
+    s.line([(xd, cy0 + ch), (xd, 700)], "mgmt")
+    s.line_label(xd + 8, 640, "push changes", "mgmt", size=11)
+    s.line([(xv, 700), (xv, cy0 + ch)], "data")
+    s.line_label(xv + 8, 640, "metrics, logs, flows", "data", size=11)
+
+    # ------------------------------------------------------------ legend
+    s.comment("LEGEND")
+    lx = 40
+    for k, lab in (("user", "Workflow"), ("repl", "Feedback"), ("mgmt", "Change push / pipeline"),
+                   ("data", "Telemetry")):
+        s.line([(lx, 832), (lx + 40, 832)], k, tag=False, width=2.5 if k == "user" else None)
+        w = s.text(lx + 50, 836, lab, size=12, color=t["muted"])
+        lx += 50 + w + 30
+    return s.render()
+
+
+# ==========================================================================
+# LAB HYPERVISOR (ESXi) 1600 x 900
+# ==========================================================================
+def build_esxi(theme):
+    s = SVG(1600, 900, theme, "Lab hypervisor (ESXi)",
+            "Dedicated lab server running VMware ESXi 8.0 U3: hardware, datastores (local NVMe and an iSCSI LUN on "
+            "the Synology NAS), vSwitch0 with the LAN uplink and the isolated vSwitch-Lab-JuniperOS, and the lab "
+            "virtual machines attached to each.")
+    s.t = themed(theme)
+    t = s.t
+    s.comment("HEADER")
+    s.text(40, 54, "Lab hypervisor (ESXi)", size=30, weight=700)
+    s.text(40, 80, "Dedicated lab server  ·  VMware ESXi 8.0 U3  ·  192.168.1.250", size=14, color=t["muted"])
+
+    s.comment("ZONES")
+    s.zone(320, 104, 1248, 720, "z_k8s", "ESXi host", "192.168.1.250")
+
+    # ------------------------------------------------------------ outside the host
+    s.comment("HOME LAN and NAS (outside the host)")
+    s.card(40, 150, 250, 84, "router", "Home LAN", ["Gateway 192.168.1.1"], accent=t["z_lan"][1],
+           sub="192.168.1.0/24")
+    s.card(40, 568, 250, 92, "nas", "Synology NAS", ["iSCSI target", "700 GB LUN"], accent=t["z_lan"][1],
+           sub="192.168.1.11")
+
+    # ------------------------------------------------------------ hardware + datastores
+    s.comment("HARDWARE and DATASTORES")
+    s.card(340, 250, 260, 160, "server", "Hardware", ["Intel Xeon E5-2695 v4", "18 cores / 36 threads",
+                                                      "128 GB RAM", "1x 1 GbE NIC"], accent=t["z_k8s"][1],
+           node="Hardware")
+    s.begin("Datastores")
+    s.card(340, 470, 260, 190, "disk", "Datastores", [], accent=t["z_k8s"][1], node=False)
+    for k, (nm, d) in enumerate([("NVMe", "local  ·  1 TB"), ("iSCSI LUN", "Synology  ·  700 GB")]):
+        yy = 552 + k * 48
+        s.rect(354, yy, 232, 36, t["chip"], t["chip_stroke"], rx=6, sw=1)
+        s.text(364, yy + 22.5, nm, size=12, weight=700, mono=True)
+        s.text(576, yy + 22.5, d, size=11, color=t["muted"], anchor="end")
+    s.end()
+
+    # ------------------------------------------------------------ vSwitches
+    s.comment("vSwitch0 (uplink) and vSwitch-Lab-JuniperOS (isolated)")
+    s.begin("vSwitch0")
+    s.card(650, 150, 330, 196, "lb", "vSwitch0", ["Physical uplink: 1 GbE", "Management + VM network"],
+           accent=t["z_lan"][1], node=False)
+    s.text(664, 236, "Port groups", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    s.chip(664, 248, 304, 28, "VM Network", mono=True, size=11.5, anchor="start")
+    s.chip(664, 296, 304, 28, "Management", mono=True, size=11.5, anchor="start")
+    s.end()
+    s.begin("vSwitch-Lab-JuniperOS")
+    s.rect(650, 470, 330, 290, t["warn_fill"], t["acc_warn"], rx=8, sw=1.6, dash="6 4")
+    s.icon("block", 664, 484, 26, color=t["acc_warn"])
+    s.text(700, 503, "vSwitch-Lab-JuniperOS", size=14, weight=700, mono=True)
+    for k, ln in enumerate(["No physical uplink", "MTU 9000", "All VLANs (trunk)"]):
+        s.text(700, 528 + k * 18, ln, size=12, color=t["muted"])
+    s.chip(664, 592, 180, 24, "Isolated lab fabric", fill=t["card"], stroke=t["acc_warn"], color=t["acc_warn"],
+           size=11, weight=700)
+    s.text(664, 666, "Port group", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    s.chip(664, 676, 304, 28, "Lab-Trunk  ·  VLAN 4095", mono=True, size=11.5, anchor="start",
+           stroke=t["acc_warn"])
+    s.end()
+
+    # ------------------------------------------------------------ VMs
+    s.comment("VIRTUAL MACHINES")
+    s.begin("OpenStack")
+    s.rect(1040, 150, 510, 140, t["card"], t["card_stroke"], rx=8, sw=1.2)
+    s.icon("cloud", 1054, 162, 24, color=t["z_k8s"][2])
+    s.text(1088, 180, "OpenStack", size=14, weight=600)
+    s.text(1536, 180, "VM network", size=11, color=t["muted"], anchor="end")
+    cx, cy = 1054, 198
+    for it in ["all-in-one", "controller", "compute node 1", "compute node 2", "Atmosphere all-in-one"]:
+        w = text_width(it, 11.5, 500, True) + 22
+        if cx + w > 1536:
+            cx, cy = 1054, cy + 36
+        s.chip(cx, cy, w, 28, it, mono=True, size=11.5)
+        cx += w + 8
+    s.end()
+    s.begin("Cisco ACI simulator")
+    s.rect(1040, 302, 510, 40, t["card"], t["card_stroke"], rx=8, sw=1.2)
+    s.text(1054, 327, "Cisco ACI simulator", size=13, weight=600)
+    s.text(1536, 327, "Data center fabric", size=11, color=t["muted"], anchor="end")
+    s.end()
+    s.begin("Earlier Talos trials")
+    s.rect(1040, 354, 510, 40, t["bg"], t["chip_stroke"], rx=8, sw=1.2, dash="4 3")
+    s.text(1054, 379, "Earlier Talos trials", size=13, weight=600, color=t["faint"])
+    s.end()
+    for nm, x, d1, d2 in (("EVE-NG", 1040, "Network emulation", "Nested virtualization"),
+                          ("containerlab-01", 1310, "containerlab host", "Nested virtualization / KVM")):
+        s.card(x, 470, 240, 90, "box", nm, [d1, d2], accent=t["acc_warn"], line_size=11)
+    s.text(1040, 640, "Management on vSwitch0, lab traffic on Lab-Trunk", size=12, color=t["muted"])
+    s.text(1040, 740, "Lab VMs run per scenario (not all powered on at once)", size=12, weight=600,
+           color=t["faint"])
+
+    # ------------------------------------------------------------ connections
+    s.comment("CONNECTIONS")
+    # uplink vSwitch0 -> home LAN
+    s.line([(650, 192), (290, 192)], "mgmt")
+    s.line_label(470, 184, "1 GbE uplink", "mgmt", anchor="middle")
+    # iSCSI: NAS -> datastore LUN
+    s.line([(290, 618), (354, 618)], "data", start=True)
+    s.line_label(322, 608, "iSCSI", "data", anchor="middle")
+    # isolated: no uplink marker
+    s.line([(650, 560), (628, 560)], "lab", end=False)
+    s.icon("block", 604, 548, 24, color=t["acc_warn"])
+    # VM Network bus -> OpenStack, ACI, Talos trials
+    s.line([(968, 262), (1010, 262)], "user", end=False)
+    s.line([(1010, 220), (1010, 374)], "user", end=False)
+    for yy in (220, 322, 374):
+        s.line([(1010, yy), (1040, yy)], "user")
+    # Management -> EVE-NG and containerlab-01 (from above)
+    s.line([(968, 310), (1000, 310), (1000, 440), (1430, 440), (1430, 470)], "mgmt")
+    s.line([(1160, 440), (1160, 470)], "mgmt")
+    # Lab-Trunk -> EVE-NG and containerlab-01 (from below)
+    s.line([(968, 690), (1000, 690), (1000, 600), (1430, 600), (1430, 560)], "lab")
+    s.line([(1160, 600), (1160, 560)], "lab")
+
+    # ------------------------------------------------------------ legend
+    s.comment("LEGEND")
+    lx = 40
+    for k, lab in (("user", "VM network"), ("mgmt", "Management / uplink"), ("lab", "Lab trunk (isolated)"),
+                   ("data", "iSCSI storage")):
+        s.line([(lx, 860), (lx + 40, 860)], k, tag=False)
+        w = s.text(lx + 50, 864, lab, size=12, color=t["muted"])
+        lx += 50 + w + 30
+    s.rect(lx, 852, 28, 16, t["warn_fill"], t["acc_warn"], rx=4, sw=1.4, dash="4 2")
+    s.text(lx + 36, 864, "Isolated from the home LAN (no uplink)", size=12, color=t["muted"])
     return s.render()
 
 
@@ -704,6 +1064,10 @@ def main():
         "topology-dark.svg": build_full("dark"),
         "topology-compact.svg": build_compact("light"),
         "topology-compact-dark.svg": build_compact("dark"),
+        "network-automation-workflow.svg": build_workflow("light"),
+        "network-automation-workflow-dark.svg": build_workflow("dark"),
+        "esxi-lab.svg": build_esxi("light"),
+        "esxi-lab-dark.svg": build_esxi("dark"),
     }
     for name, svg in files.items():
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:

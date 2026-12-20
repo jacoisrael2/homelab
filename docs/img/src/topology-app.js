@@ -23,8 +23,10 @@
     { id: "mgmt", label: "Management / API" },
     { id: "data", label: "Data" },
     { id: "repl", label: "Replication" },
+    { id: "lab", label: "Lab trunk" },
   ];
-  const SIZES = { full: [1920, 1200], compact: [1200, 700] };
+  const VIEWS = DATA.views;  // [{id, label, w, h, file}]
+  const viewById = (id) => VIEWS.find((v) => v.id === id) || VIEWS[0];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   function initialTheme() {
@@ -150,7 +152,9 @@
         h("ol", { className: "paths" },
           h("li", null, "Public: browser → Cloudflare → tunnel → cloudflared → Traefik → Service → Pod"),
           h("li", null, "LAN: browser → Synology DNS (*.jaco.lab) → MetalLB .110 or NodePort → Traefik → Service → Pod"),
-          h("li", null, "Admin: Pi 5 → VIP :6443 (Kubernetes) and :50000 on each node (Talos)")));
+          h("li", null, "Admin: Pi 5 → VIP :6443 (Kubernetes) and :50000 on each node (Talos)")),
+        h("h3", null, "Views"),
+        h("p", null, "Full topology, a README overview, the network automation workflow and the ESXi lab server."));
     }
     const n = DATA.nodes[id] || { title: id, summary: "" };
     return h("aside", { className: "panel" },
@@ -193,6 +197,7 @@
     }, []);
 
     const svg = DATA.svgs[view][theme];
+    const meta = viewById(view);
     const toggleKind = (id) => setHidden((s) => {
       const n = new Set(s);
       n.has(id) ? n.delete(id) : n.add(id);
@@ -202,7 +207,7 @@
       const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = `topology${view === "compact" ? "-compact" : ""}${theme === "dark" ? "-dark" : ""}.svg`;
+      a.download = `${meta.file}${theme === "dark" ? "-dark" : ""}.svg`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
@@ -217,10 +222,10 @@
       h("header", { className: "bar" },
         h("div", { className: "brand" }, h("strong", null, "Homelab"), h("span", null, "Talos Linux Kubernetes Platform")),
         h("div", { className: "seg", role: "group", "aria-label": "View" },
-          ["full", "compact"].map((v) => h("button", {
-            key: v, className: view === v ? "on" : "", "aria-pressed": view === v,
-            onClick: () => { setView(v); setSelected(null); },
-          }, v === "full" ? "Full topology" : "Overview"))),
+          VIEWS.map((v) => h("button", {
+            key: v.id, className: view === v.id ? "on" : "", "aria-pressed": view === v.id,
+            onClick: () => { setView(v.id); setSelected(null); },
+          }, v.label))),
         h("div", { className: "filters", role: "group", "aria-label": "Connection types" },
           KINDS.map((k) => h("button", {
             key: k.id, className: "kind " + (hidden.has(k.id) ? "off" : ""), "aria-pressed": !hidden.has(k.id),
@@ -242,7 +247,7 @@
             "aria-label": "Switch to " + (theme === "dark" ? "light" : "dark") + " theme",
           }, theme === "dark" ? "Light" : "Dark"))),
       h("main", { className: "body" },
-        h(Canvas, { svg, size: SIZES[view], hidden, selected, query, onSelect: setSelected, view, apiRef: api }),
+        h(Canvas, { svg, size: [meta.w, meta.h], hidden, selected, query, onSelect: setSelected, view, apiRef: api }),
         h(Panel, { id: selected, onSelect: setSelected, onClose: () => setSelected(null) })),
       h("footer", { className: "foot" }, "Bare-metal, production-style  ·  private RFC 1918 addresses shown as labels"));
   }
