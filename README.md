@@ -22,7 +22,7 @@ Full diagram and traffic flows: [docs/architecture.md](docs/architecture.md).
   GitHub Actions builds the application images.
 - **Secrets and backups:** secrets live in HashiCorp Vault and are never committed. A systemd timer takes etcd snapshots and
   encrypted exports of the Kubernetes objects every night.
-- **Network automation:** Nautobot as a source of truth, a script-based NetBox to Nautobot migration I used to rehearse a
+- **Network automation:** a project in [`apps/network-automation`](apps/network-automation): Nautobot as a source of truth, a script-based NetBox to Nautobot migration I used to rehearse a
   real migration, and Ansible and Python that read from it.
 
 ## Hardware
@@ -41,7 +41,7 @@ Because Talos has no shell, the Raspberry Pi is where I run all cluster tooling 
 
 | Folder | Contents |
 |---|---|
-| [`apps/`](apps) | Applications: `finlog`, `travel-log`, `agente-ntt`, `nautobot` and the portfolio site |
+| [`apps/`](apps) | Applications: `finlog`, `travel-log`, `agente-ntt`, the portfolio site and the [network automation](apps/network-automation) project |
 | [`clusters/`](clusters) | What is installed on the cluster itself: Flux CD, Argo CD and the Vault helper scripts |
 | [`platform/`](platform) | How the cluster is built: Talos configuration, bootstrap scripts, backups |
 | [`docs/`](docs) | Architecture and the notes from moving the lab from kubeadm to Talos |
