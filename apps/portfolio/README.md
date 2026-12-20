@@ -29,6 +29,9 @@ flux reconcile kustomization portfolio --with-source   # force an immediate sync
 kubectl -n portfolio get pods,ingress
 ```
 
+A GitHub Actions check (`validate-flux`) renders the manifests on every pull request, so a broken change is caught
+before Flux sees it. Once a change is merged, the site updates within about two minutes.
+
 ## Hardening
 
 - Non-root nginx, read-only root filesystem, all capabilities dropped, `RuntimeDefault` seccomp, no service account token.

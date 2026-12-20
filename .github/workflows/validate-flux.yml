@@ -1,0 +1,29 @@
+name: validate-flux
+
+# Flux deploys whatever lands on main, so every change to the portfolio or to the Flux entry point
+# must at least render. This catches broken manifests before they are merged.
+on:
+  pull_request:
+    paths:
+      - "apps/portfolio/**"
+      - "clusters/homelab/**"
+  push:
+    branches: [main]
+    paths:
+      - "apps/portfolio/**"
+      - "clusters/homelab/**"
+
+jobs:
+  kustomize-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render the Flux entry point
+        run: kubectl kustomize clusters/homelab > /dev/null
+      - name: Render the portfolio
+        run: kubectl kustomize apps/portfolio/k8s > /dev/null
+      - name: Check required site files exist
+        run: |
+          for f in index.html cv.html tokens.css theme.js; do
+            test -s "apps/portfolio/k8s/site/$f" || { echo "missing $f"; exit 1; }
+          done
