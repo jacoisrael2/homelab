@@ -33,7 +33,8 @@ Full diagram and traffic flows: [docs/architecture.md](docs/architecture.md).
 | HP EliteDesk 800 | Intel i5, 8 GB RAM, SSD | Talos node |
 | Lenovo ThinkPad T470 | Intel i5, 8 GB RAM, SSD | Talos node |
 | Raspberry Pi 5 | 16 GB RAM, 256 GB SSD, Ubuntu Server | Management host: `talosctl`, `kubectl`, Ansible, Terraform, Vault, backups |
-| Synology NAS | 2 TB | Internal DNS and file storage |
+| Dedicated ESXi server | Xeon E5-2695 v4 (18 cores / 36 threads), 128 GB RAM, 1 TB NVMe + 700 GB iSCSI | Lab hypervisor: OpenStack, EVE-NG, containerlab, ACI simulator ([details](platform/esxi)) |
+| Synology NAS | 2 TB | Internal DNS, file storage and iSCSI for the ESXi server |
 
 Because Talos has no shell, the Raspberry Pi is where I run all cluster tooling from.
 
@@ -43,5 +44,5 @@ Because Talos has no shell, the Raspberry Pi is where I run all cluster tooling 
 |---|---|
 | [`apps/`](apps) | Applications: `finlog`, `travel-log`, `agente-ntt`, the portfolio site and the [network automation](apps/network-automation) project |
 | [`clusters/`](clusters) | What is installed on the cluster itself: Flux CD, Argo CD and the Vault helper scripts |
-| [`platform/`](platform) | How the cluster is built: Talos configuration, bootstrap scripts, backups |
+| [`platform/`](platform) | How the cluster is built: Talos configuration, bootstrap scripts, backups, the ESXi lab server |
 | [`docs/`](docs) | Architecture and the notes from moving the lab from kubeadm to Talos |
