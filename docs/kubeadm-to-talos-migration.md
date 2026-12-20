@@ -34,7 +34,7 @@ This page records what changed and what I learned along the way.
 - **Pod Security labels matter.** Components such as MetalLB and local-path need `pod-security.kubernetes.io/enforce=privileged` on their namespaces.
 - **Local volumes are node-local.** Pods with data are pinned to a node, so losing a node means restoring from backup. This is a deliberate trade-off for a lab.
 - **Port changes break baked-in URLs.** The ingress NodePorts changed, and any frontend that embedded the old port at build time had to be rebuilt.
-- **Cilium and the API server.** An `ipBlock` rule does not match the kube-apiserver; use a `CiliumNetworkPolicy` with `toEntities: [kube-apiserver]`.
+- **Cilium and the API server.** An `ipBlock` rule doesn't match the kube-apiserver; use a `CiliumNetworkPolicy` with `toEntities: [kube-apiserver]`.
 - **QUIC was blocked on this network.** `cloudflared` runs with the HTTP/2 transport instead.
 - **Spread critical replicas.** CoreDNS and Traefik use anti-affinity across nodes, and CPU requests were tuned from measured usage (metrics-server) instead of guesses.
 - **Keep secrets out of Git.** Talos secrets, kubeconfig files and the backup encryption key live outside the repository (and in Vault).
