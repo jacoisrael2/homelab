@@ -6,7 +6,7 @@ host a few of my own applications.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/topology-compact-dark.svg">
-  <img alt="Homelab topology overview: Cloudflare Tunnel, Traefik, apps and PostgreSQL on a 3-node Talos Linux cluster" src="docs/img/topology-compact.svg">
+  <img alt="Homelab topology overview: Cloudflare Tunnel, Traefik, apps and PostgreSQL on a 3-node Talos Linux cluster, plus the management host and an ESXi lab server" src="docs/img/topology-compact.svg">
 </picture>
 
 Full diagram and traffic flows: [docs/architecture.md](docs/architecture.md).
@@ -34,6 +34,7 @@ Full diagram and traffic flows: [docs/architecture.md](docs/architecture.md).
 | Lenovo ThinkPad T470 | Intel i5, 8 GB RAM, SSD | Talos node |
 | Raspberry Pi 5 | 16 GB RAM, 256 GB SSD, Ubuntu Server | Management host: `talosctl`, `kubectl`, Ansible, Terraform, Vault, backups |
 | Synology NAS | 2 TB | Internal DNS and file storage |
+| ESXi lab server | Intel Xeon, 128 GB RAM, VMware ESXi | Network and cloud labs: OpenStack, EVE-NG and containerlab VMs |
 
 Because Talos has no shell, the Raspberry Pi is where I run all cluster tooling from.
 

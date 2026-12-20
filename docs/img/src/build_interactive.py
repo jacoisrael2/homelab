@@ -63,6 +63,11 @@ NODES = {
                "Scheduled backups (systemd timer): etcd snapshot, Kubernetes objects encrypted with age, database dumps",
                "Talos API :50000 on each node, Kubernetes API through the VIP :6443"],
         links=["vip", "talos-api", "Nautobot", "Backups", "Secrets", "Inventory"]),
+    "ESXi lab server": dict(layer="Home network", title="ESXi lab server",
+        summary="Virtualization host for network and cloud labs, separate from the Kubernetes cluster.",
+        facts=["Intel Xeon · 128 GB RAM", "VMware ESXi hypervisor",
+               "VMs: OpenStack (private cloud), EVE-NG (network emulation), containerlab (container network labs)"],
+        links=[]),
     # Networking
     "MetalLB": dict(layer="Cluster networking", title="MetalLB",
         summary="Gives LoadBalancer Services real LAN addresses (L2 mode, ARP).",
