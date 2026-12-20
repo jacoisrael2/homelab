@@ -276,7 +276,7 @@ def build_full(theme):
     s.comment("HEADER")
     s.text(40, 54, "Homelab - Talos Linux Kubernetes Platform", size=30, weight=700)
     s.text(40, 80, "3 bare-metal nodes  ·  Talos Linux  ·  Kubernetes  ·  Cilium eBPF  ·  MetalLB  ·  "
-           "Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps", size=14, color=t["muted"])
+           "Traefik  ·  Cloudflare Tunnel  ·  CloudNativePG  ·  GitOps  ·  VMware ESXi lab", size=14, color=t["muted"])
 
     # ------------------------------------------------------------ zones
     s.comment("ZONES")
@@ -310,33 +310,43 @@ def build_full(theme):
            accent=t["z_lan"][1], sub="192.168.1.11")
 
     # Raspberry Pi 5: management host
-    px, py, pw, ph = 64, 640, 336, 480
+    px, py, pw, ph = 64, 640, 336, 264
     s.begin("Raspberry Pi 5")
     s.card(px, py, pw, ph, "board", "Raspberry Pi 5  ·  Management host",
            ["Ubuntu Server  ·  16 GB RAM  ·  256 GB SSD", "Outside the cluster"],
            accent=t["mgmt"], sub="192.168.1.230", node=False)
-    groups = [
-        ("Cluster tooling", ["talosctl", "kubectl", "helm", "Flux CLI"]),
-        ("Automation", ["Ansible", "Terraform", "Python", "pynautobot"]),
-        ("Secrets", ["HashiCorp Vault (single-node k3s)"]),
-        ("Scheduled backups (systemd timer)", ["etcd snapshot", "K8s objects (age)", "DB dumps"]),
-    ]
-    gy = py + 112
-    for gname, items in groups:
-        s.text(px + 16, gy, gname, size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True,
-               maxw=pw - 32)
-        cx, cy = px + 16, gy + 8
+    s.text(px + 16, py + 104, "Tooling", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    rows = [["talosctl", "kubectl", "helm", "Flux CLI"], ["Ansible", "Terraform", "Python"],
+            ["pynautobot", "HashiCorp Vault (k3s)"]]
+    for r, items in enumerate(rows):
+        cx, cy = px + 16, py + 112 + r * 28
         for it in items:
-            w = max(52, text_width(it, 11, 500, True) + 20)
-            if cx + w > px + pw - 16:
-                cx, cy = px + 16, cy + 30
-            s.chip(cx, cy, w, 24, it, mono=True, size=11)
+            w = text_width(it, 11, 500, True) + 20
+            s.chip(cx, cy, w, 22, it, mono=True, size=11)
             cx += w + 8
-        gy = cy + 24 + 30
-    if gy - 30 > py + ph - 60:
-        WARNINGS.append("Pi card overflow")
-    s.text(px + 16, py + ph - 44, "Ansible + Python read Nautobot as", size=11, color=t["muted"])
-    s.text(px + 16, py + ph - 28, "a read-only dynamic inventory (GraphQL)", size=11, color=t["muted"])
+        if cx - 8 > px + pw - 16:
+            WARNINGS.append(f"Pi chip row {r} overflow")
+    s.text(px + 16, py + 220, "Scheduled backups (systemd timer)", size=10.5, weight=700, color=t["faint"],
+           ls=0.8, upper=True, maxw=pw - 32)
+    s.text(px + 16, py + 240, "etcd snapshot  ·  K8s objects (age)  ·  DB dumps", size=11.5, color=t["muted"],
+           maxw=pw - 32)
+    s.end()
+
+    # ESXi lab server: virtualization host for network and cloud labs (outside the cluster)
+    s.comment("LAN: ESXi lab server")
+    ex, ey, ew, eh = 64, 920, 336, 200
+    s.begin("ESXi lab server")
+    s.card(ex, ey, ew, eh, "server", "ESXi lab server", ["Intel Xeon  ·  128 GB RAM",
+                                                         "VMware ESXi  ·  network and cloud labs"],
+           accent=t["z_lan"][1], node=False)
+    s.text(ex + 16, ey + 86, "Virtual machines", size=10.5, weight=700, color=t["faint"], ls=0.8, upper=True)
+    for i, (vm, desc) in enumerate([("OpenStack", "private cloud"), ("EVE-NG", "network emulation"),
+                                    ("containerlab", "container network labs")]):
+        yy = ey + 96 + i * 32
+        s.rect(ex + 16, yy, ew - 32, 26, t["chip"], t["chip_stroke"], rx=6, sw=1)
+        s.icon("box", ex + 24, yy + 5, 16, color=t["z_lan"][2])
+        s.text(ex + 48, yy + 17.5, vm, size=11.5, weight=600, mono=True)
+        s.text(ex + ew - 26, yy + 17.5, desc, size=11, color=t["muted"], anchor="end")
     s.end()
 
     # ------------------------------------------------------------ cluster: networking row
@@ -569,7 +579,7 @@ def build_full(theme):
     # Pi -> VIP (kube-apiserver)
     s.line([(400, 738), (440, 738)], "mgmt")
     # Pi -> Talos API
-    s.line([(400, 1092), (440, 1092)], "mgmt")
+    s.line([(400, 880), (416, 880), (416, 1092), (440, 1092)], "mgmt")
     # Pi -> Nautobot (read-only inventory), routed through the LAN/cluster gutter
     s.line([(400, 664), (412, 664), (412, 556), (440, 556)], "mgmt")
     # Omni -> cluster (SideroLink)
@@ -660,7 +670,7 @@ def build_compact(theme):
 
     s.comment("PI 5: management host")
     s.begin("Raspberry Pi 5")
-    s.card(48, 268, 248, 384, "board", "Raspberry Pi 5", ["Management host", "Ubuntu Server  ·  16 GB RAM"],
+    s.card(48, 268, 248, 272, "board", "Raspberry Pi 5", ["Management host", "Ubuntu Server  ·  16 GB RAM"],
            accent=t["mgmt"], sub="192.168.1.230", line_size=11.5, node=False)
     cx, cy = 62, 358
     for it in ["talosctl", "kubectl", "helm", "Flux CLI", "Ansible", "Terraform", "Python", "Vault"]:
@@ -669,13 +679,16 @@ def build_compact(theme):
             cx, cy = 62, cy + 28
         s.chip(cx, cy, w, 22, it, mono=True, size=11)
         cx += w + 8
-    s.text(62, 506, "Scheduled backups", size=11, color=t["muted"])
-    s.text(62, 521, "(systemd timer)", size=11, color=t["muted"])
     s.text(282, 456, "kube-apiserver", size=11, weight=600, color=t["mgmt"], anchor="end")
     s.text(282, 471, "via VIP :6443", size=11, color=t["muted"], anchor="end")
-    s.text(282, 551, "Talos API", size=11, weight=600, color=t["mgmt"], anchor="end")
-    s.text(282, 566, ":50000 on each node", size=11, color=t["muted"], anchor="end")
+    s.text(282, 506, "Talos API", size=11, weight=600, color=t["mgmt"], anchor="end")
+    s.text(282, 521, ":50000 on each node", size=11, color=t["muted"], anchor="end")
     s.end()
+
+    s.comment("ESXi lab server")
+    s.card(48, 556, 248, 96, "server", "ESXi lab server", ["Intel Xeon  ·  128 GB RAM",
+                                                           "VMs: OpenStack, EVE-NG,", "containerlab"],
+           accent=t["z_lan"][1], line_size=11)
 
     s.comment("CONNECTIONS")
     s.line([(276, 160), (456, 160)], "user")
@@ -686,7 +699,7 @@ def build_compact(theme):
     s.line([(704, 354), (736, 354)], "user")
     s.line([(920, 354), (952, 354)], "data")
     s.line([(296, 451), (336, 451)], "mgmt")
-    s.line([(296, 556), (336, 556)], "mgmt")
+    s.line([(296, 512), (336, 512)], "mgmt")
     # legend strip
     lx = 664
     for k, lab in (("user", "User"), ("tunnel", "Tunnel"), ("data", "Data"), ("mgmt", "Management")):
