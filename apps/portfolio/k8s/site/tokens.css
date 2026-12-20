@@ -1,7 +1,7 @@
 /* Site theme tokens: black and light yellow, dark and light themes.
    Single source of the tokens, imported by index.html.
-   Use sempre os tokens semânticos (--ds-bg, --ds-fg, --ds-accent...) nos componentes;
-   a paleta crua (--ds-black, --ds-yellow-*) só aparece aqui dentro. */
+   Components use the semantic tokens (--ds-bg, --ds-fg, --ds-accent...);
+   the raw palette (--ds-black, --ds-yellow-*) appears only in this file. */
 
 :root{
   /* Paleta crua */
