@@ -383,16 +383,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <figcaption data-i="q2">Blocos preenchidos já rodam no lab; os tracejados estão planejados.</figcaption>
     </figure>
 
-    <h3 class="pub" data-i="q3">Servidor de laboratório</h3>
-    <p class="sub" data-i="q4">Um servidor ESXi dedicado (Xeon de 18 cores, 128 GB) hospeda OpenStack, EVE-NG, containerlab e um simulador de fabric, com uma rede virtual isolada para os testes.</p>
-    <figure class="topo">
-      <div class="scroll">
-        <img class="t-light" src="esxi-lab.svg" width="1600" height="900" loading="lazy" alt="Servidor ESXi do lab: hardware, datastores, redes virtuais e VMs" data-i-alt="qb">
-        <img class="t-dark" src="esxi-lab-dark.svg" width="1600" height="900" loading="lazy" alt="Servidor ESXi do lab: hardware, datastores, redes virtuais e VMs" data-i-alt="qb">
-      </div>
-      <figcaption data-i="q5">Hipervisor do lab: as VMs ligam por cenário, com um vSwitch isolado da rede de casa.</figcaption>
-    </figure>
-
     <h3 class="pub" data-i="p0">O que está publicado no lab</h3>
     <div class="svc">
       <section>
@@ -511,11 +501,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     q0: ['Network automation'],
     q1: ['The workflow I study in the lab before taking it to production: the source of truth holds the intent, configurations are generated from templates, validated in a containerlab lab and only then applied with automatic rollback.'],
     q2: ['Filled blocks already run in the lab; dashed ones are planned.'],
-    q3: ['Lab server'],
-    q4: ['A dedicated ESXi server (18-core Xeon, 128 GB) hosts OpenStack, EVE-NG, containerlab and a fabric simulator, with an isolated virtual network for tests.'],
-    q5: ['Lab hypervisor: VMs are powered on per scenario, with a virtual switch isolated from the home network.'],
     qa: ['Network automation workflow: source of truth, render, lab validation, deploy and observability'],
-    qb: ['ESXi lab server: hardware, datastores, virtual networks and VMs'],
     p19: ['validating Juniper configs in the lab'], p20: ['test cloud for Neutron'],
     la: ['Homelab topology: a 3-node Talos Linux cluster behind Traefik and a Cloudflare Tunnel, with a Raspberry Pi 5 for management'],
     p0: ['What is published in the lab'],
