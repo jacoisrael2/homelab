@@ -170,7 +170,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="lang" role="group" aria-label="Idioma · Language">
       <button id="lang-pt" type="button" aria-pressed="true">PT</button>
       <button id="lang-en" type="button" aria-pressed="false">EN</button>
-      <button id="lang-es" type="button" aria-pressed="false">ES</button>
     </div>
   </div>
 </nav>
@@ -367,56 +366,61 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 {
-  // Traduções: [inglês, espanhol]. O português fica no próprio HTML.
+  // Translations: [English]. Portuguese stays in the HTML itself.
   const T = {
-    n1: ['Automation', 'Automatización'], n3: ['Projects', 'Proyectos'], n4: ['Certifications', 'Certificaciones'], n5: ['Contact', 'Contacto'],
-    h1: ['Years running critical data centers. Now the fabric becomes code.', 'Años operando data centers críticos. Ahora, la fabric se vuelve código.'],
-    lead: ['I am a data center network engineer at NTT DATA, providing level 3 support for Cisco ACI Multi-Site and Multi-Pod fabrics at major Brazilian banks. Today I bring that experience to automation: spine-leaf EVPN-VXLAN fabrics on Juniper, Cisco ACI, NX-OS and Arista, with a source of truth, Python, Ansible and GitOps.',
-           'Soy ingeniero de redes de data center en NTT DATA, con soporte de nivel 3 a fabrics Cisco ACI Multi-Site y Multi-Pod de grandes bancos brasileños. Hoy llevo esa experiencia a la automatización: fabrics spine-leaf EVPN-VXLAN en Juniper, Cisco ACI, NX-OS y Arista, con source of truth, Python, Ansible y GitOps.'],
-    c1: ['See projects', 'Ver proyectos'], c2: ['Full resume', 'Ver CV completo'],
-    cap: ['From commit to network and back: versioned automation configures the fabric, and telemetry closes the loop.', 'Del commit a la red y de vuelta: la automatización versionada configura la fabric y la telemetría cierra el ciclo.'],
-    k1: ['years in networking, since 2012', 'años en redes, desde 2012'],
-    k2: ['access points in the COP30 infrastructure in Belém', 'access points en la infraestructura de la COP30, en Belém'],
-    k3: ['Nexus 9K data centers delivered for COP30', 'data centers Nexus 9K entregados para la COP30'],
-    k4: ['and Cisco ACI Advanced (300-630)', 'y Cisco ACI Advanced (300-630)'],
-    p0: ['Every change goes through the same pipeline', 'Todo cambio pasa por el mismo pipeline'],
-    p1: ['The desired state of the fabric lives in a source of truth. Configuration is generated, validated against a model of the network and only then applied, with state checks after the deploy.',
-         'El estado deseado de la fabric vive en un source of truth. La configuración se genera, se valida contra un modelo de la red y solo entonces se aplica, con verificación de estado después del deploy.'],
-    f1: ['VRFs, VNIs, VLANs and services requested in a PR.', 'VRFs, VNIs, VLANs y servicios solicitados en un PR.'],
-    f2: ['Inventory, IPAM and topology as data.', 'Inventario, IPAM y topología como datos.'],
-    f3: ['Per-platform templates, one intent.', 'Plantillas por plataforma, una sola intención.'],
-    f4t: ['Validate', 'Validar'], f4: ['Lint, tests and reachability analysis before touching the network.', 'Lint, pruebas y análisis de alcance antes de tocar la red.'],
-    f5: ['Reviewed diff, commit confirmed and rollback.', 'Diff revisado, commit confirmado y rollback.'],
-    f6t: ['Verify', 'Verificar'], f6: ['BGP EVPN, VTEP and endpoint state after the change.', 'Estado de BGP EVPN, VTEPs y endpoints después del cambio.'],
-    v1: ['QFX spine-leaf, EVPN-VXLAN, PyEZ and NETCONF.', 'QFX spine-leaf, EVPN-VXLAN, PyEZ y NETCONF.'],
-    v2: ['Multi-Site and Multi-Pod, L3Out, PBR, contracts and APIC REST.', 'Multi-Site y Multi-Pod, L3Out, PBR, contracts y APIC REST.'],
-    v3: ['Nexus 2K to 9K, VXLAN BGP EVPN, vPC, NX-API.', 'Nexus 2K a 9K, VXLAN BGP EVPN, vPC, NX-API.'],
-    v4: ['eAPI, AVD and ANTA for declarative fabrics.', 'eAPI, AVD y ANTA para fabrics declarativas.'],
-    s0: ['One intent, four syntaxes', 'Una intención, cuatro sintaxis'],
-    s1: ['An L2 segment stretched across the fabric is described once. The pipeline translates it to Junos, NX-OS, EOS and the matching ACI object, and review happens on the diff, not on the CLI.',
-         'Un segmento L2 extendido en la fabric se describe una sola vez. El pipeline lo traduce a Junos, NX-OS, EOS y al objeto ACI correspondiente, y la revisión ocurre en el diff, no en la CLI.'],
-    s2: ['The same model drives the tests: if the VNI does not show up in the EVPN table of every expected leaf, the deploy is marked as failed.',
-         'El mismo modelo alimenta las pruebas: si el VNI no aparece en la tabla EVPN de todos los leafs esperados, el deploy se marca como fallido.'],
-    r0: ['Automation projects', 'Proyectos de automatización'],
-    r1: ['Juniper QFX EVPN-VXLAN fabric', 'Fabric Juniper QFX EVPN-VXLAN'],
-    r2: ['Spine-leaf lab with a BGP underlay and EVPN-VXLAN overlay, automated by a DevOps pipeline aligned with Juniper\u2019s reference architecture: NetBox as source of truth, PyEZ for API-driven configuration and Ansible for deployment.',
-         'Laboratorio spine-leaf con underlay BGP y overlay EVPN-VXLAN, automatizado por un pipeline DevOps alineado con la arquitectura de referencia de Juniper: NetBox como source of truth, PyEZ para configuración vía API y Ansible para el deploy.'],
-    r3: ['Cisco ACI data automation', 'Automatización de datos de Cisco ACI'],
-    r4: ['Fabric data extraction and log analysis through the APIC API, used in daily operations, and Ansible playbooks that validate network configuration before and after changes.', 'Extracción de datos de la fabric y análisis de logs mediante la API del APIC, usada en la operación diaria, y playbooks de Ansible que validan la configuración de red antes y después de los cambios.'],
-    r5: ['NetBox to Nautobot migration', 'Migración de NetBox a Nautobot'],
-    r6: ['Nautobot as source of truth in the cluster, with Postgres on CloudNativePG. Export, idempotent migration and validation, with one namespace per VRF.', 'Nautobot como source of truth en el clúster, con Postgres en CloudNativePG. Exportación, migración idempotente y validación, con un namespace por VRF.'],
-    r7: ['errors in pilot', 'errores en el piloto'], r8: ['See code', 'Ver código'],
-    r9: ['OpenStack for cloud networking', 'OpenStack para cloud networking'],
-    r10: ['OpenStack homelab deployed with Kolla-Ansible, focused on cloud network automation and on how Neutron works with OVS and OVN.', 'Homelab OpenStack desplegado con Kolla-Ansible, enfocado en automatización de redes de nube y en el funcionamiento de Neutron con OVS y OVN.'],
-    x0: ['Certifications', 'Certificaciones'],
-    x5: ['In progress', 'En curso'], x6: ['Cisco · studying', 'Cisco · en estudio'], x7: ['Juniper Automation and DevOps, Associate · studying', 'Juniper Automation and DevOps, Associate · en estudio'],
-    l0: ['The homelab serving this site', 'El homelab que sirve este sitio'],
-    l1: ['This page runs on my bare metal cluster: Talos Linux with three nodes, Cilium, MetalLB, Traefik and Flux. It reaches the internet through a <span class="hl">Cloudflare Tunnel</span>, with no port open on the router, and everything running on it is versioned in Git.',
-         'Esta página corre en mi clúster bare metal: Talos Linux con tres nodos, Cilium, MetalLB, Traefik y Flux. Sale a internet por un <span class="hl">Cloudflare Tunnel</span>, sin ningún puerto abierto en el router, y todo lo que corre en él está versionado en Git.'],
-    l2: ['Talos nodes, 3-member etcd', 'nodos Talos, etcd con 3 miembros'], l3: ['ports open on the router', 'puertos abiertos en el router'],
-    l4: ['Flux, Argo CD and GitHub Actions', 'Flux, Argo CD y GitHub Actions'], l5: ['CNI and NetworkPolicy', 'CNI y NetworkPolicy'],
-    z0: ['Let\u2019s talk network automation', 'Hablemos de automatización de redes'],
-    z1: ['Open to Network Automation, Cloud Networking and NetDevOps opportunities. Based in Fortaleza, Brazil, available for remote work.', 'Abierto a oportunidades en Network Automation, Cloud Networking y NetDevOps. Con base en Fortaleza, Brasil, disponible para trabajo remoto.']
+    n1: ['Automation'],
+    n3: ['Projects'],
+    n4: ['Certifications'],
+    n5: ['Contact'],
+    h1: ['Years running critical data centers. Now the fabric becomes code.'],
+    lead: ['I am a data center network engineer at NTT DATA, providing level 3 support for Cisco ACI Multi-Site and Multi-Pod fabrics at major Brazilian banks. Today I bring that experience to automation: spine-leaf EVPN-VXLAN fabrics on Juniper, Cisco ACI, NX-OS and Arista, with a source of truth, Python, Ansible and GitOps.'],
+    c1: ['See projects'],
+    c2: ['Full resume'],
+    cap: ['From commit to network and back: versioned automation configures the fabric, and telemetry closes the loop.'],
+    k1: ['years in networking, since 2012'],
+    k2: ['access points in the COP30 infrastructure in Belém'],
+    k3: ['Nexus 9K data centers delivered for COP30'],
+    k4: ['and Cisco ACI Advanced (300-630)'],
+    p0: ['Every change goes through the same pipeline'],
+    p1: ['The desired state of the fabric lives in a source of truth. Configuration is generated, validated against a model of the network and only then applied, with state checks after the deploy.'],
+    f1: ['VRFs, VNIs, VLANs and services requested in a PR.'],
+    f2: ['Inventory, IPAM and topology as data.'],
+    f3: ['Per-platform templates, one intent.'],
+    f4t: ['Validate'],
+    f4: ['Lint, tests and reachability analysis before touching the network.'],
+    f5: ['Reviewed diff, commit confirmed and rollback.'],
+    f6t: ['Verify'],
+    f6: ['BGP EVPN, VTEP and endpoint state after the change.'],
+    v1: ['QFX spine-leaf, EVPN-VXLAN, PyEZ and NETCONF.'],
+    v2: ['Multi-Site and Multi-Pod, L3Out, PBR, contracts and APIC REST.'],
+    v3: ['Nexus 2K to 9K, VXLAN BGP EVPN, vPC, NX-API.'],
+    v4: ['eAPI, AVD and ANTA for declarative fabrics.'],
+    s0: ['One intent, four syntaxes'],
+    s1: ['An L2 segment stretched across the fabric is described once. The pipeline translates it to Junos, NX-OS, EOS and the matching ACI object, and review happens on the diff, not on the CLI.'],
+    s2: ['The same model drives the tests: if the VNI does not show up in the EVPN table of every expected leaf, the deploy is marked as failed.'],
+    r0: ['Automation projects'],
+    r1: ['Juniper QFX EVPN-VXLAN fabric'],
+    r2: ['Spine-leaf lab with a BGP underlay and EVPN-VXLAN overlay, automated by a DevOps pipeline aligned with Juniper’s reference architecture: NetBox as source of truth, PyEZ for API-driven configuration and Ansible for deployment.'],
+    r3: ['Cisco ACI data automation'],
+    r4: ['Fabric data extraction and log analysis through the APIC API, used in daily operations, and Ansible playbooks that validate network configuration before and after changes.'],
+    r5: ['NetBox to Nautobot migration'],
+    r6: ['Nautobot as source of truth in the cluster, with Postgres on CloudNativePG. Export, idempotent migration and validation, with one namespace per VRF.'],
+    r7: ['errors in pilot'],
+    r8: ['See code'],
+    r9: ['OpenStack for cloud networking'],
+    r10: ['OpenStack homelab deployed with Kolla-Ansible, focused on cloud network automation and on how Neutron works with OVS and OVN.'],
+    x0: ['Certifications'],
+    x5: ['In progress'],
+    x6: ['Cisco · studying'],
+    x7: ['Juniper Automation and DevOps, Associate · studying'],
+    l0: ['The homelab serving this site'],
+    l1: ['This page runs on my bare metal cluster: Talos Linux with three nodes, Cilium, MetalLB, Traefik and Flux. It reaches the internet through a <span class="hl">Cloudflare Tunnel</span>, with no port open on the router, and everything running on it is versioned in Git.'],
+    l2: ['Talos nodes, 3-member etcd'],
+    l3: ['ports open on the router'],
+    l4: ['Flux, Argo CD and GitHub Actions'],
+    l5: ['CNI and NetworkPolicy'],
+    z0: ['Let’s talk network automation'],
+    z1: ['Open to Network Automation, Cloud Networking and NetDevOps opportunities. Based in Fortaleza, Brazil, available for remote work.']
   };
 
   const stack = [
@@ -429,13 +433,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   document.getElementById('stk').innerHTML = stack.map(([h, xs]) =>
     `<div><h3>${h}</h3><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-  const langs = {pt: 'pt-BR', en: 'en', es: 'es'};
+  const langs = {pt: 'pt-BR', en: 'en'};
   const nodes = [...document.querySelectorAll('[data-i]')];
   nodes.forEach(n => n.dataset.pt = n.innerHTML);
   const setLang = l => {
     if (!langs[l]) l = 'pt';
     document.documentElement.lang = langs[l];
-    nodes.forEach(n => { const t = T[n.dataset.i]; n.innerHTML = l === 'pt' || !t ? n.dataset.pt : t[l === 'en' ? 0 : 1]; });
+    nodes.forEach(n => { const t = T[n.dataset.i]; n.innerHTML = l === 'pt' || !t ? n.dataset.pt : t[0]; });
     for (const k in langs) document.getElementById('lang-' + k).setAttribute('aria-pressed', k === l);
     try { localStorage.setItem('lang', l); } catch (e) {}
   };

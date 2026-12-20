@@ -1,6 +1,6 @@
 # Portfolio website
 
-Personal NetDevOps portfolio (Portuguese, English and Spanish) served from the cluster, with light and dark themes.
+Personal NetDevOps portfolio (Portuguese and English) served from the cluster, with light and dark themes.
 It is a static site delivered by **Flux CD** straight from this repository.
 
 ```text
@@ -41,6 +41,6 @@ before Flux sees it. Once a change is merged, the site updates within about two 
 
 ## Editing
 
-- Content: HTML in `k8s/site/`. English and Spanish strings live in the `T` object at the end of `index.html`.
+- Content: HTML in `k8s/site/`. English strings live in the `T` object at the end of `index.html`.
 - Colors, fonts and spacing: `k8s/site/tokens.css` (semantic tokens for both themes).
 - Career and stack data: the `jobs` and `stack` arrays in `index.html`.
