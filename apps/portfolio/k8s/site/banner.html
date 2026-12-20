@@ -39,7 +39,7 @@ a{color:var(--ds-emph)}
 <body>
 <div class="page">
   <h1>Banner LinkedIn</h1>
-  <p>1584 × 396 px, no mesmo design system do site. A foto do perfil cobre o canto inferior esquerdo e o app do celular corta as laterais, por isso o texto fica no centro e o desenho da fabric à direita, ligada a um terminal Linux com um deploy fictício; a engrenagem da automação fica ao lado do nome.</p>
+  <p>1584 × 396 px, no mesmo design system do site. A foto do perfil cobre o canto inferior esquerdo e o app do celular corta as laterais, por isso o texto fica no centro e o desenho da fabric à direita, ligada a um terminal Linux com um check fictício em Python; a engrenagem da automação fica ao lado do nome.</p>
   <label><input type="checkbox" id="safe"> Mostrar a área da foto do perfil</label>
 
   <div class="frame" id="dark-wrap"><div class="lbl">Versão escura</div><div class="scale"><div class="safe"><span>foto do perfil</span></div>
@@ -84,18 +84,18 @@ a{color:var(--ds-emph)}
       <g transform="translate(1372 140)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-03</text></g>
       <g transform="translate(1488 140)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-04</text></g>
     </g>
-    <!-- terminal Linux com um deploy fictício da fabric -->
+    <!-- terminal Linux com um check fictício da fabric em Python -->
     <g transform="translate(1124 214)">
       <rect width="448" height="166" rx="10" fill="#0a0a0a"/>
       <path d="M10 1H438A9 9 0 0 1 447 10V24H1V10A9 9 0 0 1 10 1Z" fill="#1c1c1c"/>
       <circle cx="16" cy="12.5" r="4.5" fill="#ffe97a"/><circle cx="30" cy="12.5" r="4.5" fill="#6b6658"/><circle cx="44" cy="12.5" r="4.5" fill="#3a3a3a"/>
       <text x="224" y="17" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#8a8677">netdevops@lab: ~/fabric</text>
       <g font-family="JetBrains Mono, monospace" font-size="14.5" fill="#f6f3e6">
-        <text x="16" y="50"><tspan fill="#ffe97a">$</tspan> ansible-playbook deploy-fabric.yml</text>
-        <text x="16" y="74" fill="#aaa69a">PLAY [render · validate · push] *****</text>
-        <text x="16" y="98"><tspan fill="#ffe97a">✓</tspan> spine-01  spine-02<tspan x="230" fill="#aaa69a">changed=2</tspan></text>
-        <text x="16" y="122"><tspan fill="#ffe97a">✓</tspan> leaf-01 … leaf-04<tspan x="230" fill="#aaa69a">changed=4</tspan></text>
-        <text x="16" y="148"><tspan fill="#ffe97a">deploy ok</tspan><tspan fill="#aaa69a"> · 6 devices · failed=0</tspan></text>
+        <text x="16" y="50"><tspan fill="#ffe97a">$</tspan> python3 fabric_check.py --site dc1</text>
+        <text x="16" y="74" fill="#aaa69a">checking bgp-evpn · vxlan · mtu …</text>
+        <text x="16" y="98"><tspan fill="#ffe97a">✓</tspan> spine-01  spine-02<tspan x="230" fill="#aaa69a">bgp=up</tspan></text>
+        <text x="16" y="122"><tspan fill="#ffe97a">✓</tspan> leaf-01 … leaf-04<tspan x="230" fill="#aaa69a">vtep=ok</tspan></text>
+        <text x="16" y="148"><tspan fill="#ffe97a">checks ok</tspan><tspan fill="#aaa69a"> · 6 devices · failed=0</tspan></text>
       </g>
       <rect x="306" y="135" width="9" height="17" fill="#ffe97a"/>
     </g>
