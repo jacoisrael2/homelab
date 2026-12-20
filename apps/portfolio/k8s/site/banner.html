@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner LinkedIn</title>
+<meta name="claude:search" content="LinkedIn profile banner at 1584 by 396 pixels for a NetDevOps engineer, in black and light yellow, with a spine-leaf fabric drawing, title, platform tags and links. Shown in dark and light versions with the area covered by the profile photo marked. A cover image or header graphic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<script src="theme.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ds-bg);color:var(--ds-fg);font:16px/1.5 var(--ds-font-body)}
+.page{padding:32px max(5vw,16px);max-width:1680px;margin:0 auto}
+h1{font:700 clamp(30px,3.6vw,44px)/1.05 var(--ds-font-display);margin:0 0 10px}
+.page p{color:var(--ds-mute);max-width:70ch}
+.frame{width:100%;overflow-x:auto;margin:22px 0 8px}
+.scale{width:100%;aspect-ratio:1584/396;position:relative}
+.scale svg{width:100%;height:100%;display:block;border:1px solid var(--ds-line)}
+.lbl{font-size:14px;color:var(--ds-mute)}
+.safe{position:absolute;left:11%;top:52%;width:20.5%;aspect-ratio:1;border:2px dashed #e03131;border-radius:50%;pointer-events:none}
+.safe span{position:absolute;bottom:-26px;left:0;white-space:nowrap;font-size:13px;color:#e03131}
+.show-safe .safe{display:block}.safe{display:none}
+label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input{width:20px;height:20px}
+a{color:var(--ds-emph)}
+/* modo export: só o banner, sem margem */
+:root.export body{background:none}
+:root.export .page>*:not(.only){display:none}
+:root.export .page{padding:0;max-width:none}
+:root.export .only{margin:0}
+:root.export .only .lbl,:root.export .safe{display:none}
+:root.export .scale svg{border:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Banner LinkedIn</h1>
+  <p>1584 × 396 px, no mesmo design system do site. A foto do perfil cobre o canto inferior esquerdo e o app do celular corta as laterais, por isso o texto fica no centro e o desenho da fabric à direita.</p>
+  <label><input type="checkbox" id="safe"> Mostrar a área da foto do perfil</label>
+
+  <div class="frame" id="dark-wrap"><div class="lbl">Versão escura</div><div class="scale"><div class="safe"><span>foto do perfil</span></div>
+  <svg id="b-dark" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banner escuro">
+    <defs>
+      <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#2b2b2b"/></pattern>
+      <linearGradient id="dev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    </defs>
+    <rect width="1584" height="396" fill="#0a0a0a"/>
+    <rect x="0" y="0" width="470" height="396" fill="url(#dots)"/>
+    <g transform="translate(40 0)">
+    <g font-family="Space Grotesk, sans-serif">
+      <g transform="translate(500 40) scale(0.44)"><path d="M31.439999999999998 72.64 4.56 59.980000000000004V52.480000000000004L31.439999999999998 39.82V46.72L14.04 54.760000000000005Q12.84 55.3 11.67 55.69Q10.5 56.08 9.84 56.2Q10.5 56.32 11.7 56.68Q12.9 57.04 14.04 57.58L31.439999999999998 65.62ZM101.832 82.6 122.832 26.200000000000003H130.632L109.632 82.6ZM138.792 72.64V65.74L156.192 57.7Q157.392 57.16 158.562 56.8Q159.732 56.44 160.392 56.260000000000005Q159.732 56.14 158.53199999999998 55.78Q157.332 55.42 156.192 54.94L138.792 46.84V39.82L165.672 52.480000000000004V59.980000000000004Z" fill="#ffe97a"/><path d="M44.884 78.0V26.200000000000003H54.652V78.0ZM64.42 78.0V26.200000000000003H85.732Q90.616 26.200000000000003 94.35300000000001 28.161Q98.09 30.122 100.199 33.674Q102.30799999999999 37.226 102.30799999999999 42.11V43.146Q102.30799999999999 47.956 100.125 51.545Q97.94200000000001 55.134 94.20500000000001 57.095Q90.468 59.056 85.732 59.056H74.188V78.0ZM74.188 50.176H84.77Q88.248 50.176 90.394 48.252Q92.53999999999999 46.328 92.53999999999999 42.998000000000005V42.258Q92.53999999999999 38.928000000000004 90.394 37.004000000000005Q88.248 35.080000000000005 84.77 35.080000000000005H74.188Z" fill="#f6f3e6"/><rect x="42.0" y="88" width="60.2" height="8" rx="2" fill="#ffe97a"/></g><text x="592" y="76" font-family="Inter, sans-serif" font-size="21" font-weight="500" fill="#aaa69a">Israel Pinheiro · Network as Code</text>
+      <text x="500" y="152" font-size="56" font-weight="700" fill="#f6f3e6" letter-spacing="-1">NetDevOps Engineer</text>
+      <text x="500" y="198" font-family="Inter, sans-serif" font-size="22" fill="#f6f3e6" opacity=".88"><tspan x="500">I automate data center networks to cut change time,</tspan><tspan x="500" dy="29">human error and operating cost.</tspan></text>
+    </g>
+    <g font-family="Inter, sans-serif" font-size="19" font-weight="600">
+      <rect x="500" y="250" width="104" height="38" rx="19" fill="#fff3b0"/><text x="552" y="275" text-anchor="middle" fill="#0a0a0a">Juniper</text>
+      <rect x="614" y="250" width="126" height="38" rx="19" fill="none" stroke="#3a3a3a" stroke-width="1.5"/><text x="677" y="275" text-anchor="middle" fill="#f6f3e6">Cisco ACI</text>
+      <rect x="750" y="250" width="102" height="38" rx="19" fill="none" stroke="#3a3a3a" stroke-width="1.5"/><text x="801" y="275" text-anchor="middle" fill="#f6f3e6">NX-OS</text>
+      <rect x="862" y="250" width="96" height="38" rx="19" fill="none" stroke="#3a3a3a" stroke-width="1.5"/><text x="910" y="275" text-anchor="middle" fill="#f6f3e6">Arista</text>
+    </g>
+    <g font-family="JetBrains Mono, monospace" font-size="19" fill="#aaa69a">
+      <path transform="translate(0 16)" d="M512 310a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 512 310z" fill="#f6f3e6"/>
+      <text x="534" y="345">@jacoisrael2</text>
+      <circle cx="712" cy="338" r="4" fill="#ffe97a"/>
+      <text x="730" y="345">jaconetops.net</text>
+    </g>
+    </g>
+
+    <rect x="1110" y="0" width="474" height="396" fill="#fff3b0"/>
+    <g stroke="#0a0a0a" stroke-width="2" opacity=".85">
+      <path d="M1270 94L1166 236M1270 94L1290 236M1270 94L1414 236M1270 94L1530 236M1430 94L1166 236M1430 94L1290 236M1430 94L1414 236M1430 94L1530 236"/>
+    </g>
+    <g stroke="#0a0a0a" stroke-width="2" opacity=".85">
+      <path d="M1166 268L1320 334M1290 268L1335 318M1414 268L1359 318M1530 268L1374 334"/>
+    </g>
+    <g transform="translate(1347 345)" fill="#0a0a0a">
+      <rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(0)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(45)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(90)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(135)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(180)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(225)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(270)"/><rect x="-7" y="-40" width="14" height="14" rx="2.5" transform="rotate(315)"/>
+      <circle r="30"/>
+      <circle r="12" fill="#fff3b0"/>
+    </g>
+    <g font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#fff">
+      <g transform="translate(1218 58)"><rect width="104" height="38" rx="7" fill="url(#dev)"/><text x="10" y="24">spine-01</text></g>
+      <g transform="translate(1378 58)"><rect width="104" height="38" rx="7" fill="url(#dev)"/><text x="10" y="24">spine-02</text></g>
+      <g transform="translate(1124 230)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-01</text></g>
+      <g transform="translate(1248 230)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-02</text></g>
+      <g transform="translate(1372 230)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-03</text></g>
+      <g transform="translate(1488 230)"><rect width="84" height="38" rx="7" fill="url(#dev)"/><text x="9" y="24">leaf-04</text></g>
+    </g>
+  </svg></div></div>
+
+  <div class="frame" id="light-wrap"><div class="lbl">Versão clara</div><div class="scale"><div class="safe"><span>foto do perfil</span></div>
+  <svg id="b-light" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Banner claro"></svg></div></div>
+
+  <p>Para trocar o banner: baixe o PNG da versão que preferir (<a href="banner-dark.png">escuro</a> ou <a href="banner-light.png">claro</a>) e envie em LinkedIn, no lápis sobre a capa do perfil.</p>
+</div>
+<script>
+{
+  // A versão clara é a escura com as cores trocadas; o campo amarelo e a fabric não mudam.
+  const dark = document.getElementById('b-dark'), light = document.getElementById('b-light');
+  const map = {'#0a0a0a': '#fffdf5', '#f6f3e6': '#0a0a0a', '#aaa69a': '#5c584c', '#2b2b2b': '#e6dfc2', '#3a3a3a': '#cfc6a0', '#ffe97a': '#6b5900'};
+  let html = dark.innerHTML.replace(/id="(dots|dev)"/g, 'id="$1L"').replace(/url\(#(dots|dev)\)/g, 'url(#$1L)');
+  const cut = html.indexOf('<rect x="1110"');
+  html = html.slice(0, cut).replace(/#[0-9a-f]{6}/gi, c => map[c.toLowerCase()] || c) + html.slice(cut);
+  light.innerHTML = html;
+  // o chip amarelo continua com texto preto
+  light.querySelector('rect[fill="#fff3b0"] + text').setAttribute('fill', '#0a0a0a');
+
+  const box = document.getElementById('safe');
+  box.addEventListener('change', () => document.body.classList.toggle('show-safe', box.checked));
+
+  // ?export: banner.html#export-dark ou #export-light mostra só aquele banner, para gerar o PNG
+  const m = location.hash.match(/^#export-(dark|light)$/);
+  if (m) { document.documentElement.classList.add('export'); document.getElementById(m[1] + '-wrap').classList.add('only'); }
+}
+</script>
+</body>
+</html>

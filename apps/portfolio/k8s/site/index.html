@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Israel Pinheiro · NetDevOps</title>
+<meta name="claude:search" content="Personal website of a NetDevOps engineer with a data center networking background in Cisco ACI, Nexus and EVPN-VXLAN, automating spine-leaf fabrics on Juniper, Cisco and Arista. It shows a fabric diagram, the automation pipeline, projects, certifications and the homelab, in Portuguese, English or Spanish. Looks like a black or warm-white portfolio with light yellow colour fields, with a light and dark theme switch and a design system section.">
+<meta name="description" content="Israel Pinheiro · NetDevOps Engineer. Data center networking (Cisco ACI, Nexus, EVPN-VXLAN) e automação de fabrics spine-leaf em Juniper, Cisco e Arista.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<script src="theme.js"></script>
+<style>
+:root{--bg:var(--ds-bg);--ink:var(--ds-fg);--mute:var(--ds-mute);--line:var(--ds-line);--yel:var(--ds-field);--on:var(--ds-on-field);--acc:var(--ds-accent);--onacc:var(--ds-on-accent);--emph:var(--ds-emph);--panel:var(--ds-surface)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--ds-size-body)/1.6 var(--ds-font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--ds-font-display);line-height:1.05;margin:0}
+h1{font-size:var(--ds-size-display);letter-spacing:-.02em}
+h2{font-size:var(--ds-size-h2);letter-spacing:-.01em;margin-bottom:18px}
+h3{font-size:var(--ds-size-h3);margin-bottom:6px}
+p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}
+code,pre{font-family:var(--ds-font-mono);font-size:var(--ds-size-code)}
+pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute)}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px;padding-inline:max(5vw,16px)}
+nav b{font-family:var(--ds-font-display);font-size:18px;margin-right:auto;white-space:nowrap}
+nav b{display:flex;align-items:center;gap:10px}
+.logo{height:30px;width:auto;color:var(--ink);--logo-sign:var(--ds-logo-sign);--logo-line:var(--ds-logo-line);flex:none}
+nav .links{display:flex;gap:18px}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{font:600 13px var(--ds-font-body);border:0;background:none;color:var(--mute);padding:0 12px;height:38px;min-width:44px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.theme{flex:none;width:44px;height:40px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+.theme .sun,[data-theme=light] .theme .moon{display:none}[data-theme=light] .theme .sun{display:block}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .theme .moon{display:none}:root:not([data-theme]) .theme .sun{display:block}}
+button:focus-visible,a:focus-visible{outline:var(--ds-focus);outline-offset:2px}
+@media(max-width:1000px){nav .links{display:none}}
+@media(max-width:420px){nav b span{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:min(88vh,780px)}
+.hero .txt{padding:clamp(40px,6vw,90px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.role{font:500 17px var(--ds-font-body);color:var(--emph)}
+.lead{font-size:clamp(17px,1.5vw,19px);max-width:54ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:var(--ds-radius-m);text-decoration:none;font-weight:600;border:1.5px solid var(--ink)}
+.btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.fab{background:var(--yel);color:var(--on);display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,48px);margin:0}
+.fab svg{width:100%;height:auto;display:block}
+.fab .cap{font-size:14px;margin-top:10px;opacity:.75}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.fab{order:-1}}
+
+.kpi{border-block:1px solid var(--line)}
+.kpi .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi div{padding:26px 22px;border-left:1px solid var(--line)}
+.kpi div:first-child{border-left:0}
+.kpi b{display:block;font:700 clamp(32px,3.4vw,44px)/1 var(--ds-font-display);color:var(--emph);margin-bottom:8px}
+.kpi span{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.kpi .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi div:nth-child(3){border-left:0}.kpi div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.vend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:26px}
+.vend div{background:var(--panel);padding:22px}
+.vend p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:820px){.vend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.vend{grid-template-columns:1fr}}
+
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:28px}
+.flow div{background:var(--panel);padding:22px 18px 24px}
+.flow div:nth-child(4){background:var(--yel);color:var(--on)}
+.flow b{display:block;font-family:var(--ds-font-display);font-size:19px;margin-bottom:6px}
+.flow small{display:block;font-size:14px;line-height:1.45;opacity:.85}
+.flow em{display:block;font-style:normal;font-family:var(--ds-font-mono);font-size:13px;margin-top:10px;opacity:.7}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(36px,5vw,64px)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.code{background:var(--panel);border:1px solid var(--line);border-radius:var(--ds-radius-l);overflow:hidden}
+.code header{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.code header button{font:600 13px var(--ds-font-body);background:var(--ds-surface-2);color:var(--ink);border:0;border-radius:6px;height:36px;padding:0 14px;cursor:pointer}
+.code pre{margin:0;padding:16px 18px;line-height:1.55}
+.code .k{color:var(--emph)}.code .c{color:#7d7d7d}
+
+.tl{margin-top:26px;display:grid;gap:2px}
+.tl .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:center;background:var(--bg);padding:16px 20px 30px}
+.tl h3{font-size:18px;margin:0}
+.tl .co{font-size:14px;color:var(--mute)}
+.tl .bar{position:relative;height:26px}
+.tl .bar i{position:absolute;top:0;bottom:0;background:var(--ds-surface-2);border:1px solid var(--line);border-radius:4px}
+.tl .r.now .bar i{background:var(--acc);border-color:var(--acc)}
+.tl .bar span{position:absolute;top:30px;font-size:13px;color:var(--mute);white-space:nowrap}
+.tl .bar span.end{transform:translateX(-100%)}
+@media(max-width:700px){.tl .r{grid-template-columns:1fr;gap:8px}}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,52px)}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:8px}
+@media(max-width:900px){.job{grid-template-columns:1fr}}
+
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:24px}
+.proj article{border-top:2px solid var(--acc);padding-top:18px}
+.proj .meta{font-size:14px;color:var(--mute);margin-bottom:10px}
+.proj .nums{display:flex;flex-wrap:wrap;gap:22px;margin:14px 0}
+.proj .nums b{display:block;font:700 30px/1 var(--ds-font-display);color:var(--emph)}
+.proj .nums span{font-size:13px;color:var(--mute)}
+.proj a{font-weight:600;color:var(--emph)}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:2px;margin-top:24px}
+.certs div{background:var(--bg);padding:20px 22px}
+.certs div.top{background:var(--yel);color:var(--on)}
+.certs b{display:block;font-family:var(--ds-font-display);font-size:18px;line-height:1.2;margin-bottom:6px}
+.certs span{font-size:14px;opacity:.75}
+
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:24px}
+.stk div{background:var(--bg);padding:22px}
+.stk h3{font-size:17px;margin-bottom:10px}
+.stk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.stk li{font-size:14px;border:1px solid var(--line);background:var(--panel);border-radius:var(--ds-radius-s);padding:3px 9px}
+
+.lab{background:var(--yel);color:var(--on)}
+.lab .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;margin-top:26px}
+.lab .grid b{display:block;font:700 clamp(30px,3vw,40px)/1 var(--ds-font-display)}
+.lab .grid span{font-size:15px;opacity:.75}
+.lab .hl{background:var(--on);color:var(--yel);padding:0 5px;border-radius:4px}
+
+.ds{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
+@media(max-width:900px){.ds{grid-template-columns:1fr}}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:var(--ds-radius-m);overflow:hidden;background:var(--bg)}
+.sw i{display:block;height:64px}
+.sw b{display:block;padding:8px 10px 0;font-size:14px}
+.sw code{display:block;padding:0 10px 10px;font-size:13px;color:var(--mute)}
+.dsp{background:var(--bg);border:1px solid var(--line);border-radius:var(--ds-radius-l);padding:22px;display:grid;gap:18px}
+.dsp .t1{font:700 34px/1.05 var(--ds-font-display)}
+.dsp .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dsp .tag{border:1px solid var(--line);border-radius:var(--ds-radius-pill);padding:5px 12px;font-size:14px}
+.dsp .tag.on{background:var(--yel);color:var(--on);border-color:var(--yel)}
+.dsp .n b{font:700 32px/1 var(--ds-font-display);color:var(--emph);margin-right:8px}
+.dsp .n span{color:var(--mute);font-size:14px}
+.contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.anim{width:min(300px,72%);height:auto;display:block;--a:var(--ds-logo-sign);--ln:#0a0a0a;--bgc:var(--bg)}
+.an-gear{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}
+.an-link{animation:flow .8s linear infinite}
+.an-led{animation:blink 1.2s steps(2,start) infinite}
+.an-ct,.an-sw,.an-link{animation-fill-mode:both}
+.an-ct{animation:pop .5s ease-out both}.an-sw{animation:pop .5s .35s ease-out both}
+.an-link{animation:draw .4s .2s ease-out both,flow .8s .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@keyframes draw{from{opacity:0}}
+@keyframes blink{to{opacity:.15}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.an-gear,.an-link,.an-led,.an-ct,.an-sw{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pkt{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <b><a href="#" aria-label="Início" style="display:flex"><svg class="logo" viewBox="0 0 172 100" role="img" aria-label="&lt;IP/&gt;"><path d="M31.439999999999998 72.64 4.56 59.980000000000004V52.480000000000004L31.439999999999998 39.82V46.72L14.04 54.760000000000005Q12.84 55.3 11.67 55.69Q10.5 56.08 9.84 56.2Q10.5 56.32 11.7 56.68Q12.9 57.04 14.04 57.58L31.439999999999998 65.62ZM101.832 82.6 122.832 26.200000000000003H130.632L109.632 82.6ZM138.792 72.64V65.74L156.192 57.7Q157.392 57.16 158.562 56.8Q159.732 56.44 160.392 56.260000000000005Q159.732 56.14 158.53199999999998 55.78Q157.332 55.42 156.192 54.94L138.792 46.84V39.82L165.672 52.480000000000004V59.980000000000004Z" fill="var(--logo-sign)"/><path d="M44.884 78.0V26.200000000000003H54.652V78.0ZM64.42 78.0V26.200000000000003H85.732Q90.616 26.200000000000003 94.35300000000001 28.161Q98.09 30.122 100.199 33.674Q102.30799999999999 37.226 102.30799999999999 42.11V43.146Q102.30799999999999 47.956 100.125 51.545Q97.94200000000001 55.134 94.20500000000001 57.095Q90.468 59.056 85.732 59.056H74.188V78.0ZM74.188 50.176H84.77Q88.248 50.176 90.394 48.252Q92.53999999999999 46.328 92.53999999999999 42.998000000000005V42.258Q92.53999999999999 38.928000000000004 90.394 37.004000000000005Q88.248 35.080000000000005 84.77 35.080000000000005H74.188Z" fill="currentColor"/><rect x="42.0" y="88" width="60.2" height="8" rx="2" fill="var(--logo-line)"/></svg></a><span>Israel Pinheiro</span></b>
+    <div class="links">
+      <a href="#pipeline" data-i="n1">Automação</a>
+      <a href="cv.html">CV</a>
+      <a href="#projetos" data-i="n3">Projetos</a>
+      <a href="#certificacoes" data-i="n4">Certificações</a>
+      <a href="#lab">Homelab</a>
+      <a href="#design">Design system</a>
+      <a href="#contato" data-i="n5">Contato</a>
+    </div>
+    <button class="theme" type="button" aria-label="Tema claro · Light theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <div class="lang" role="group" aria-label="Idioma · Language">
+      <button id="lang-pt" type="button" aria-pressed="true">PT</button>
+      <button id="lang-en" type="button" aria-pressed="false">EN</button>
+      <button id="lang-es" type="button" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="txt">
+    <svg class="anim" viewBox="0 0 240 100" role="img" aria-label="Container com engrenagem girando, ligado a um switch"><g class="an-ct"><rect x="4" y="14" width="92" height="78" rx="8" fill="none" stroke="var(--a)" stroke-width="3"/><path d="M4 22a8 8 0 0 1 8-8h76a8 8 0 0 1 8 8v6H4z" fill="var(--a)"/><circle cx="14" cy="21" r="2" fill="var(--bgc)"/><circle cx="21" cy="21" r="2" fill="var(--bgc)"/><circle cx="28" cy="21" r="2" fill="var(--bgc)"/></g>
+<g class="an-gear"><path d="M66.2 53.7 L66.7 56.0 L72.9 56.7 L72.9 61.3 L66.7 62.0 L66.2 64.3 L65.3 66.4 L69.9 70.6 L67.2 74.3 L61.8 71.2 L60.0 72.8 L58.0 74.0 L59.3 80.1 L54.9 81.5 L52.3 75.8 L50.0 76.0 L47.7 75.8 L45.1 81.5 L40.7 80.1 L42.0 74.0 L40.0 72.8 L38.2 71.2 L32.8 74.3 L30.1 70.6 L34.7 66.4 L33.8 64.3 L33.3 62.0 L27.1 61.3 L27.1 56.7 L33.3 56.0 L33.8 53.7 L34.7 51.6 L30.1 47.4 L32.8 43.7 L38.2 46.8 L40.0 45.2 L42.0 44.0 L40.7 37.9 L45.1 36.5 L47.7 42.2 L50.0 42.0 L52.3 42.2 L54.9 36.5 L59.3 37.9 L58.0 44.0 L60.0 45.2 L61.8 46.8 L67.2 43.7 L69.9 47.4 L65.3 51.6Z M50 52a7 7 0 1 0 0.01 0z" fill="var(--a)" fill-rule="evenodd"/></g>
+<path class="an-link" d="M97 59H150" stroke="var(--a)" stroke-width="3" stroke-dasharray="6 5" fill="none"/>
+<g class="an-sw"><rect x="150" y="41" width="86" height="36" rx="5" fill="#fff3b0" stroke="var(--ln)" stroke-width="2"/><rect x="159" y="53" width="10" height="10" rx="1.5" fill="#0a0a0a"/><rect x="173" y="53" width="10" height="10" rx="1.5" fill="#0a0a0a"/><rect x="187" y="53" width="10" height="10" rx="1.5" fill="#0a0a0a"/><rect x="201" y="53" width="10" height="10" rx="1.5" fill="#0a0a0a"/><circle class="an-led" cx="224" cy="52" r="3.5" fill="#2f9e44"/></g></svg>
+    <div class="role">NetDevOps Engineer · Network as Code</div>
+    <h1 data-i="h1">Anos operando data centers críticos. Agora, a fabric vira código.</h1>
+    <p class="lead" data-i="lead">Sou engenheiro de redes de data center na NTT DATA, com suporte nível 3 a fabrics Cisco ACI Multi-Site e Multi-Pod de grandes bancos brasileiros. Hoje levo essa experiência para a automação: fabrics spine-leaf EVPN-VXLAN em Juniper, Cisco ACI, NX-OS e Arista, com source of truth, Python, Ansible e GitOps.</p>
+    <div class="cta">
+      <a class="btn pri" href="cv.html" data-i="c2">Ver CV completo</a>
+      <a class="btn" href="#projetos" data-i="c1">Ver projetos</a>
+      <a class="btn" href="https://www.linkedin.com/in/israel-pinheiro-37243423/" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/jacoisrael2" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <figure class="fab" id="fabric">
+    <svg id="fab" viewBox="0 0 640 470" role="img" aria-labelledby="fabt">
+      <title id="fabt">Ciclo NetDevOps: um container de automação com Python, Ansible, Terraform, Docker, Kubernetes e CI/CD configura a fabric spine-leaf, que envia telemetria para Grafana, Zabbix e Loki, que realimenta a automação.</title>
+      <defs><linearGradient id="dev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#050505"/></linearGradient>
+      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0a0a0a"/></marker></defs>
+      <rect x="20" y="40" width="300" height="250" rx="14" fill="#fff9db" stroke="#0a0a0a" stroke-width="3"/>
+      <path d="M20 54a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v14H20z" fill="#0a0a0a"/>
+      <circle cx="36" cy="54" r="3.5" fill="#fff3b0"/><circle cx="48" cy="54" r="3.5" fill="#fff3b0"/><circle cx="60" cy="54" r="3.5" fill="#fff3b0"/>
+      <text x="76" y="58.5" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">netdevops-pipeline</text>
+      <g class="an-gear"><path d="M208.6 157.6 L209.6 162.2 L219.8 163.8 L219.8 172.2 L209.6 173.8 L208.6 178.4 L207.2 182.7 L215.2 189.3 L211.1 196.5 L201.3 192.8 L198.3 196.3 L194.8 199.3 L198.5 209.1 L191.3 213.2 L184.7 205.2 L180.4 206.6 L175.8 207.6 L174.2 217.8 L165.8 217.8 L164.2 207.6 L159.6 206.6 L155.3 205.2 L148.7 213.2 L141.5 209.1 L145.2 199.3 L141.7 196.3 L138.7 192.8 L128.9 196.5 L124.8 189.3 L132.8 182.7 L131.4 178.4 L130.4 173.8 L120.2 172.2 L120.2 163.8 L130.4 162.2 L131.4 157.6 L132.8 153.3 L124.8 146.7 L128.9 139.5 L138.7 143.2 L141.7 139.7 L145.2 136.7 L141.5 126.9 L148.7 122.8 L155.3 130.8 L159.6 129.4 L164.2 128.4 L165.8 118.2 L174.2 118.2 L175.8 128.4 L180.4 129.4 L184.7 130.8 L191.3 122.8 L198.5 126.9 L194.8 136.7 L198.3 139.7 L201.3 143.2 L211.1 139.5 L215.2 146.7 L207.2 153.3Z M170 152a16 16 0 1 0 .01 0z" fill="#0a0a0a" fill-rule="evenodd"/></g>
+      <g transform="translate(34 86)"><rect width="78" height="28" rx="6" fill="#0a0a0a"/><text x="39.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">Python</text></g><g transform="translate(34 154)"><rect width="78" height="28" rx="6" fill="#0a0a0a"/><text x="39.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">Ansible</text></g><g transform="translate(34 222)"><rect width="78" height="28" rx="6" fill="#0a0a0a"/><text x="39.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">Terraform</text></g>
+      <g transform="translate(224 86)"><rect width="88" height="28" rx="6" fill="#0a0a0a"/><text x="44.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">Docker</text></g><g transform="translate(224 154)"><rect width="88" height="28" rx="6" fill="#0a0a0a"/><text x="44.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">Kubernetes</text></g><g transform="translate(224 222)"><rect width="88" height="28" rx="6" fill="#0a0a0a"/><text x="44.0" y="18.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#fff3b0">CI/CD</text></g>
+      <text x="170" y="275" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0a0a0a">git push → test → deploy</text>
+      <path class="an-link" d="M320 195H345" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+      <g stroke="#0a0a0a" stroke-width="2" opacity=".85"><path d="M430 85L380 180M430 85L450 180M430 85L520 180M430 85L590 180M545 85L380 180M545 85L450 180M545 85L520 180M545 85L590 180"/></g>
+      <g transform="translate(388.0 55)"><rect x="2" y="3" width="84" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="84" height="30" rx="6" fill="url(#dev)"/><text x="42.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">spine-01</text></g><g transform="translate(503.0 55)"><rect x="2" y="3" width="84" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="84" height="30" rx="6" fill="url(#dev)"/><text x="42.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">spine-02</text></g>
+      <g transform="translate(349.0 180)"><rect x="2" y="3" width="62" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="62" height="30" rx="6" fill="url(#dev)"/><text x="31.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">leaf-01</text></g><g transform="translate(419.0 180)"><rect x="2" y="3" width="62" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="62" height="30" rx="6" fill="url(#dev)"/><text x="31.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">leaf-02</text></g><g transform="translate(489.0 180)"><rect x="2" y="3" width="62" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="62" height="30" rx="6" fill="url(#dev)"/><text x="31.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">leaf-03</text></g><g transform="translate(559.0 180)"><rect x="2" y="3" width="62" height="30" rx="6" fill="#0a0a0a" opacity=".18"/><rect width="62" height="30" rx="6" fill="url(#dev)"/><text x="31.0" y="19.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="#fff">leaf-04</text></g>
+      <path class="an-link" d="M485 212V286" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+      <rect x="350" y="292" width="270" height="140" rx="12" fill="#0a0a0a"/>
+      <text x="368" y="320" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" fill="#fff3b0">Observability</text>
+      <text x="368" y="340" font-family="JetBrains Mono, monospace" font-size="12" fill="#f6f3e6">Grafana · Zabbix · Loki</text>
+      <polyline points="370,395 382,376 393,382 404,384 416,381 428,402 439,418 450,407 462,402 474,403 485,382 496,370 508,385 520,393 531,394 542,413 554,419 566,400 577,392 588,391 600,375" fill="none" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle class="an-led" cx="600" cy="314" r="4.5" fill="#2f9e44"/>
+      <path class="an-link" d="M350 362H170V296" fill="none" stroke="#0a0a0a" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+      <text x="186" y="352" font-family="JetBrains Mono, monospace" font-size="12" fill="#0a0a0a">feedback</text>
+      <text x="456" y="250" font-family="JetBrains Mono, monospace" font-size="12" fill="#0a0a0a" text-anchor="end">telemetry</text>
+    </svg>
+    <figcaption class="cap" data-i="cap">Do commit à rede e de volta: automação versionada configura a fabric, e a telemetria fecha o ciclo.</figcaption>
+  </figure>
+</header>
+
+<section class="kpi" aria-label="Números">
+  <div class="wrap">
+    <div><b>14</b><span data-i="k1">anos em redes, desde 2012</span></div>
+    <div><b>1.500+</b><span data-i="k2">access points na infraestrutura da COP30, em Belém</span></div>
+    <div><b>2</b><span data-i="k3">data centers Nexus 9K entregues para a COP30</span></div>
+    <div><b>CCNP DC</b><span data-i="k4">e Cisco ACI Advanced (300-630)</span></div>
+  </div>
+</section>
+
+<section class="band" id="pipeline">
+  <div class="wrap">
+    <h2 data-i="p0">Toda mudança passa pelo mesmo pipeline</h2>
+    <p data-i="p1">O estado desejado da fabric mora num source of truth. A configuração é gerada, validada contra um modelo da rede e só então aplicada, com verificação de estado depois do deploy.</p>
+    <div class="flow">
+      <div><b>Intent</b><small data-i="f1">VRFs, VNIs, VLANs e serviços pedidos em PR.</small><em>git · YAML</em></div>
+      <div><b>Source of truth</b><small data-i="f2">Inventário, IPAM e topologia como dado.</small><em>NetBox · Nautobot</em></div>
+      <div><b>Render</b><small data-i="f3">Templates por plataforma, a mesma intenção.</small><em>Jinja2 · AVD</em></div>
+      <div><b data-i="f4t">Validar</b><small data-i="f4">Lint, testes e análise de alcance antes de tocar na rede.</small><em>Batfish · pytest · CI</em></div>
+      <div><b>Deploy</b><small data-i="f5">Diff revisado, commit confirmado e rollback.</small><em>Ansible · PyEZ · APIC REST</em></div>
+      <div><b data-i="f6t">Verificar</b><small data-i="f6">Estado de BGP EVPN, VTEPs e endpoints depois da mudança.</small><em>pyATS · ANTA · gNMI</em></div>
+    </div>
+
+    <div class="vend">
+      <div><h3>Juniper</h3><p data-i="v1">QFX spine-leaf, EVPN-VXLAN, PyEZ e NETCONF.</p></div>
+      <div><h3>Cisco ACI</h3><p data-i="v2">Multi-Site e Multi-Pod, L3Out, PBR, contracts e APIC REST.</p></div>
+      <div><h3>Cisco NX-OS</h3><p data-i="v3">Nexus 2K a 9K, VXLAN BGP EVPN, vPC, NX-API.</p></div>
+      <div><h3>Arista EOS</h3><p data-i="v4">eAPI, AVD e ANTA para fabrics declarativas.</p></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3 style="font-size:26px;margin-bottom:14px" data-i="s0">Uma intenção, quatro sintaxes</h3>
+        <p data-i="s1">Um segmento L2 estendido na fabric é descrito uma vez. O pipeline traduz para Junos, NX-OS, EOS e para o objeto ACI correspondente, e a revisão acontece no diff, não no CLI.</p>
+        <p data-i="s2">O mesmo modelo alimenta os testes: se o VNI não aparece na tabela EVPN de todos os leafs esperados, o deploy é marcado como falho.</p>
+      </div>
+      <div class="code">
+        <header><span>intent/segments/app-web.yml</span><button id="copy" type="button">Copy</button></header>
+<pre id="snip"><span class="c"># exemplo ilustrativo · illustrative example</span>
+<span class="k">segment</span>: app-web
+<span class="k">tenant</span>: prod
+<span class="k">vrf</span>: PROD
+<span class="k">vlan</span>: 110
+<span class="k">l2vni</span>: 10110
+<span class="k">l3vni</span>: 50001
+<span class="k">gateway</span>: 10.110.0.1/24   <span class="c"># anycast</span>
+<span class="k">leafs</span>: [leaf-01, leaf-02, leaf-03, leaf-04]
+<span class="k">checks</span>:
+  - evpn_type2_present
+  - vtep_peers_up
+  - anycast_gw_consistent</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="wrap">
+    <h2 data-i="r0">Projetos de automação</h2>
+    <div class="proj">
+      <article>
+        <h3 data-i="r1">Fabric Juniper QFX EVPN-VXLAN</h3>
+        <div class="meta">NetBox · Python · PyEZ · Ansible · CI</div>
+        <p data-i="r2">Laboratório spine-leaf com underlay BGP e overlay EVPN-VXLAN, automatizado por um pipeline DevOps alinhado à arquitetura de referência da Juniper: NetBox como source of truth, PyEZ para configuração via API e Ansible para o deploy.</p>
+      </article>
+      <article>
+        <h3 data-i="r3">Automação de dados do Cisco ACI</h3>
+        <div class="meta">Python · APIC REST API · Ansible</div>
+        <p data-i="r4">Extração de dados da fabric e análise de logs pela API do APIC, usada na operação diária, e playbooks Ansible que validam a configuração da rede antes e depois de mudanças.</p>
+      </article>
+      <article>
+        <h3 data-i="r5">Migração NetBox para Nautobot</h3>
+        <div class="meta">Python · pynautobot · GraphQL · Kubernetes</div>
+        <p data-i="r6">Nautobot como source of truth no cluster, com Postgres no CloudNativePG. Exportação, migração idempotente e validação, com um namespace por VRF.</p>
+        <div class="nums">
+          <div><b>22</b><span>devices</span></div>
+          <div><b>2.556</b><span>interfaces</span></div>
+          <div><b>3</b><span>VRFs</span></div>
+          <div><b>0</b><span data-i="r7">erros no piloto</span></div>
+        </div>
+        <a href="https://github.com/jacoisrael2/homelab/tree/main/apps/nautobot" rel="noopener" data-i="r8">Ver código</a>
+      </article>
+      <article>
+        <h3 data-i="r9">OpenStack para cloud networking</h3>
+        <div class="meta">OpenStack · Neutron · OVS · OVN · Kolla-Ansible</div>
+        <p data-i="r10">Homelab OpenStack implantado com Kolla-Ansible, focado em automação de rede de nuvem e no funcionamento do Neutron com OVS e OVN.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="certificacoes" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 data-i="x0">Certificações</h2>
+    <div class="certs">
+      <div class="top"><b>CCNP Data Center</b><span>Cisco</span></div>
+      <div class="top"><b>CCNP Enterprise</b><span>Cisco</span></div>
+      <div class="top"><b>Implementing Cisco ACI Advanced (300-630)</b><span>Cisco</span></div>
+    </div>
+    <h3 style="margin-top:28px;font-size:22px" data-i="x5">Em andamento</h3>
+    <div class="certs">
+      <div><b>CCNP Automation</b><span data-i="x6">Cisco · em estudo</span></div>
+      <div><b>JNCIA-DevOps</b><span data-i="x7">Juniper Automation and DevOps, Associate · em estudo</span></div>
+    </div>
+
+    <h2 style="margin-top:clamp(44px,5vw,72px)">Stack</h2>
+    <div class="stk" id="stk"></div>
+  </div>
+</section>
+
+<section class="band lab" id="lab">
+  <div class="wrap">
+    <h2 data-i="l0">O homelab que serve este site</h2>
+    <p data-i="l1">Esta página roda no meu cluster bare metal: Talos Linux com três nodes, Cilium, MetalLB, Traefik e Flux. Ela sai para a internet por um <span class="hl">Cloudflare Tunnel</span>, sem nenhuma porta aberta no roteador, e tudo o que roda nele está versionado no Git.</p>
+    <div class="grid">
+      <div><b>3</b><span data-i="l2">nodes Talos, etcd com 3 membros</span></div>
+      <div><b>0</b><span data-i="l3">portas abertas no roteador</span></div>
+      <div><b>GitOps</b><span data-i="l4">Flux, Argo CD e GitHub Actions</span></div>
+      <div><b>Cilium</b><span data-i="l5">CNI e NetworkPolicy</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="design" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Design system</h2>
+    <p class="sub" data-i="d1">Este site é construído sobre um design system próprio: preto e amarelo claro, tema escuro e claro, tokens num único arquivo CSS versionado no Git junto com os manifests.</p>
+    <div class="ds">
+      <div>
+        <div class="sw">
+          <div><i style="background:#0a0a0a"></i><b data-i="d2">Preto</b><code>#0a0a0a</code></div>
+          <div><i style="background:#fff3b0"></i><b data-i="d3">Amarelo claro</b><code>#fff3b0</code></div>
+          <div><i style="background:#ffe97a"></i><b data-i="d4">Acento escuro</b><code>#ffe97a</code></div>
+          <div><i style="background:#fffdf5"></i><b data-i="d5">Papel</b><code>#fffdf5</code></div>
+          <div><i style="background:#6b5900"></i><b data-i="d6">Oliva</b><code>#6b5900</code></div>
+          <div><i style="background:#141414"></i><b data-i="d7">Superfície</b><code>#141414</code></div>
+        </div>
+        <p class="sub" style="margin-top:16px" data-i="d8">Space Grotesk nos títulos, Inter no corpo e JetBrains Mono para comandos e YAML.</p>
+        <a class="btn pri" href="design-system.html" data-i="d9">Abrir o design system completo</a>
+      </div>
+      <div class="dsp" aria-label="Componentes">
+        <div class="t1">Fabric EVPN-VXLAN</div>
+        <div class="row"><span class="tag on">EVPN-VXLAN</span><span class="tag">Python</span><span class="tag">Ansible</span></div>
+        <div class="n"><b>2.556</b><span>interfaces</span></div>
+        <div class="row"><a class="btn pri" href="#projetos" data-i="c1">Ver projetos</a><a class="btn" href="https://github.com/jacoisrael2" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2 data-i="z0">Vamos conversar sobre automação de rede</h2>
+      <p class="sub" data-i="z1">Aberto a oportunidades em Network Automation, Cloud Networking e NetDevOps. Baseado em Fortaleza, disponível para trabalho remoto.</p>
+    </div>
+    <div class="cta">
+      <a class="btn pri" href="https://www.linkedin.com/in/israel-pinheiro-37243423/" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/jacoisrael2" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&lt;IP/&gt; Israel Pinheiro · Network as Code</span>
+    <span>jaconetops.net</span>
+  </div>
+</footer>
+
+<script>
+{
+  // Traduções: [inglês, espanhol]. O português fica no próprio HTML.
+  const T = {
+    n1: ['Automation', 'Automatización'], n3: ['Projects', 'Proyectos'], n4: ['Certifications', 'Certificaciones'], n5: ['Contact', 'Contacto'],
+    h1: ['Years running critical data centers. Now the fabric becomes code.', 'Años operando data centers críticos. Ahora, la fabric se vuelve código.'],
+    lead: ['I am a data center network engineer at NTT DATA, providing level 3 support for Cisco ACI Multi-Site and Multi-Pod fabrics at major Brazilian banks. Today I bring that experience to automation: spine-leaf EVPN-VXLAN fabrics on Juniper, Cisco ACI, NX-OS and Arista, with a source of truth, Python, Ansible and GitOps.',
+           'Soy ingeniero de redes de data center en NTT DATA, con soporte de nivel 3 a fabrics Cisco ACI Multi-Site y Multi-Pod de grandes bancos brasileños. Hoy llevo esa experiencia a la automatización: fabrics spine-leaf EVPN-VXLAN en Juniper, Cisco ACI, NX-OS y Arista, con source of truth, Python, Ansible y GitOps.'],
+    c1: ['See projects', 'Ver proyectos'], c2: ['Full resume', 'Ver CV completo'],
+    cap: ['From commit to network and back: versioned automation configures the fabric, and telemetry closes the loop.', 'Del commit a la red y de vuelta: la automatización versionada configura la fabric y la telemetría cierra el ciclo.'],
+    k1: ['years in networking, since 2012', 'años en redes, desde 2012'],
+    k2: ['access points in the COP30 infrastructure in Belém', 'access points en la infraestructura de la COP30, en Belém'],
+    k3: ['Nexus 9K data centers delivered for COP30', 'data centers Nexus 9K entregados para la COP30'],
+    k4: ['and Cisco ACI Advanced (300-630)', 'y Cisco ACI Advanced (300-630)'],
+    p0: ['Every change goes through the same pipeline', 'Todo cambio pasa por el mismo pipeline'],
+    p1: ['The desired state of the fabric lives in a source of truth. Configuration is generated, validated against a model of the network and only then applied, with state checks after the deploy.',
+         'El estado deseado de la fabric vive en un source of truth. La configuración se genera, se valida contra un modelo de la red y solo entonces se aplica, con verificación de estado después del deploy.'],
+    f1: ['VRFs, VNIs, VLANs and services requested in a PR.', 'VRFs, VNIs, VLANs y servicios solicitados en un PR.'],
+    f2: ['Inventory, IPAM and topology as data.', 'Inventario, IPAM y topología como datos.'],
+    f3: ['Per-platform templates, one intent.', 'Plantillas por plataforma, una sola intención.'],
+    f4t: ['Validate', 'Validar'], f4: ['Lint, tests and reachability analysis before touching the network.', 'Lint, pruebas y análisis de alcance antes de tocar la red.'],
+    f5: ['Reviewed diff, commit confirmed and rollback.', 'Diff revisado, commit confirmado y rollback.'],
+    f6t: ['Verify', 'Verificar'], f6: ['BGP EVPN, VTEP and endpoint state after the change.', 'Estado de BGP EVPN, VTEPs y endpoints después del cambio.'],
+    v1: ['QFX spine-leaf, EVPN-VXLAN, PyEZ and NETCONF.', 'QFX spine-leaf, EVPN-VXLAN, PyEZ y NETCONF.'],
+    v2: ['Multi-Site and Multi-Pod, L3Out, PBR, contracts and APIC REST.', 'Multi-Site y Multi-Pod, L3Out, PBR, contracts y APIC REST.'],
+    v3: ['Nexus 2K to 9K, VXLAN BGP EVPN, vPC, NX-API.', 'Nexus 2K a 9K, VXLAN BGP EVPN, vPC, NX-API.'],
+    v4: ['eAPI, AVD and ANTA for declarative fabrics.', 'eAPI, AVD y ANTA para fabrics declarativas.'],
+    s0: ['One intent, four syntaxes', 'Una intención, cuatro sintaxis'],
+    s1: ['An L2 segment stretched across the fabric is described once. The pipeline translates it to Junos, NX-OS, EOS and the matching ACI object, and review happens on the diff, not on the CLI.',
+         'Un segmento L2 extendido en la fabric se describe una sola vez. El pipeline lo traduce a Junos, NX-OS, EOS y al objeto ACI correspondiente, y la revisión ocurre en el diff, no en la CLI.'],
+    s2: ['The same model drives the tests: if the VNI does not show up in the EVPN table of every expected leaf, the deploy is marked as failed.',
+         'El mismo modelo alimenta las pruebas: si el VNI no aparece en la tabla EVPN de todos los leafs esperados, el deploy se marca como fallido.'],
+    r0: ['Automation projects', 'Proyectos de automatización'],
+    r1: ['Juniper QFX EVPN-VXLAN fabric', 'Fabric Juniper QFX EVPN-VXLAN'],
+    r2: ['Spine-leaf lab with a BGP underlay and EVPN-VXLAN overlay, automated by a DevOps pipeline aligned with Juniper\u2019s reference architecture: NetBox as source of truth, PyEZ for API-driven configuration and Ansible for deployment.',
+         'Laboratorio spine-leaf con underlay BGP y overlay EVPN-VXLAN, automatizado por un pipeline DevOps alineado con la arquitectura de referencia de Juniper: NetBox como source of truth, PyEZ para configuración vía API y Ansible para el deploy.'],
+    r3: ['Cisco ACI data automation', 'Automatización de datos de Cisco ACI'],
+    r4: ['Fabric data extraction and log analysis through the APIC API, used in daily operations, and Ansible playbooks that validate network configuration before and after changes.', 'Extracción de datos de la fabric y análisis de logs mediante la API del APIC, usada en la operación diaria, y playbooks de Ansible que validan la configuración de red antes y después de los cambios.'],
+    r5: ['NetBox to Nautobot migration', 'Migración de NetBox a Nautobot'],
+    r6: ['Nautobot as source of truth in the cluster, with Postgres on CloudNativePG. Export, idempotent migration and validation, with one namespace per VRF.', 'Nautobot como source of truth en el clúster, con Postgres en CloudNativePG. Exportación, migración idempotente y validación, con un namespace por VRF.'],
+    r7: ['errors in pilot', 'errores en el piloto'], r8: ['See code', 'Ver código'],
+    r9: ['OpenStack for cloud networking', 'OpenStack para cloud networking'],
+    r10: ['OpenStack homelab deployed with Kolla-Ansible, focused on cloud network automation and on how Neutron works with OVS and OVN.', 'Homelab OpenStack desplegado con Kolla-Ansible, enfocado en automatización de redes de nube y en el funcionamiento de Neutron con OVS y OVN.'],
+    x0: ['Certifications', 'Certificaciones'],
+    x5: ['In progress', 'En curso'], x6: ['Cisco · studying', 'Cisco · en estudio'], x7: ['Juniper Automation and DevOps, Associate · studying', 'Juniper Automation and DevOps, Associate · en estudio'],
+    l0: ['The homelab serving this site', 'El homelab que sirve este sitio'],
+    l1: ['This page runs on my bare metal cluster: Talos Linux with three nodes, Cilium, MetalLB, Traefik and Flux. It reaches the internet through a <span class="hl">Cloudflare Tunnel</span>, with no port open on the router, and everything running on it is versioned in Git.',
+         'Esta página corre en mi clúster bare metal: Talos Linux con tres nodos, Cilium, MetalLB, Traefik y Flux. Sale a internet por un <span class="hl">Cloudflare Tunnel</span>, sin ningún puerto abierto en el router, y todo lo que corre en él está versionado en Git.'],
+    l2: ['Talos nodes, 3-member etcd', 'nodos Talos, etcd con 3 miembros'], l3: ['ports open on the router', 'puertos abiertos en el router'],
+    l4: ['Flux, Argo CD and GitHub Actions', 'Flux, Argo CD y GitHub Actions'], l5: ['CNI and NetworkPolicy', 'CNI y NetworkPolicy'],
+    d1: ['This site is built on its own design system: black and light yellow, dark and light themes, tokens in a single CSS file versioned in Git next to the manifests.', 'Este sitio está construido sobre un design system propio: negro y amarillo claro, tema oscuro y claro, tokens en un único archivo CSS versionado en Git junto a los manifests.'],
+    d2: ['Black', 'Negro'], d3: ['Light yellow', 'Amarillo claro'], d4: ['Dark accent', 'Acento oscuro'], d5: ['Paper', 'Papel'], d6: ['Olive', 'Oliva'], d7: ['Surface', 'Superficie'],
+    d8: ['Space Grotesk for headings, Inter for body text and JetBrains Mono for commands and YAML.', 'Space Grotesk en los títulos, Inter en el cuerpo y JetBrains Mono para comandos y YAML.'],
+    d9: ['Open the full design system', 'Abrir el design system completo'],
+    z0: ['Let\u2019s talk network automation', 'Hablemos de automatización de redes'],
+    z1: ['Open to Network Automation, Cloud Networking and NetDevOps opportunities. Based in Fortaleza, Brazil, available for remote work.', 'Abierto a oportunidades en Network Automation, Cloud Networking y NetDevOps. Con base en Fortaleza, Brasil, disponible para trabajo remoto.']
+  };
+
+  const stack = [
+    ['Data center', ['Cisco ACI', 'Nexus', 'EVPN/VXLAN', 'BGP', 'OSPF', 'IS-IS', 'vPC']],
+    ['Automation', ['Python', 'Ansible', 'Terraform', 'REST API']],
+    ['Source of truth · IPAM', ['NetBox', 'Nautobot', 'Infrahub']],
+    ['Platform · CI/CD', ['Kubernetes', 'Docker', 'GitHub Actions', 'FluxCD']],
+    ['Observability', ['Zabbix', 'Grafana', 'Loki']]
+  ];
+  document.getElementById('stk').innerHTML = stack.map(([h, xs]) =>
+    `<div><h3>${h}</h3><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const langs = {pt: 'pt-BR', en: 'en', es: 'es'};
+  const nodes = [...document.querySelectorAll('[data-i]')];
+  nodes.forEach(n => n.dataset.pt = n.innerHTML);
+  const setLang = l => {
+    if (!langs[l]) l = 'pt';
+    document.documentElement.lang = langs[l];
+    nodes.forEach(n => { const t = T[n.dataset.i]; n.innerHTML = l === 'pt' || !t ? n.dataset.pt : t[l === 'en' ? 0 : 1]; });
+    for (const k in langs) document.getElementById('lang-' + k).setAttribute('aria-pressed', k === l);
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const nav = (navigator.language || 'pt').slice(0, 2).toLowerCase();
+  setLang(saved || (langs[nav] ? nav : 'en'));
+  for (const k in langs) document.getElementById('lang-' + k).addEventListener('click', () => setLang(k));
+
+  document.getElementById('copy').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(document.getElementById('snip').textContent); b.textContent = 'Copied'; }
+    catch (err) { b.textContent = 'Select & copy'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  });
+}
+</script>
+</body>
+</html>

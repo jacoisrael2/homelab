@@ -1,0 +1,16 @@
+# Só o namespace traefik fala com o nginx; o pod não precisa de saída nenhuma.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: portfolio
+spec:
+  podSelector:
+    matchLabels: {app: portfolio}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: traefik}   # onde roda o Traefik
+      ports:
+        - {protocol: TCP, port: 8080}
+  egress: []
