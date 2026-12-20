@@ -42,7 +42,7 @@ Because Talos has no shell, the Raspberry Pi is where I run all cluster tooling 
 
 | Folder | Contents |
 |---|---|
-| [`apps/`](apps) | Applications: `finlog`, `travel-log`, `agente-ntt`, the portfolio site and the [network automation](apps/network-automation) project |
+| [`apps/`](apps) | Applications: `finlog`, `travel-log`, the portfolio site and the [network automation](apps/network-automation) project |
 | [`clusters/`](clusters) | What is installed on the cluster itself: Flux CD, Argo CD and the Vault helper scripts |
 | [`platform/`](platform) | How the cluster is built: Talos configuration, bootstrap scripts, backups, the ESXi lab server |
 | [`docs/`](docs) | Architecture and the notes from moving the lab from kubeadm to Talos |

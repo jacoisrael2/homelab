@@ -5,7 +5,7 @@
   <img alt="Homelab topology: a 3-node Talos Linux cluster behind Traefik and a Cloudflare Tunnel, with a Raspberry Pi 5 for management" src="img/topology.svg">
 </picture>
 
-[High-resolution PNG](img/topology.png). There is also an interactive version, [`img/topology.html`](img/topology.html),
+There is an interactive version, [`img/topology.html`](img/topology.html),
 which works offline if you download it (GitHub only shows its source). It includes all four views.
 
 ## Network automation workflow

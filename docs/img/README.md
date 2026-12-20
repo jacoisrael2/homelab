@@ -4,7 +4,6 @@
 |---|---|
 | `topology-compact.svg`, `topology-compact-dark.svg` | Overview shown at the top of the main README (1200x700) |
 | `topology.svg`, `topology-dark.svg` | Full topology: edge, home LAN (NAS, management host, ESXi lab server), Talos cluster, CI/CD (1920x1200) |
-| `topology.png` | 2x export of the light full topology |
 | `network-automation-workflow.svg`, `network-automation-workflow-dark.svg` | Network automation workflow: source of truth, render, lab validation, deploy, verify, with targets and CI pipeline; each block marked running in lab or planned (1920x900) |
 | `esxi-lab.svg`, `esxi-lab-dark.svg` | Lab hypervisor (ESXi): hardware, datastores, vSwitch0 and the isolated vSwitch-Lab-JuniperOS, lab VMs (1600x900) |
 | `topology.html` | Interactive viewer in a single offline file with all four views: pan, zoom, light/dark, filters, search, click a component for details |

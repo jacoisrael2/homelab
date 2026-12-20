@@ -45,7 +45,7 @@
   <!-- ====== ZONES ====== -->
   <rect x="320" y="104" width="1248" height="720" rx="14" fill="#111B2C" stroke="#5E82AD" stroke-width="1.5"/>
   <text x="338" y="130" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#A3BEDF" text-anchor="start" letter-spacing="1.2">ESXI HOST</text>
-  <text x="430.3" y="130" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">192.168.1.250</text>
+  <text x="426.32" y="130" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">192.168.1.250</text>
   
   <!-- ====== HOME LAN and NAS (outside the host) ====== -->
   <g data-node="Home LAN">
@@ -124,16 +124,16 @@
   <use href="#i-cloud" x="1054" y="162" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
   <text x="1088" y="180" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" fill="#E5EAF2" text-anchor="start">OpenStack</text>
   <text x="1536" y="180" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="end">VM network</text>
-  <rect x="1054" y="198" width="91.21875" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
-  <text x="1099.609375" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">all-in-one</text>
-  <rect x="1153.21875" y="198" width="91.21875" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
-  <text x="1198.828125" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">controller</text>
-  <rect x="1252.4375" y="198" width="118.90625" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
-  <text x="1311.890625" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">compute node 1</text>
-  <rect x="1379.34375" y="198" width="118.90625" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
-  <text x="1438.796875" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">compute node 2</text>
-  <rect x="1054" y="234" width="167.359375" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
-  <text x="1137.6796875" y="252.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">Atmosphere all-in-one</text>
+  <rect x="1054" y="198" width="93.3" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1100.65" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">all-in-one</text>
+  <rect x="1155.3" y="198" width="93.3" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1201.95" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">controller</text>
+  <rect x="1256.6" y="198" width="121.82" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1317.51" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">compute node 1</text>
+  <rect x="1386.4199999999998" y="198" width="121.82" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1447.33" y="216.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">compute node 2</text>
+  <rect x="1054" y="234" width="171.73" height="28" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1139.865" y="252.14" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="middle">Atmosphere all-in-one</text>
   </g>
   <g data-node="Cisco ACI simulator">
   <rect x="1040" y="302" width="510" height="40" rx="8" fill="#131C2E" stroke="#2E3B52" stroke-width="1.2"/>
@@ -183,12 +183,12 @@
   <!-- ====== LEGEND ====== -->
   <path d="M40 860 L80 860" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-user)"/>
   <text x="90" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">VM network</text>
-  <path d="M188.796875 860 L228.796875 860" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
-  <text x="238.796875" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Management / uplink</text>
-  <path d="M388.109375 860 L428.109375 860" fill="none" stroke="#F6AD55" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#m-lab)"/>
-  <text x="438.109375" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Lab trunk (isolated)</text>
-  <path d="M577.921875 860 L617.921875 860" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
-  <text x="627.921875" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">iSCSI storage</text>
-  <rect x="734.546875" y="852" width="28" height="16" rx="4" fill="#2A1E0E" stroke="#F6AD55" stroke-width="1.4" stroke-dasharray="4 2"/>
-  <text x="770.546875" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Isolated from the home LAN (no uplink)</text>
+  <path d="M187.2 860 L227.2 860" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <text x="237.2" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Management / uplink</text>
+  <path d="M394.88 860 L434.88 860" fill="none" stroke="#F6AD55" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#m-lab)"/>
+  <text x="444.88" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Lab trunk (isolated)</text>
+  <path d="M609.28 860 L649.28 860" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <text x="659.28" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">iSCSI storage</text>
+  <rect x="776.64" y="852" width="28" height="16" rx="4" fill="#2A1E0E" stroke="#F6AD55" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="812.64" y="864" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Isolated from the home LAN (no uplink)</text>
 </svg>

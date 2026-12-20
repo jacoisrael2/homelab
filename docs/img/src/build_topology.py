@@ -394,12 +394,11 @@ def build_full(theme):
 
     # ------------------------------------------------------------ cluster: applications row
     s.comment("CLUSTER: applications row")
-    ay, aw, ah = 496, 148, 120
+    ay, aw, ah = 496, 189, 120
     apps = [
         ("Nautobot", ["Network source of truth", "Django · Celery · Redis"]),
         ("finlog", ["FastAPI · React"]),
         ("travel-log", ["FastAPI · Next.js", "PostgreSQL"]),
-        ("agente-ntt", ["Collector / server", "Restricted", "NetworkPolicy"]),
         ("Other apps", []),
     ]
     for i, (name, lines) in enumerate(apps):
@@ -416,7 +415,7 @@ def build_full(theme):
             continue
         s.card(x, ay, aw, ah, "app", name, lines, accent=t["z_k8s"][1], icon_size=22, title_size=13.5,
                line_size=11, lines_x=x + 14)
-    app_cx = [440 + i * (aw + 17) + aw / 2 for i in range(5)]
+    app_cx = [440 + i * (aw + 17) + aw / 2 for i in range(4)]
 
     # ------------------------------------------------------------ cluster: data row
     s.comment("CLUSTER: PostgreSQL pg-main (CloudNativePG)")

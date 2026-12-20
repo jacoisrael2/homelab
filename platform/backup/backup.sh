@@ -142,7 +142,7 @@ diario(){
   run gitlab gitlab_bkp
   run gitlab-etc gitlab_etc
   local v
-  for v in agente-ntt/dados agente-ntt/backups forgejo/forgejo-data homarr/homarr-database mealie/mealie-data \
+  for v in forgejo/forgejo-data homarr/homarr-database mealie/mealie-data \
            netbox/netbox-media travel-log/app-uploads infrahub/infrahub-infrahub-server-storage-data zabbix-lab/grafana-zbx-data; do
     run $v volume ${v%/*} ${v#*/}
   done
