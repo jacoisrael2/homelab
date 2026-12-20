@@ -14,7 +14,6 @@ configMapGenerator:
     files:
       - site/index.html
       - site/cv.html
-      - site/design-system.html
       - site/tokens.css
       - site/theme.js
       - site/banner.html

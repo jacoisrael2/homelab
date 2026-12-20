@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Israel Pinheiro · NetDevOps</title>
-<meta name="claude:search" content="Personal website of a NetDevOps engineer with a data center networking background in Cisco ACI, Nexus and EVPN-VXLAN, automating spine-leaf fabrics on Juniper, Cisco and Arista. It shows a fabric diagram, the automation pipeline, projects, certifications and the homelab, in Portuguese, English or Spanish. Looks like a black or warm-white portfolio with light yellow colour fields, with a light and dark theme switch and a design system section.">
 <meta name="description" content="Israel Pinheiro · NetDevOps Engineer. Data center networking (Cisco ACI, Nexus, EVPN-VXLAN) e automação de fabrics spine-leaf em Juniper, Cisco e Arista.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,20 +131,6 @@ button:focus-visible,a:focus-visible{outline:var(--ds-focus);outline-offset:2px}
 .lab .grid span{font-size:15px;opacity:.75}
 .lab .hl{background:var(--on);color:var(--yel);padding:0 5px;border-radius:4px}
 
-.ds{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:24px}
-@media(max-width:900px){.ds{grid-template-columns:1fr}}
-.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
-.sw div{border:1px solid var(--line);border-radius:var(--ds-radius-m);overflow:hidden;background:var(--bg)}
-.sw i{display:block;height:64px}
-.sw b{display:block;padding:8px 10px 0;font-size:14px}
-.sw code{display:block;padding:0 10px 10px;font-size:13px;color:var(--mute)}
-.dsp{background:var(--bg);border:1px solid var(--line);border-radius:var(--ds-radius-l);padding:22px;display:grid;gap:18px}
-.dsp .t1{font:700 34px/1.05 var(--ds-font-display)}
-.dsp .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.dsp .tag{border:1px solid var(--line);border-radius:var(--ds-radius-pill);padding:5px 12px;font-size:14px}
-.dsp .tag.on{background:var(--yel);color:var(--on);border-color:var(--yel)}
-.dsp .n b{font:700 32px/1 var(--ds-font-display);color:var(--emph);margin-right:8px}
-.dsp .n span{color:var(--mute);font-size:14px}
 .contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
 footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -176,7 +161,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a href="#projetos" data-i="n3">Projetos</a>
       <a href="#certificacoes" data-i="n4">Certificações</a>
       <a href="#lab">Homelab</a>
-      <a href="#design">Design system</a>
       <a href="#contato" data-i="n5">Contato</a>
     </div>
     <button class="theme" type="button" aria-label="Tema claro · Light theme" aria-pressed="false">
@@ -361,33 +345,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
-<section class="band" id="design" style="background:var(--panel)">
-  <div class="wrap">
-    <h2>Design system</h2>
-    <p class="sub" data-i="d1">Este site é construído sobre um design system próprio: preto e amarelo claro, tema escuro e claro, tokens num único arquivo CSS versionado no Git junto com os manifests.</p>
-    <div class="ds">
-      <div>
-        <div class="sw">
-          <div><i style="background:#0a0a0a"></i><b data-i="d2">Preto</b><code>#0a0a0a</code></div>
-          <div><i style="background:#fff3b0"></i><b data-i="d3">Amarelo claro</b><code>#fff3b0</code></div>
-          <div><i style="background:#ffe97a"></i><b data-i="d4">Acento escuro</b><code>#ffe97a</code></div>
-          <div><i style="background:#fffdf5"></i><b data-i="d5">Papel</b><code>#fffdf5</code></div>
-          <div><i style="background:#6b5900"></i><b data-i="d6">Oliva</b><code>#6b5900</code></div>
-          <div><i style="background:#141414"></i><b data-i="d7">Superfície</b><code>#141414</code></div>
-        </div>
-        <p class="sub" style="margin-top:16px" data-i="d8">Space Grotesk nos títulos, Inter no corpo e JetBrains Mono para comandos e YAML.</p>
-        <a class="btn pri" href="design-system.html" data-i="d9">Abrir o design system completo</a>
-      </div>
-      <div class="dsp" aria-label="Componentes">
-        <div class="t1">Fabric EVPN-VXLAN</div>
-        <div class="row"><span class="tag on">EVPN-VXLAN</span><span class="tag">Python</span><span class="tag">Ansible</span></div>
-        <div class="n"><b>2.556</b><span>interfaces</span></div>
-        <div class="row"><a class="btn pri" href="#projetos" data-i="c1">Ver projetos</a><a class="btn" href="https://github.com/jacoisrael2" rel="noopener">GitHub</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band contact" id="contato">
   <div class="wrap">
     <div>
@@ -458,10 +415,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
          'Esta página corre en mi clúster bare metal: Talos Linux con tres nodos, Cilium, MetalLB, Traefik y Flux. Sale a internet por un <span class="hl">Cloudflare Tunnel</span>, sin ningún puerto abierto en el router, y todo lo que corre en él está versionado en Git.'],
     l2: ['Talos nodes, 3-member etcd', 'nodos Talos, etcd con 3 miembros'], l3: ['ports open on the router', 'puertos abiertos en el router'],
     l4: ['Flux, Argo CD and GitHub Actions', 'Flux, Argo CD y GitHub Actions'], l5: ['CNI and NetworkPolicy', 'CNI y NetworkPolicy'],
-    d1: ['This site is built on its own design system: black and light yellow, dark and light themes, tokens in a single CSS file versioned in Git next to the manifests.', 'Este sitio está construido sobre un design system propio: negro y amarillo claro, tema oscuro y claro, tokens en un único archivo CSS versionado en Git junto a los manifests.'],
-    d2: ['Black', 'Negro'], d3: ['Light yellow', 'Amarillo claro'], d4: ['Dark accent', 'Acento oscuro'], d5: ['Paper', 'Papel'], d6: ['Olive', 'Oliva'], d7: ['Surface', 'Superficie'],
-    d8: ['Space Grotesk for headings, Inter for body text and JetBrains Mono for commands and YAML.', 'Space Grotesk en los títulos, Inter en el cuerpo y JetBrains Mono para comandos y YAML.'],
-    d9: ['Open the full design system', 'Abrir el design system completo'],
     z0: ['Let\u2019s talk network automation', 'Hablemos de automatización de redes'],
     z1: ['Open to Network Automation, Cloud Networking and NetDevOps opportunities. Based in Fortaleza, Brazil, available for remote work.', 'Abierto a oportunidades en Network Automation, Cloud Networking y NetDevOps. Con base en Fortaleza, Brasil, disponible para trabajo remoto.']
   };

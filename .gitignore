@@ -1,1 +1,4 @@
 __pycache__/
+
+# Design-system working files are not part of the published site
+apps/portfolio/**/design-system*

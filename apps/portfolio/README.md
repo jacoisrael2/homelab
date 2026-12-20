@@ -1,7 +1,7 @@
 # Portfolio website
 
-Personal NetDevOps portfolio (Portuguese, English and Spanish) served from the cluster, with light and dark themes and
-a small design system (`/design-system.html`). It is a static site delivered by **Flux CD** straight from this repository.
+Personal NetDevOps portfolio (Portuguese, English and Spanish) served from the cluster, with light and dark themes.
+It is a static site delivered by **Flux CD** straight from this repository.
 
 ```text
 apps/portfolio/
