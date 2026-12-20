@@ -5,3 +5,16 @@ kind: Kustomization
 resources:
   - flux-system
   - apps/portfolio.yaml
+patches:
+  # source-controller drops images (*.png, *.jpg, ...) by default. The portfolio ships PNG banners, so
+  # replace the default ignore list with an allow-list of the folders Flux actually needs.
+  - target:
+      kind: GitRepository
+      name: flux-system
+    patch: |
+      - op: add
+        path: /spec/ignore
+        value: |
+          /*
+          !/clusters
+          !/apps
