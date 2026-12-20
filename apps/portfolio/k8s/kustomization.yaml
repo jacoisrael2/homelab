@@ -27,6 +27,11 @@ configMapGenerator:
       - site/banner-dark.png
       - site/banner-light.png
       - site/Israel_Pinheiro_Resume.pdf
+  - name: portfolio-topology     # lab diagrams (text files, kept apart to stay under the 1 MiB ConfigMap limit)
+    files:
+      - topology/topology.svg
+      - topology/topology-dark.svg
+      - topology/topology.html
   - name: portfolio-nginx
     files:
       - default.conf=nginx.conf

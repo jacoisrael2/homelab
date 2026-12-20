@@ -129,6 +129,24 @@ button:focus-visible,a:focus-visible{outline:var(--ds-focus);outline-offset:2px}
 .lab .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px;margin-top:26px}
 .lab .grid b{display:block;font:700 clamp(30px,3vw,40px)/1 var(--ds-font-display)}
 .lab .grid span{font-size:15px;opacity:.75}
+.topo{margin:30px 0 0;border:1px solid color-mix(in srgb,var(--on) 25%,transparent);border-radius:var(--ds-radius-l);overflow:hidden;background:var(--bg)}
+.topo .scroll{overflow-x:auto}
+.topo img{display:block;width:100%;min-width:820px;height:auto}
+.topo .t-light{display:none}
+:root[data-theme=light] .topo .t-light{display:block}
+:root[data-theme=light] .topo .t-dark{display:none}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .topo .t-light{display:block}:root:not([data-theme]) .topo .t-dark{display:none}}
+.topo figcaption{padding:12px 18px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.lab .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.lab .acts .btn{background:var(--on);color:var(--yel);border-color:var(--on)}
+.lab h3.pub{margin:44px 0 16px;font:700 clamp(22px,2.4vw,28px)/1.1 var(--ds-font-display)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.svc section{background:var(--on);color:var(--yel);border-radius:var(--ds-radius-m);padding:18px 20px}
+.svc h4{margin:0 0 10px;font:700 15px var(--ds-font-display);letter-spacing:.02em;text-transform:uppercase;opacity:.85}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.svc li{font-size:15px;line-height:1.35}
+.svc li b{font-weight:600}
+.svc li span{opacity:.75}
 .lab .hl{background:var(--on);color:var(--yel);padding:0 5px;border-radius:4px}
 
 .contact .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
@@ -341,6 +359,52 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div><b>GitOps</b><span data-i="l4">Flux, Argo CD e GitHub Actions</span></div>
       <div><b>Cilium</b><span data-i="l5">CNI e NetworkPolicy</span></div>
     </div>
+    <figure class="topo">
+      <div class="scroll">
+        <img class="t-light" src="topology.svg" width="1920" height="1200" loading="lazy" alt="Topologia do homelab: cluster Talos Linux de 3 nodes atrás do Traefik e de um Cloudflare Tunnel, com um Raspberry Pi 5 para gerência" data-i-alt="la">
+        <img class="t-dark" src="topology-dark.svg" width="1920" height="1200" loading="lazy" alt="Topologia do homelab: cluster Talos Linux de 3 nodes atrás do Traefik e de um Cloudflare Tunnel, com um Raspberry Pi 5 para gerência" data-i-alt="la">
+      </div>
+      <figcaption data-i="l6">Topologia do homelab: do usuário e da internet até o cluster, o banco de dados e o host de gerência.</figcaption>
+    </figure>
+    <div class="acts">
+      <a class="btn" href="topology.html" data-i="l7">Topologia interativa</a>
+      <a class="btn" href="topology.svg" data-i="l8">Diagrama em tela cheia</a>
+      <a class="btn" href="https://github.com/jacoisrael2/homelab" rel="noopener" data-i="l9">Código no GitHub</a>
+    </div>
+
+    <h3 class="pub" data-i="p0">O que está publicado no lab</h3>
+    <div class="svc">
+      <section>
+        <h4 data-i="p1">Rede e data center</h4>
+        <ul>
+          <li><b>Nautobot</b> · <span data-i="p2">fonte da verdade da rede e automação</span></li>
+          <li><b>NetBox</b> · <span data-i="p3">inventário e IPAM</span></li>
+          <li><b>Infrahub</b> · <span data-i="p4">infraestrutura como dados</span></li>
+          <li><b>Akvorado</b> · <span data-i="p5">coletor e análise de flows</span></li>
+          <li><b>Zabbix e Grafana</b> · <span data-i="p6">monitoramento</span></li>
+        </ul>
+      </section>
+      <section>
+        <h4 data-i="p7">Plataforma e DevOps</h4>
+        <ul>
+          <li><b>Flux CD e Argo CD</b> · <span data-i="p8">entrega GitOps</span></li>
+          <li><b>GitLab e Forgejo</b> · <span data-i="p9">Git e CI self-hosted</span></li>
+          <li><b>CloudNativePG</b> · <span data-i="p10">PostgreSQL com réplicas</span></li>
+          <li><b>HashiCorp Vault</b> · <span data-i="p11">gestão de segredos</span></li>
+          <li><b>Homarr</b> · <span data-i="p12">painel do lab</span></li>
+        </ul>
+      </section>
+      <section>
+        <h4 data-i="p13">Aplicações próprias</h4>
+        <ul>
+          <li><b>Este portfólio</b> · <span data-i="p14">estático, entregue pelo Flux</span></li>
+          <li><b>finlog</b> · <span data-i="p15">finanças pessoais (FastAPI, React)</span></li>
+          <li><b>travel-log</b> · <span data-i="p16">viagens e orçamento (FastAPI, Next.js)</span></li>
+          <li><b>agente-ntt</b> · <span data-i="p17">coletor e servidor com rede restrita</span></li>
+          <li><b>dc-insight</b> · <span data-i="p18">análise de data center</span></li>
+        </ul>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -419,6 +483,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     l3: ['ports open on the router'],
     l4: ['Flux, Argo CD and GitHub Actions'],
     l5: ['CNI and NetworkPolicy'],
+    l6: ['Homelab topology: from users and the internet to the cluster, the database and the management host.'],
+    l7: ['Interactive topology'], l8: ['Full-screen diagram'], l9: ['Code on GitHub'],
+    la: ['Homelab topology: a 3-node Talos Linux cluster behind Traefik and a Cloudflare Tunnel, with a Raspberry Pi 5 for management'],
+    p0: ['What is published in the lab'],
+    p1: ['Network and data center'], p2: ['network source of truth and automation'], p3: ['inventory and IPAM'], p4: ['infrastructure as data'],
+    p5: ['flow collector and analysis'], p6: ['monitoring'],
+    p7: ['Platform and DevOps'], p8: ['GitOps delivery'], p9: ['self-hosted Git and CI'], p10: ['PostgreSQL with replicas'],
+    p11: ['secrets management'], p12: ['lab dashboard'],
+    p13: ['Own applications'], p14: ['static, delivered by Flux'], p15: ['personal finance (FastAPI, React)'],
+    p16: ['trips and budget (FastAPI, Next.js)'], p17: ['collector and server on a restricted network'], p18: ['data center analysis'],
     z0: ['Let’s talk network automation'],
     z1: ['Open to Network Automation, Cloud Networking and NetDevOps opportunities. Based in Fortaleza, Brazil, available for remote work.']
   };
@@ -436,10 +510,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const langs = {pt: 'pt-BR', en: 'en'};
   const nodes = [...document.querySelectorAll('[data-i]')];
   nodes.forEach(n => n.dataset.pt = n.innerHTML);
+  const alts = [...document.querySelectorAll('[data-i-alt]')];
+  alts.forEach(n => n.dataset.pt = n.alt);
   const setLang = l => {
     if (!langs[l]) l = 'pt';
     document.documentElement.lang = langs[l];
     nodes.forEach(n => { const t = T[n.dataset.i]; n.innerHTML = l === 'pt' || !t ? n.dataset.pt : t[0]; });
+    alts.forEach(n => { const t = T[n.dataset.iAlt]; n.alt = l === 'pt' || !t ? n.dataset.pt : t[0]; });
     for (const k in langs) document.getElementById('lang-' + k).setAttribute('aria-pressed', k === l);
     try { localStorage.setItem('lang', l); } catch (e) {}
   };
