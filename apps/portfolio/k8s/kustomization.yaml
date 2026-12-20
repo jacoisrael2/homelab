@@ -32,6 +32,12 @@ configMapGenerator:
       - topology/topology.svg
       - topology/topology-dark.svg
       - topology/topology.html
+  - name: portfolio-diagrams     # more lab diagrams, split to stay under the 1 MiB ConfigMap limit
+    files:
+      - topology/network-automation-workflow.svg
+      - topology/network-automation-workflow-dark.svg
+      - topology/esxi-lab.svg
+      - topology/esxi-lab-dark.svg
   - name: portfolio-nginx
     files:
       - default.conf=nginx.conf

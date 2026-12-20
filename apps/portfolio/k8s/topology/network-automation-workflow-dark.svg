@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900" role="img" aria-labelledby="title desc">
+  <title id="title">Network automation workflow</title>
+  <desc id="desc">Network automation workflow: source of truth (NetBox, Nautobot), rendering with Jinja2 and Python, validation in a containerlab lab on the ESXi server, deployment with Ansible and PyEZ using commit confirmed, and verification with Zabbix, Grafana, Loki and Akvorado; targets Juniper QFX, MX, SRX and OpenStack Neutron.</desc>
+  <defs>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 9.3 4.9 4.9 0 0 0 7 19z"/></symbol>
+  <symbol id="i-router" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="13" width="19" height="7" rx="2"/><path d="M7 13V7M17 13V7M9.5 5.5a3.5 3.5 0 0 1 5 0"/><circle cx="6.5" cy="16.5" r=".6"/><circle cx="9.5" cy="16.5" r=".6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.9-7.5 9.5-4.4-1.6-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-nas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 7h7M8.5 11h7M8.5 15h7"/><circle cx="15.5" cy="18.3" r=".7"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M11 7.5h6M11 16.5h6"/><circle cx="7" cy="7.5" r=".8"/><circle cx="7" cy="16.5" r=".8"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M5.5 2.5v2.5M8.5 2.5v2.5M11.5 2.5v2.5M14.5 2.5v2.5M17.5 2.5v2.5"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.6"/><path d="M5 5v14c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M6 7.2v9.6M18 9.2c0 4.5-6 4-11 8.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.3l5.5 3.7-5.5 3.7z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M3.8 7.4L12 12l8.2-4.6M12 12v9.2"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M17.8 3v4h-4M6.2 21v-4h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10.5h14V9M10 13h4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l8.2 4.6v9.2L12 21.2l-8.2-4.6V7.4z"/><path d="M12 7.5l4 2.25v4.5L12 16.5l-4-2.25v-4.5z"/></symbol>
+  <symbol id="i-lb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v9.6M11 7l-5 10M13 7l5 10"/></symbol>
+  <symbol id="i-ingress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12h11M10 8l4 4-4 4"/><rect x="15" y="4" width="6.5" height="16" rx="1.5"/></symbol>
+  <symbol id="i-tunnel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-7a9 9 0 0 1 18 0v7M7.5 19v-7a4.5 4.5 0 0 1 9 0v7M3 19h18"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6" cy="6.5" r=".6"/><circle cx="8.5" cy="6.5" r=".6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+  <symbol id="i-dns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/><circle cx="17" cy="12" r="1"/></symbol>
+  <symbol id="i-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 13a7 7 0 0 0 14 0M9 10h6"/></symbol>
+  <marker id="m-user" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#60A5FA"/></marker>
+  <marker id="m-tunnel" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#FB8C3C"/></marker>
+  <marker id="m-mgmt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#94A3B8"/></marker>
+  <marker id="m-data" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#4ADE80"/></marker>
+  <marker id="m-repl" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#C084FC"/></marker>
+  <marker id="m-lab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8L9.2 5L0 9.2z" fill="#F6AD55"/></marker>
+  </defs>
+  <rect width="1920" height="900" fill="#0B1220"/>
+  
+  <!-- ====== HEADER ====== -->
+  <text x="40" y="54" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#E5EAF2" text-anchor="start">Network automation workflow</text>
+  <text x="40" y="80" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#A9B6C8" text-anchor="start">Source of truth  ·  render  ·  validate in the lab  ·  deploy with rollback  ·  verify and observe</text>
+  <rect x="1400" y="51" width="28" height="16" rx="4" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="1436" y="64" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Running in lab</text>
+  <rect x="1540.09375" y="51" width="28" height="16" rx="4" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="1576.09375" y="64" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Planned</text>
+  <rect x="1645.9375" y="51" width="28" height="16" rx="4" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1681.9375" y="64" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Status not marked</text>
+  
+  <!-- ====== CI PIPELINE (planned) ====== -->
+  <rect x="40" y="104" width="1840" height="92" rx="14" fill="#231C10" stroke="#D69E2E" stroke-width="1.5"/>
+  <text x="58" y="130" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F0C36B" text-anchor="start" letter-spacing="1.2">CI PIPELINE</text>
+  <text x="156.73125" y="130" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Planned</text>
+  <g data-node="CI pipeline">
+  <rect x="420" y="134" width="250" height="40" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="545.0" y="159" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#A9B6C8" text-anchor="middle">lint</text>
+  </g>
+  <g data-node="CI pipeline">
+  <rect x="740" y="134" width="250" height="40" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="865.0" y="159" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#A9B6C8" text-anchor="middle">render + diff</text>
+  </g>
+  <path data-kind="mgmt" d="M670 154 L740 154" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <g data-node="CI pipeline">
+  <rect x="1060" y="134" width="250" height="40" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="1185.0" y="159" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#A9B6C8" text-anchor="middle">lab validation</text>
+  </g>
+  <path data-kind="mgmt" d="M990 154 L1060 154" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <g data-node="CI pipeline">
+  <rect x="1380" y="134" width="250" height="40" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="1505.0" y="159" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#A9B6C8" text-anchor="middle">deploy on merge</text>
+  </g>
+  <path data-kind="mgmt" d="M1310 154 L1380 154" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  
+  <!-- ====== WORKFLOW STAGES ====== -->
+  <g data-node="stage-1">
+  <rect x="56" y="256" width="328" height="352" rx="10" fill="#131C2E" stroke="#5E82AD" stroke-width="1.4"/>
+  <circle cx="86" cy="288" r="15" fill="#5E82AD"/>
+  <text x="86" y="293" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#131C2E" text-anchor="middle">1</text>
+  <text x="112" y="286" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E5EAF2" text-anchor="start">Source of truth</text>
+  <text x="112" y="304" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Intent as data</text>
+  <use href="#i-db" x="346" y="274" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
+  </g>
+  <g data-node="stage-2">
+  <rect x="426" y="256" width="328" height="352" rx="10" fill="#131C2E" stroke="#5E82AD" stroke-width="1.4"/>
+  <circle cx="456" cy="288" r="15" fill="#5E82AD"/>
+  <text x="456" y="293" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#131C2E" text-anchor="middle">2</text>
+  <text x="482" y="286" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E5EAF2" text-anchor="start">Render</text>
+  <text x="482" y="304" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Templates + data</text>
+  <use href="#i-layers" x="716" y="274" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
+  </g>
+  <g data-node="stage-3">
+  <rect x="796" y="256" width="328" height="352" rx="10" fill="#131C2E" stroke="#5E82AD" stroke-width="1.4"/>
+  <circle cx="826" cy="288" r="15" fill="#5E82AD"/>
+  <text x="826" y="293" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#131C2E" text-anchor="middle">3</text>
+  <text x="852" y="286" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E5EAF2" text-anchor="start">Validate in lab</text>
+  <text x="852" y="304" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Before any real device</text>
+  <use href="#i-box" x="1086" y="274" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
+  </g>
+  <g data-node="stage-4">
+  <rect x="1166" y="256" width="328" height="352" rx="10" fill="#131C2E" stroke="#5E82AD" stroke-width="1.4"/>
+  <circle cx="1196" cy="288" r="15" fill="#5E82AD"/>
+  <text x="1196" y="293" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#131C2E" text-anchor="middle">4</text>
+  <text x="1222" y="286" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E5EAF2" text-anchor="start">Deploy</text>
+  <text x="1222" y="304" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Safe changes</text>
+  <use href="#i-play" x="1456" y="274" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
+  </g>
+  <g data-node="stage-5">
+  <rect x="1536" y="256" width="328" height="352" rx="10" fill="#131C2E" stroke="#5E82AD" stroke-width="1.4"/>
+  <circle cx="1566" cy="288" r="15" fill="#5E82AD"/>
+  <text x="1566" y="293" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#131C2E" text-anchor="middle">5</text>
+  <text x="1592" y="286" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#E5EAF2" text-anchor="start">Verify and observe</text>
+  <text x="1592" y="304" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Close the loop</text>
+  <use href="#i-gauge" x="1826" y="274" width="24" height="24" style="color:#A3BEDF" stroke-width="1.60"/>
+  </g>
+  <g data-node="NetBox">
+  <rect x="70" y="328" width="300" height="48" rx="6" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="80" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">NetBox</text>
+  <text x="80" y="363" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Production</text>
+  <text x="360" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#4ADE80" text-anchor="end">Running in lab</text>
+  </g>
+  <g data-node="Nautobot">
+  <rect x="70" y="384" width="300" height="48" rx="6" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="80" y="403" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Nautobot</text>
+  <text x="80" y="419" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Study</text>
+  <text x="360" y="403" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#4ADE80" text-anchor="end">Running in lab</text>
+  </g>
+  <text x="70" y="458" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8EA0B6" text-anchor="start" letter-spacing="0.8">DATA</text>
+  <rect x="70" y="468" width="51.125" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="95.5625" y="483.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">sites</text>
+  <rect x="129.125" y="468" width="64.375" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="161.3125" y="483.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">devices</text>
+  <rect x="201.5" y="468" width="84.25" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="243.625" y="483.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">interfaces</text>
+  <rect x="293.75" y="468" width="51.125" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="319.3125" y="483.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">VLANs</text>
+  <rect x="70" y="498" width="44.5" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="92.25" y="513.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">VRFs</text>
+  <rect x="122.5" y="498" width="71.0" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="158.0" y="513.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">prefixes</text>
+  <rect x="201.5" y="498" width="64.375" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="233.6875" y="513.96" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11" font-weight="500" fill="#E5EAF2" text-anchor="middle">tenants</text>
+  <g data-node="Jinja2 + Python">
+  <rect x="440" y="328" width="300" height="48" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="450" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Jinja2 + Python</text>
+  <text x="450" y="363" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Configuration rendering</text>
+  </g>
+  <g data-node="same-data">
+  <rect x="440" y="392" width="300" height="60" rx="6" fill="#1A2740" stroke="#5E82AD" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="590.0" y="428" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#A3BEDF" text-anchor="middle">Same data, same config</text>
+  </g>
+  <g data-node="containerlab">
+  <rect x="810" y="328" width="300" height="48" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="820" y="347" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">containerlab</text>
+  <text x="820" y="363" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">cRPD, vJunos</text>
+  </g>
+  <g data-node="Firewall image">
+  <rect x="810" y="384" width="300" height="48" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="820" y="412.5" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Firewall image</text>
+  </g>
+  <text x="810" y="454" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#A9B6C8" text-anchor="start">Hosted on the ESXi lab server</text>
+  <text x="810" y="482" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8EA0B6" text-anchor="start" letter-spacing="0.8">CHECKS</text>
+  <rect x="810" y="492" width="300" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="819" y="508.14" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="start">BGP / EVPN</text>
+  <rect x="810" y="522" width="300" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="819" y="538.14" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="start">Reachability</text>
+  <rect x="810" y="552" width="300" height="24" rx="12.0" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="819" y="568.14" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#E5EAF2" text-anchor="start">Expected routes</text>
+  <g data-node="Ansible">
+  <rect x="1180" y="328" width="300" height="48" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1190" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Ansible</text>
+  <text x="1190" y="363" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">junipernetworks.junos</text>
+  </g>
+  <g data-node="PyEZ">
+  <rect x="1180" y="384" width="300" height="48" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="1190" y="403" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">PyEZ</text>
+  <text x="1190" y="419" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Junos PyEZ (Python)</text>
+  </g>
+  <g data-node="commit-confirmed">
+  <rect x="1180" y="448" width="300" height="84" rx="6" fill="#1A2740" stroke="#5E82AD" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <use href="#i-shield" x="1192" y="460" width="22" height="22" style="color:#A3BEDF" stroke-width="1.75"/>
+  <text x="1224" y="475" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#A3BEDF" text-anchor="start">Diff</text>
+  <text x="1224" y="495" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#A3BEDF" text-anchor="start">Commit confirmed</text>
+  <text x="1224" y="515" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#A3BEDF" text-anchor="start">Automatic rollback</text>
+  </g>
+  <g data-node="Zabbix">
+  <rect x="1550" y="328" width="300" height="48" rx="6" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="1560" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Zabbix</text>
+  <text x="1560" y="363" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Monitoring</text>
+  <text x="1840" y="347" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#4ADE80" text-anchor="end">Running in lab</text>
+  </g>
+  <g data-node="Grafana">
+  <rect x="1550" y="384" width="300" height="48" rx="6" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="1560" y="403" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Grafana</text>
+  <text x="1560" y="419" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Dashboards</text>
+  <text x="1840" y="403" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#4ADE80" text-anchor="end">Running in lab</text>
+  </g>
+  <g data-node="Loki">
+  <rect x="1550" y="440" width="300" height="48" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="1560" y="459" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#A9B6C8" text-anchor="start">Loki</text>
+  <text x="1560" y="475" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#8EA0B6" text-anchor="start">Logs</text>
+  <text x="1840" y="459" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#8EA0B6" text-anchor="end">Planned</text>
+  </g>
+  <g data-node="Akvorado">
+  <rect x="1550" y="496" width="300" height="48" rx="6" fill="#10261A" stroke="#4ADE80" stroke-width="1.3"/>
+  <text x="1560" y="515" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Akvorado</text>
+  <text x="1560" y="531" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Flow analytics</text>
+  <text x="1840" y="515" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#4ADE80" text-anchor="end">Running in lab</text>
+  </g>
+  <path data-kind="user" d="M384 432 L426 432" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <path data-kind="user" d="M754 432 L796 432" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <path data-kind="user" d="M1124 432 L1166 432" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <path data-kind="user" d="M1494 432 L1536 432" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <path data-kind="repl" d="M1700.0 256 L1700.0 228 L220.0 228 L220.0 256" fill="none" stroke="#C084FC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
+  <rect x="809.1" y="221.5" width="301.9" height="16.5" rx="3" fill="#0B1220" stroke="none" stroke-width="0"/>
+  <text x="960" y="232" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C084FC" text-anchor="middle" data-kind="repl">Feedback: observed state back to the source of truth</text>
+  
+  <!-- ====== TARGETS ====== -->
+  <rect x="40" y="660" width="1840" height="128" rx="14" fill="#0F2226" stroke="#3FB3A3" stroke-width="1.5"/>
+  <text x="58" y="686" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#7FD6CA" text-anchor="start" letter-spacing="1.2">TARGETS</text>
+  <g data-node="Juniper QFX">
+  <rect x="64" y="700" width="430" height="60" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="74" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Juniper QFX</text>
+  <text x="74" y="735" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Spine-leaf fabric, EVPN-VXLAN</text>
+  </g>
+  <g data-node="Juniper MX">
+  <rect x="510" y="700" width="430" height="60" rx="6" fill="#1A2539" stroke="#34445E" stroke-width="1"/>
+  <text x="520" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E5EAF2" text-anchor="start">Juniper MX</text>
+  <text x="520" y="735" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#A9B6C8" text-anchor="start">Edge routing</text>
+  </g>
+  <g data-node="Juniper SRX">
+  <rect x="956" y="700" width="430" height="60" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="966" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#A9B6C8" text-anchor="start">Juniper SRX</text>
+  <text x="966" y="735" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#8EA0B6" text-anchor="start">Security policy</text>
+  <text x="1376" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#8EA0B6" text-anchor="end">Planned</text>
+  </g>
+  <g data-node="OpenStack Neutron">
+  <rect x="1402" y="700" width="430" height="60" rx="6" fill="#131C2E" stroke="#8EA0B6" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="1412" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#A9B6C8" text-anchor="start">OpenStack Neutron</text>
+  <text x="1412" y="735" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#8EA0B6" text-anchor="start">Networks, subnets, security groups via Terraform / Ansible</text>
+  <text x="1822" y="719" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#8EA0B6" text-anchor="end">Planned</text>
+  </g>
+  <path data-kind="mgmt" d="M1330.0 608 L1330.0 700" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <text x="1338.0" y="640" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#94A3B8" text-anchor="start" data-kind="mgmt">push changes</text>
+  <path data-kind="data" d="M1700.0 700 L1700.0 608" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <text x="1708.0" y="640" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#4ADE80" text-anchor="start" data-kind="data">metrics, logs, flows</text>
+  
+  <!-- ====== LEGEND ====== -->
+  <path d="M40 832 L80 832" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#m-user)"/>
+  <text x="90" y="836" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Workflow</text>
+  <path d="M173.875 832 L213.875 832" fill="none" stroke="#C084FC" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 4" marker-end="url(#m-repl)"/>
+  <text x="223.875" y="836" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Feedback</text>
+  <path d="M309.484375 832 L349.484375 832" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#m-mgmt)"/>
+  <text x="359.484375" y="836" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Change push / pipeline</text>
+  <path d="M520.34375 832 L560.34375 832" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linejoin="round" marker-end="url(#m-data)"/>
+  <text x="570.34375" y="836" font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A9B6C8" text-anchor="start">Telemetry</text>
+</svg>

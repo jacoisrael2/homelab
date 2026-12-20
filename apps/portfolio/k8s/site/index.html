@@ -139,6 +139,7 @@ button:focus-visible,a:focus-visible{outline:var(--ds-focus);outline-offset:2px}
 .topo figcaption{padding:12px 18px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
 .lab .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .lab .acts .btn{background:var(--on);color:var(--yel);border-color:var(--on)}
+.lab .sub{color:inherit;opacity:.8;max-width:70ch}
 .lab h3.pub{margin:44px 0 16px;font:700 clamp(22px,2.4vw,28px)/1.1 var(--ds-font-display)}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .svc section{background:var(--on);color:var(--yel);border-radius:var(--ds-radius-m);padding:18px 20px}
@@ -372,6 +373,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a class="btn" href="https://github.com/jacoisrael2/homelab" rel="noopener" data-i="l9">Código no GitHub</a>
     </div>
 
+    <h3 class="pub" data-i="q0">Automação de rede</h3>
+    <p class="sub" data-i="q1">O fluxo que estudo no lab antes de levar para produção: a fonte da verdade guarda a intenção, as configurações são geradas por templates, validadas em um lab containerlab e só então aplicadas com rollback automático.</p>
+    <figure class="topo">
+      <div class="scroll">
+        <img class="t-light" src="network-automation-workflow.svg" width="1920" height="900" loading="lazy" alt="Fluxo de automação de rede: fonte da verdade, render, validação no lab, deploy e observabilidade" data-i-alt="qa">
+        <img class="t-dark" src="network-automation-workflow-dark.svg" width="1920" height="900" loading="lazy" alt="Fluxo de automação de rede: fonte da verdade, render, validação no lab, deploy e observabilidade" data-i-alt="qa">
+      </div>
+      <figcaption data-i="q2">Blocos preenchidos já rodam no lab; os tracejados estão planejados.</figcaption>
+    </figure>
+
+    <h3 class="pub" data-i="q3">Servidor de laboratório</h3>
+    <p class="sub" data-i="q4">Um servidor ESXi dedicado (Xeon de 18 cores, 128 GB) hospeda OpenStack, EVE-NG, containerlab e um simulador de fabric, com uma rede virtual isolada para os testes.</p>
+    <figure class="topo">
+      <div class="scroll">
+        <img class="t-light" src="esxi-lab.svg" width="1600" height="900" loading="lazy" alt="Servidor ESXi do lab: hardware, datastores, redes virtuais e VMs" data-i-alt="qb">
+        <img class="t-dark" src="esxi-lab-dark.svg" width="1600" height="900" loading="lazy" alt="Servidor ESXi do lab: hardware, datastores, redes virtuais e VMs" data-i-alt="qb">
+      </div>
+      <figcaption data-i="q5">Hipervisor do lab: as VMs ligam por cenário, com um vSwitch isolado da rede de casa.</figcaption>
+    </figure>
+
     <h3 class="pub" data-i="p0">O que está publicado no lab</h3>
     <div class="svc">
       <section>
@@ -382,6 +403,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><b>Infrahub</b> · <span data-i="p4">infraestrutura como dados</span></li>
           <li><b>Akvorado</b> · <span data-i="p5">coletor e análise de flows</span></li>
           <li><b>Zabbix e Grafana</b> · <span data-i="p6">monitoramento</span></li>
+          <li><b>containerlab e EVE-NG</b> · <span data-i="p19">validação de configs Juniper no lab</span></li>
         </ul>
       </section>
       <section>
@@ -392,6 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><b>CloudNativePG</b> · <span data-i="p10">PostgreSQL com réplicas</span></li>
           <li><b>HashiCorp Vault</b> · <span data-i="p11">gestão de segredos</span></li>
           <li><b>Homarr</b> · <span data-i="p12">painel do lab</span></li>
+          <li><b>OpenStack</b> · <span data-i="p20">nuvem de testes para Neutron</span></li>
         </ul>
       </section>
       <section>
@@ -485,6 +508,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     l5: ['CNI and NetworkPolicy'],
     l6: ['Homelab topology: from users and the internet to the cluster, the database and the management host.'],
     l7: ['Interactive topology'], l8: ['Full-screen diagram'], l9: ['Code on GitHub'],
+    q0: ['Network automation'],
+    q1: ['The workflow I study in the lab before taking it to production: the source of truth holds the intent, configurations are generated from templates, validated in a containerlab lab and only then applied with automatic rollback.'],
+    q2: ['Filled blocks already run in the lab; dashed ones are planned.'],
+    q3: ['Lab server'],
+    q4: ['A dedicated ESXi server (18-core Xeon, 128 GB) hosts OpenStack, EVE-NG, containerlab and a fabric simulator, with an isolated virtual network for tests.'],
+    q5: ['Lab hypervisor: VMs are powered on per scenario, with a virtual switch isolated from the home network.'],
+    qa: ['Network automation workflow: source of truth, render, lab validation, deploy and observability'],
+    qb: ['ESXi lab server: hardware, datastores, virtual networks and VMs'],
+    p19: ['validating Juniper configs in the lab'], p20: ['test cloud for Neutron'],
     la: ['Homelab topology: a 3-node Talos Linux cluster behind Traefik and a Cloudflare Tunnel, with a Raspberry Pi 5 for management'],
     p0: ['What is published in the lab'],
     p1: ['Network and data center'], p2: ['network source of truth and automation'], p3: ['inventory and IPAM'], p4: ['infrastructure as data'],

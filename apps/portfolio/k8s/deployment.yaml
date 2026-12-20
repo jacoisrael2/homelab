@@ -53,6 +53,7 @@ spec:
               - configMap: {name: portfolio-site}
               - configMap: {name: portfolio-assets}
               - configMap: {name: portfolio-topology}
+              - configMap: {name: portfolio-diagrams}
         - name: conf
           configMap: {name: portfolio-nginx}
         - name: tmp
