@@ -1,0 +1,7 @@
+# Entry point reconciled by the flux-system Kustomization (path: ./clusters/homelab).
+# Only the files listed here are applied; tooling folders next to it (argocd/, vault/) are ignored.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - flux-system
+  - apps/portfolio.yaml
