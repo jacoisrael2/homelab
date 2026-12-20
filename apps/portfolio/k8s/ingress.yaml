@@ -1,0 +1,15 @@
+# Público: jaconetops.net e www chegam pelo Cloudflare Tunnel -> Traefik (namespace traefik).
+# Sem bloco tls: o HTTPS público termina na borda do Cloudflare (mesmo padrão do nautobot-public).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portfolio
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: jaconetops.net
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: portfolio, port: {number: 80}}}}]}
+    - host: www.jaconetops.net
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: portfolio, port: {number: 80}}}}]}
+    - host: portfolio.jaco.lab
+      http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: portfolio, port: {number: 80}}}}]}

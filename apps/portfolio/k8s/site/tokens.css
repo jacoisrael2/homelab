@@ -1,0 +1,94 @@
+/* Design system "NetDevOps" — preto e amarelo claro, tema escuro e claro.
+   Fonte única dos tokens: index.html e design-system.html importam este arquivo.
+   Use sempre os tokens semânticos (--ds-bg, --ds-fg, --ds-accent...) nos componentes;
+   a paleta crua (--ds-black, --ds-yellow-*) só aparece aqui dentro. */
+
+:root{
+  /* Paleta crua */
+  --ds-black:#0a0a0a;
+  --ds-gray-900:#141414;
+  --ds-gray-850:#1d1d1d;
+  --ds-gray-800:#2b2b2b;
+  --ds-gray-400:#aaa69a;
+  --ds-gray-600:#5c584c;
+  --ds-paper:#fffdf5;        /* branco quente do tema claro */
+  --ds-paper-2:#f7f2dc;
+  --ds-paper-line:#e6dfc2;
+  --ds-white:#f6f3e6;
+
+  --ds-yellow-100:#fff9db;
+  --ds-yellow-200:#fff3b0;   /* amarelo claro: a cor da marca */
+  --ds-yellow-300:#ffe97a;   /* acento no tema escuro */
+  --ds-yellow-500:#e6c84a;
+  --ds-olive-700:#6b5900;    /* "amarelo" legível sobre fundo claro */
+
+  --ds-ok:#2f9e44;
+  --ds-warn:#e8590c;
+  --ds-down:#e03131;
+
+  /* Tipografia */
+  --ds-font-display:"Space Grotesk",Inter,system-ui,sans-serif;
+  --ds-font-body:Inter,system-ui,sans-serif;
+  --ds-font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --ds-size-display:clamp(36px,5.4vw,58px);
+  --ds-size-h2:clamp(30px,3.6vw,44px);
+  --ds-size-h3:20px;
+  --ds-size-body:16.5px;
+  --ds-size-small:14px;
+  --ds-size-code:14px;
+
+  /* Espaço, raio */
+  --ds-space-1:4px;--ds-space-2:8px;--ds-space-3:12px;--ds-space-4:16px;
+  --ds-space-5:24px;--ds-space-6:32px;--ds-space-7:48px;--ds-space-8:72px;
+  --ds-radius-s:6px;--ds-radius-m:10px;--ds-radius-l:14px;--ds-radius-pill:999px;
+
+  /* Campo amarelo: igual nos dois temas */
+  --ds-field:var(--ds-yellow-200);
+  --ds-on-field:var(--ds-black);
+}
+
+/* Tema escuro (padrão) */
+:root,:root[data-theme=dark]{
+  color-scheme:dark;
+  --ds-bg:var(--ds-black);
+  --ds-surface:var(--ds-gray-900);
+  --ds-surface-2:var(--ds-gray-850);
+  --ds-line:var(--ds-gray-800);
+  --ds-fg:var(--ds-white);
+  --ds-mute:var(--ds-gray-400);
+  --ds-accent:var(--ds-yellow-300);     /* botão principal, barras, foco */
+  --ds-on-accent:var(--ds-black);
+  --ds-emph:var(--ds-yellow-300);       /* números-chave e links em texto */
+  --ds-focus:2px solid var(--ds-yellow-300);
+  --ds-logo-sign:var(--ds-yellow-300);
+  --ds-logo-line:var(--ds-yellow-300);
+}
+
+/* Tema claro */
+:root[data-theme=light]{
+  color-scheme:light;
+  --ds-bg:var(--ds-paper);
+  --ds-surface:var(--ds-paper-2);
+  --ds-surface-2:#efe8c9;
+  --ds-line:var(--ds-paper-line);
+  --ds-fg:var(--ds-black);
+  --ds-mute:var(--ds-gray-600);
+  --ds-accent:var(--ds-black);
+  --ds-on-accent:var(--ds-yellow-200);
+  --ds-emph:var(--ds-olive-700);
+  --ds-focus:2px solid var(--ds-black);
+  --ds-logo-sign:var(--ds-olive-700);
+  --ds-logo-line:var(--ds-yellow-500);
+}
+
+/* Sem escolha salva: segue o sistema */
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    color-scheme:light;
+    --ds-bg:var(--ds-paper);--ds-surface:var(--ds-paper-2);--ds-surface-2:#efe8c9;--ds-line:var(--ds-paper-line);
+    --ds-fg:var(--ds-black);--ds-mute:var(--ds-gray-600);
+    --ds-accent:var(--ds-black);--ds-on-accent:var(--ds-yellow-200);--ds-emph:var(--ds-olive-700);
+    --ds-focus:2px solid var(--ds-black);
+    --ds-logo-sign:var(--ds-olive-700);--ds-logo-line:var(--ds-yellow-500);
+  }
+}

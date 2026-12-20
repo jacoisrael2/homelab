@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system NetDevOps</title>
+<meta name="claude:search" content="Design system reference for a NetDevOps personal website in black and light yellow. It lists colour tokens with hex values and contrast, the type scale, spacing, radius and live component previews such as buttons, tags, cards, code blocks and a network device tile. Looks like a black style guide page with yellow swatches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<script src="theme.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ds-bg);color:var(--ds-fg);font:var(--ds-size-body)/1.6 var(--ds-font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--ds-font-display);line-height:1.05;margin:0}
+h1{font-size:var(--ds-size-display)}
+h2{font-size:var(--ds-size-h2);margin-bottom:var(--ds-space-4)}
+h3{font-size:var(--ds-size-h3);margin-bottom:var(--ds-space-2)}
+p{margin:0 0 var(--ds-space-3);max-width:66ch}
+a{color:var(--ds-emph)}
+code{font-family:var(--ds-font-mono);font-size:var(--ds-size-code);overflow-wrap:anywhere}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--ds-field);color:var(--ds-on-field)}
+.top a{color:var(--ds-on-field)}
+.top p{font-size:18px}
+.scroll{display:flex;gap:18px;overflow-x:auto;margin-top:var(--ds-space-5)}
+.scroll a{flex:none;font-weight:600}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--ds-space-4)}
+.sw div{border:1px solid var(--ds-line);border-radius:var(--ds-radius-m);overflow:hidden;background:var(--ds-surface)}
+.sw i{display:block;height:92px}
+.sw b{display:block;padding:10px 12px 0;font-size:15px}
+.sw code{display:block;padding:0 12px;color:var(--ds-mute)}
+.sw small{display:block;padding:2px 12px 12px;color:var(--ds-mute);font-size:13px}
+.type div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--ds-space-4);align-items:baseline;padding-block:var(--ds-space-4);border-top:1px solid var(--ds-line)}
+.type span{color:var(--ds-mute);font-size:var(--ds-size-small)}
+@media(max-width:600px){.type div{grid-template-columns:1fr;gap:4px}}
+.sp{display:grid;gap:10px}
+.sp div{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;font-size:14px;color:var(--ds-mute)}
+.sp i{display:block;height:14px;background:var(--ds-accent);border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--ds-space-5)}
+.demo{background:var(--ds-surface);border:1px solid var(--ds-line);border-radius:var(--ds-radius-l);padding:var(--ds-space-5)}
+.demo>span{display:block;color:var(--ds-mute);font-size:13px;margin-bottom:var(--ds-space-4)}
+.row{display:flex;flex-wrap:wrap;gap:var(--ds-space-3);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:var(--ds-radius-m);font:600 16px var(--ds-font-body);border:1.5px solid var(--ds-fg);color:var(--ds-fg);background:none;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--ds-accent);border-color:var(--ds-accent);color:var(--ds-on-accent)}
+.btn:focus-visible{outline:var(--ds-focus);outline-offset:2px}
+.tag{border:1px solid var(--ds-line);border-radius:var(--ds-radius-pill);padding:5px 12px;font-size:14px}
+.tag.on{background:var(--ds-field);color:var(--ds-on-field);border-color:var(--ds-field)}
+.card{border-top:2px solid var(--ds-accent);padding-top:var(--ds-space-4)}
+.card .n{display:flex;gap:22px;margin-top:10px}
+.card .n b{display:block;font:700 32px/1 var(--ds-font-display);color:var(--ds-emph)}
+.card .n span{font-size:13px;color:var(--ds-mute)}
+.code{background:var(--ds-bg);border:1px solid var(--ds-line);border-radius:var(--ds-radius-m);padding:14px 16px;font:var(--ds-size-code)/1.55 var(--ds-font-mono);white-space:pre;overflow-x:auto}
+.code .k{color:var(--ds-emph)}.code .c{color:#777}
+.dev{display:inline-grid;gap:2px;background:linear-gradient(#1c1c1c,#050505);border-radius:8px;padding:10px 14px;min-width:150px;box-shadow:3px 5px 0 rgba(0,0,0,.35)}
+.dev b{font:700 15px var(--ds-font-display);color:#fff}
+.dev code{font-size:11px;color:var(--ds-yellow-200)}
+.dev .led{display:flex;gap:4px;margin-top:4px}.dev .led i{width:5px;height:5px;border-radius:50%;background:var(--ds-yellow-200)}.dev .led i.off{background:#3a3a3a}
+.st{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.st span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.rules li{margin-bottom:8px}
+.theme{width:44px;height:40px;border:1.5px solid var(--ds-on-field);border-radius:8px;background:none;color:var(--ds-on-field);cursor:pointer;display:grid;place-items:center;flex:none}
+.theme svg{width:20px;height:20px}
+.theme .sun,[data-theme=light] .theme .moon{display:none}[data-theme=light] .theme .sun{display:block}
+@media(prefers-color-scheme:light){:root:not([data-theme]) .theme .moon{display:none}:root:not([data-theme]) .theme .sun{display:block}}
+.hd{display:flex;justify-content:space-between;align-items:start;gap:16px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--ds-space-4);margin-top:var(--ds-space-5)}
+.pair div{border-radius:var(--ds-radius-l);padding:var(--ds-space-5);border:1px solid var(--ds-line)}
+.pair b{display:block;font:700 22px var(--ds-font-display);margin-bottom:6px}
+.pair span{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:var(--ds-radius-m);font-weight:600}
+footer{border-top:1px solid var(--ds-line);padding:22px max(5vw,16px);font-size:14px;color:var(--ds-mute)}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="hd"><h1>Design system NetDevOps</h1>
+    <button class="theme" type="button" aria-label="Tema claro · Light theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button></div>
+    <p>Preto e amarelo claro, em tema escuro e claro. Todos os valores vêm de <code>tokens.css</code>: trocar um token ali muda o site inteiro. Use o botão ao lado para alternar o tema.</p>
+    <nav class="scroll">
+      <a href="#logo">Logo</a><a href="#cores">Cores</a><a href="#tipo">Tipografia</a><a href="#espaco">Espaço e raio</a><a href="#componentes">Componentes</a><a href="#banner">Banner LinkedIn</a><a href="#regras">Regras de uso</a><a href="index.html">Voltar ao site</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="logo">
+  <div class="wrap">
+    <h2>Logo</h2>
+    <p>O monograma &lt;IP/&gt; junta as iniciais com a sintaxe de uma tag: rede tratada como código. Os sinais usam JetBrains Mono, o "IP" usa Space Grotesk 700 e o sublinhado amarelo marca a assinatura. Slogan: <b>Network as Code</b>.</p>
+    <div class="grid" style="margin-top:var(--ds-space-5)">
+      <div class="demo" style="background:#0a0a0a;border-color:#2b2b2b"><span style="color:#aaa69a">Fundo escuro · logo-dark.svg</span><img src="logo-dark.svg" alt="Logo IP, versão escura" style="height:72px;width:auto"></div>
+      <div class="demo" style="background:#fffdf5;border-color:#e6dfc2"><span style="color:#5c584c">Fundo claro · logo-light.svg</span><img src="logo-light.svg" alt="Logo IP, versão clara" style="height:72px;width:auto"></div>
+      <div class="demo"><span>Favicon · favicon.svg</span><div class="row"><img src="favicon.svg" alt="Favicon" style="height:64px"><img src="favicon.svg" alt="" style="height:32px"><img src="favicon.svg" alt="" style="height:16px"></div></div>
+    </div>
+    <h3 style="margin-top:var(--ds-space-6)">Logo animado</h3>
+    <p>Abertura do site: um container com a engrenagem da automação girando (4 s por volta), ligado por um link tracejado em movimento a um switch com quatro portas e LED piscando. Com "reduzir movimento" ligado no sistema, ele aparece parado.</p>
+    <div class="grid">
+      <div class="demo" style="background:#0a0a0a;border-color:#2b2b2b"><span style="color:#aaa69a">logo-animated-dark.svg</span><img src="logo-animated-dark.svg" alt="Logo animado, versão escura" style="width:100%;max-width:300px;height:auto"></div>
+      <div class="demo" style="background:#fffdf5;border-color:#e6dfc2"><span style="color:#5c584c">logo-animated-light.svg</span><img src="logo-animated-light.svg" alt="Logo animado, versão clara" style="width:100%;max-width:300px;height:auto"></div>
+    </div>
+    <ul class="rules" style="margin-top:var(--ds-space-5)">
+      <li>O &lt;IP/&gt; é o logo fixo (navegação, favicon, banner); o logo animado só aparece no topo do site.</li>
+      <li>Altura mínima de 24 px na tela; abaixo disso use o favicon.</li>
+      <li>Área livre em volta igual à altura do sublinhado multiplicada por três.</li>
+      <li>Não troque as fontes nem separe os sinais do "IP"; os SVGs já têm o texto convertido em curvas.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="cores">
+  <div class="wrap">
+    <h2>Cores</h2>
+    <div class="pair">
+      <div style="background:#0a0a0a;color:#f6f3e6;border-color:#2b2b2b"><b>Tema escuro</b>Fundo preto, texto branco quente, acento amarelo.<br><span style="background:#ffe97a;color:#0a0a0a">Botão principal</span></div>
+      <div style="background:#fffdf5;color:#0a0a0a;border-color:#e6dfc2"><b>Tema claro</b>Fundo papel, texto preto, botão preto com texto amarelo.<br><span style="background:#0a0a0a;color:#fff3b0">Botão principal</span></div>
+    </div>
+    <h3 style="margin-top:var(--ds-space-6)">Tokens semânticos · tema atual</h3>
+    <p class="sub" style="color:var(--ds-mute)">Contraste medido contra o fundo do tema atual. Os componentes usam só estes tokens.</p>
+    <div class="sw" id="sw"></div>
+    <h3 style="margin-top:var(--ds-space-6)">Paleta</h3>
+    <div class="sw" id="raw"></div>
+  </div>
+</section>
+
+<section class="band" id="tipo" style="background:var(--ds-surface)">
+  <div class="wrap type">
+    <h2>Tipografia</h2>
+    <div><span>Display · Space Grotesk 700 · 36–58px</span><h1 style="font-size:var(--ds-size-display)">Fabric EVPN-VXLAN</h1></div>
+    <div><span>Título · Space Grotesk 700 · 30–44px</span><h2 style="margin:0">Pipeline de mudança</h2></div>
+    <div><span>Subtítulo · Space Grotesk 700 · 20px</span><h3 style="margin:0">Migração para source of truth</h3></div>
+    <div><span>Corpo · Inter 400 · 16.5px</span><p style="margin:0">Toda mudança passa por PR, render, validação e verificação de estado.</p></div>
+    <div><span>Pequeno · Inter 400 · 14px</span><p style="margin:0;font-size:14px;color:var(--ds-mute)">Python · Ansible · Nautobot</p></div>
+    <div><span>Código · JetBrains Mono · 14px</span><code>show bgp l2vpn evpn summary</code></div>
+  </div>
+</section>
+
+<section class="band" id="espaco">
+  <div class="wrap grid">
+    <div>
+      <h2>Espaço</h2>
+      <div class="sp" id="sp"></div>
+    </div>
+    <div>
+      <h2>Raio</h2>
+      <div class="row">
+        <div class="demo" style="border-radius:var(--ds-radius-s);padding:18px">s · 6px</div>
+        <div class="demo" style="border-radius:var(--ds-radius-m);padding:18px">m · 10px</div>
+        <div class="demo" style="border-radius:var(--ds-radius-l);padding:18px">l · 14px</div>
+        <span class="tag">pill · 999px</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="componentes" style="background:var(--ds-surface)">
+  <div class="wrap">
+    <h2>Componentes</h2>
+    <div class="grid">
+      <div class="demo" style="background:var(--ds-bg)"><span>Botões</span>
+        <div class="row"><a class="btn pri" href="#componentes">Ver projetos</a><a class="btn" href="#componentes">GitHub</a></div>
+      </div>
+      <div class="demo" style="background:var(--ds-bg)"><span>Tags</span>
+        <div class="row"><span class="tag on">EVPN-VXLAN</span><span class="tag">Python</span><span class="tag">Ansible</span><span class="tag">Nautobot</span></div>
+      </div>
+      <div class="demo" style="background:var(--ds-bg)"><span>Card de projeto com números-chave</span>
+        <div class="card"><h3>Migração NetBox para Nautobot</h3><div class="n"><div><b>22</b><span>devices</span></div><div><b>2.556</b><span>interfaces</span></div><div><b>0</b><span>erros</span></div></div></div>
+      </div>
+      <div class="demo" style="background:var(--ds-bg)"><span>Bloco de código</span>
+<div class="code"><span class="k">segment</span>: app-web
+<span class="k">l2vni</span>: 10110  <span class="c"># exemplo</span></div>
+      </div>
+      <div class="demo" style="background:var(--ds-field);color:var(--ds-on-field)"><span style="color:var(--ds-on-field);opacity:.7">Device do diagrama sobre o campo amarelo</span>
+        <div class="row"><div class="dev"><b>leaf-01</b><code>fabric</code><div class="led"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div></div>
+      </div>
+      <div class="demo" style="background:var(--ds-bg)"><span>Status (diagramas e telemetria)</span>
+        <div class="st"><span style="--c:var(--ds-ok)">BGP established</span><span style="--c:var(--ds-warn)">Flapping</span><span style="--c:var(--ds-down)">VTEP down</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="banner" style="background:var(--ds-surface)">
+  <div class="wrap">
+    <h2>Banner LinkedIn</h2>
+    <p>1584 × 396 px (PNG em 2x, 3168 × 792, para ficar nítido após a compressão do LinkedIn), com os mesmos tokens: fundo do tema, campo amarelo claro com a fabric à direita e o texto no centro, longe da foto do perfil e do corte do celular.</p>
+    <img src="banner-dark.png" alt="Banner LinkedIn, versão escura" style="width:100%;height:auto;display:block;border:1px solid var(--ds-line);border-radius:var(--ds-radius-m)">
+    <img src="banner-light.png" alt="Banner LinkedIn, versão clara" style="width:100%;height:auto;display:block;border:1px solid var(--ds-line);border-radius:var(--ds-radius-m);margin-top:var(--ds-space-4)">
+    <div class="row" style="margin-top:var(--ds-space-5)"><a class="btn pri" href="banner.html">Abrir o banner com a área da foto</a><a class="btn" href="banner-dark.png">PNG escuro</a><a class="btn" href="banner-light.png">PNG claro</a></div>
+    <ul class="rules" style="margin-top:var(--ds-space-5)">
+      <li>Texto começa em x = 540 px: a foto cobre a faixa de 175 a 495 px na metade de baixo.</li>
+      <li>Título em Space Grotesk 56 px, nome em Inter 22 px no tom de ênfase, links em JetBrains Mono.</li>
+      <li>O campo amarelo ocupa os últimos 474 px e é igual nas duas versões.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="regras">
+  <div class="wrap">
+    <h2>Regras de uso</h2>
+    <ul class="rules">
+      <li>Componentes usam só tokens semânticos: <code>--ds-bg</code>, <code>--ds-fg</code>, <code>--ds-surface</code>, <code>--ds-accent</code>, <code>--ds-emph</code>. A paleta crua fica só no <code>tokens.css</code>.</li>
+      <li>O campo amarelo claro <code>--ds-field</code> é igual nos dois temas (hero, banda do homelab), sempre com texto preto por cima.</li>
+      <li>O acento muda com o tema: amarelo no escuro, preto no claro. Números-chave usam <code>--ds-emph</code>, que no claro vira oliva para continuar legível.</li>
+      <li>Nunca texto amarelo sobre fundo claro, nem amarelo sobre amarelo.</li>
+      <li>Sem escolha salva, o tema segue o sistema operacional; a escolha fica no navegador.</li>
+      <li>Verde, laranja e vermelho só para estado de rede, nunca decorativos.</li>
+      <li>Títulos em Space Grotesk, corpo em Inter, comandos e YAML em JetBrains Mono.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Design system NetDevOps · tokens em <code>apps/portfolio/site/tokens.css</code></footer>
+
+<script>
+{
+  const lum = h => { const c = h.replace('#', '').match(/../g).map(x => { const v = parseInt(x, 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return ((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(1); };
+  const sem = [['--ds-bg', 'Fundo'], ['--ds-surface', 'Painel'], ['--ds-surface-2', 'Painel elevado'], ['--ds-line', 'Borda'], ['--ds-fg', 'Texto'], ['--ds-mute', 'Texto secundário'], ['--ds-accent', 'Acento'], ['--ds-emph', 'Ênfase'], ['--ds-field', 'Campo amarelo']];
+  const raw = [['--ds-black', 'Preto'], ['--ds-gray-900', 'Cinza 900'], ['--ds-paper', 'Papel'], ['--ds-yellow-100', 'Amarelo 100'], ['--ds-yellow-200', 'Amarelo claro'], ['--ds-yellow-300', 'Amarelo 300'], ['--ds-olive-700', 'Oliva'], ['--ds-ok', 'Ok'], ['--ds-warn', 'Alerta'], ['--ds-down', 'Falha']];
+  const hex = v => { const c = document.createElement('i'); c.style.color = v; document.body.appendChild(c); const m = getComputedStyle(c).color.match(/\d+/g).slice(0, 3); c.remove(); return '#' + m.map(x => (+x).toString(16).padStart(2, '0')).join(''); };
+  const draw = () => {
+    const cs = getComputedStyle(document.documentElement), bg = hex(cs.getPropertyValue('--ds-bg').trim());
+    const card = ([t, n], withRatio) => { const v = hex(cs.getPropertyValue(t).trim()); const r = t === '--ds-bg' ? 'base' : t === '--ds-field' ? ratio(v, '#0a0a0a') + ':1 com texto preto' : ratio(v, bg) + ':1 sobre o fundo';
+      return `<div><i style="background:${v}"></i><b>${n}</b><code>${t} · ${v}</code>${withRatio ? `<small>${r}</small>` : ''}</div>`; };
+    document.getElementById('sw').innerHTML = sem.map(x => card(x, 1)).join('');
+    document.getElementById('raw').innerHTML = raw.map(x => card(x, 0)).join('');
+  };
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('sp').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(i => {
+    const v = cs.getPropertyValue('--ds-space-' + i).trim();
+    return `<div><code>space-${i} · ${v}</code><i style="width:${v}"></i></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>

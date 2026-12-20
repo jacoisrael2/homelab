@@ -1,0 +1,33 @@
+# Site estático servido por nginx sem build de imagem: o kustomize empacota os arquivos de
+# site/ em ConfigMaps (com hash no nome), então cada `kubectl apply -k` com mudança no site faz rollout sozinho.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: portfolio
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - networkpolicy.yaml
+configMapGenerator:
+  - name: portfolio-site
+    files:
+      - site/index.html
+      - site/cv.html
+      - site/design-system.html
+      - site/tokens.css
+      - site/theme.js
+      - site/banner.html
+      - site/logo-dark.svg
+      - site/logo-light.svg
+      - site/favicon.svg
+      - site/logo-animated-dark.svg
+      - site/logo-animated-light.svg
+  - name: portfolio-assets        # binários separados: cada ConfigMap tem limite de 1 MiB
+    files:
+      - site/banner-dark.png
+      - site/banner-light.png
+      - site/Israel_Pinheiro_Resume.pdf
+  - name: portfolio-nginx
+    files:
+      - default.conf=nginx.conf
