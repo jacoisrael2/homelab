@@ -45,7 +45,7 @@ before Flux sees it. Once a change is merged, the site updates within about two 
 The Homelab section of the home page shows the cluster topology and the network automation workflow
 (light and dark SVGs that follow the site theme), links to the interactive viewer and lists what is published in the lab. The diagrams in `k8s/topology/` are copies
 of the ones in `docs/img/`: after regenerating them there, copy `topology.svg`, `topology-dark.svg` and `topology.html`
-over. They are split across two ConfigMaps because each one is limited to 1 MiB.
+over, and bump the `?v=` value on the diagram URLs in `index.html`: Cloudflare keeps static files in the visitors' browsers for 4 hours, so a changed image under the same URL looks stale. They are split across two ConfigMaps because each one is limited to 1 MiB.
 
 ## Editing
 
