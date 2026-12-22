@@ -5,6 +5,7 @@ metadata:
   namespace: wake-on-lan
 spec:
   replicas: 1
+  strategy: {type: Recreate}   # hostNetwork: old and new pod would fight for the port
   selector:
     matchLabels: {app: wake-on-lan}
   template:
