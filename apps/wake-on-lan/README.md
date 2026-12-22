@@ -6,6 +6,7 @@ on the LAN only and shown as a tile in the Homarr dashboard.
 
 - Runs with `hostNetwork` so the broadcast frame reaches the physical LAN
   (a pod network would not forward it).
+- The magic packet is sent twice: as UDP broadcast and as a bare Ethernet frame (EtherType 0x0842), which some NICs require. The container runs as root with only `CAP_NET_RAW` for that.
 - Status is a TCP check against the target, not ICMP, so it needs no extra privileges.
 - Delivered by Flux from `k8s/`.
 

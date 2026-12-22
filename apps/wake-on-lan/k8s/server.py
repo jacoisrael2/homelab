@@ -25,9 +25,36 @@ def is_up():
         return False
 
 
+def default_iface():
+    with open("/proc/net/route") as f:
+        for line in f.readlines()[1:]:
+            parts = line.split()
+            if parts[1] == "00000000":
+                return parts[0]
+    return None
+
+
+def send_raw(raw, packet):
+    """Magic packet as a bare Ethernet frame (EtherType 0x0842), as NAS tools send it.
+    Some NICs only wake on this form. Sent to broadcast and to the target MAC."""
+    iface = os.environ.get("WOL_IFACE") or default_iface()
+    if not iface:
+        return
+    with open(f"/sys/class/net/{iface}/address") as f:
+        src = bytes.fromhex(f.read().strip().replace(":", ""))
+    with socket.socket(socket.AF_PACKET, socket.SOCK_RAW) as s:
+        s.bind((iface, 0))
+        for dst in (b"\xff" * 6, raw):
+            s.send(dst + src + b"\x08\x42" + packet)
+
+
 def send_magic():
     raw = bytes.fromhex(MAC.replace(":", ""))
     packet = b"\xff" * 6 + raw * 16
+    try:
+        send_raw(raw, packet)
+    except OSError as e:
+        print("raw frame failed:", e, flush=True)
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
         for port in (9, 7):
