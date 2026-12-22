@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: wake-on-lan
+  labels:
+    # hostNetwork is required so the broadcast frame leaves on the node's LAN
+    pod-security.kubernetes.io/enforce: privileged
