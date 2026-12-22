@@ -26,7 +26,7 @@ kubectl -n wake-on-lan create secret generic wol-target \
 | Path | Purpose |
 |---|---|
 | `/` | Status page with the power-on button |
-| `/wake` | Sends the magic packet (ignored if the host is already up) |
+| `POST /wake` | Sends the magic packet. Ignored if the host is already up, rate limited, and rejected unless same-origin and addressed to an allowed host (`WOL_ALLOWED_HOSTS`) |
 | `/status` | `{"up": true|false}` |
 
 The target needs Wake-on-LAN enabled in its firmware (often "Wake on PCI-E / LAN")

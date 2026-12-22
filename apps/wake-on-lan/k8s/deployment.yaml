@@ -20,6 +20,7 @@ spec:
           env:
             - {name: PORT, value: "8765"}
             - {name: WOL_NAME, value: "Lab server (ESXi)"}
+            - {name: WOL_ALLOWED_HOSTS, value: "wol.jaco.lab"}
           envFrom:
             # WOL_MAC, WOL_HOST, WOL_BROADCAST: created out of band, see README
             - secretRef: {name: wol-target}

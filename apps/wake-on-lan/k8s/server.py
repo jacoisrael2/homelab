@@ -1,7 +1,7 @@
 """Tiny Wake-on-LAN gateway.
 
-GET /        status page (TCP reachability of the target) with a wake button
-GET /wake    sends a magic packet and redirects back to the status page
+GET /        status page (TCP reachability of the target) with a power-on button
+POST /wake   sends a magic packet (same-origin only) and redirects to the status page
 GET /status  JSON, for monitors
 """
 import json, os, socket, time
@@ -13,6 +13,7 @@ BCAST = os.environ.get("WOL_BROADCAST", "255.255.255.255")
 CHECK_PORT = int(os.environ.get("WOL_CHECK_PORT", "443"))
 NAME = os.environ.get("WOL_NAME", "Server")
 COOLDOWN = 15
+ALLOWED_HOSTS = {h.strip() for h in os.environ.get("WOL_ALLOWED_HOSTS", "wol.jaco.lab").split(",")}
 last_sent = 0.0
 
 
@@ -38,7 +39,7 @@ PAGE = """<!doctype html><meta charset=utf-8>
 <title>{name}</title>{refresh}
 <style>body{{font:16px system-ui;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;height:100vh;margin:0}}
 .c{{text-align:center}}.d{{width:14px;height:14px;border-radius:50%;display:inline-block;background:{color};margin-right:8px}}
-a.b{{display:inline-block;margin-top:18px;padding:12px 28px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600}}
+.b{{display:inline-block;margin-top:18px;padding:12px 28px;border-radius:8px;background:#2563eb;color:#fff;border:0;font:inherit;font-weight:600;cursor:pointer}}
 small{{display:block;margin-top:14px;opacity:.7}}</style>
 <div class=c><h2>{name}</h2><p><span class=d></span>{state}</p>{action}<small>{note}</small></div>"""
 
@@ -58,18 +59,26 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def do_POST(self):
+        global last_sent
+        host = (self.headers.get("Host") or "").split(":")[0]
+        origin = self.headers.get("Origin")
+        site = self.headers.get("Sec-Fetch-Site", "same-origin")
+        if host not in ALLOWED_HOSTS or site not in ("same-origin", "none") or (
+                origin and origin.split("://", 1)[-1] != self.headers.get("Host")):
+            return self.reply(403, "forbidden", "text/plain")
+        if self.path.split("?")[0] != "/wake":
+            return self.reply(404, "not found", "text/plain")
+        if not is_up() and time.time() - last_sent > COOLDOWN:
+            send_magic()
+            last_sent = time.time()
+        return self.reply(303, "", extra={"Location": "/?sent=1"})
+
     def do_GET(self):
         global last_sent
         path = self.path.split("?")[0]
         if path == "/status":
             return self.reply(200, json.dumps({"up": is_up()}), "application/json")
-        if path == "/wake":
-            if is_up():
-                pass
-            elif time.time() - last_sent > COOLDOWN:
-                send_magic()
-                last_sent = time.time()
-            return self.reply(303, "", extra={"Location": "/?sent=1"})
         if path == "/":
             up = is_up()
             sent = "sent=1" in self.path and time.time() - last_sent < 300
@@ -79,7 +88,7 @@ class H(BaseHTTPRequestHandler):
                 args = ("starting, this takes a few minutes", "#f59e0b", "", "Magic packet sent",
                         '<meta http-equiv=refresh content=10>')
             else:
-                args = ("offline", "#ef4444", '<a class=b href=/wake>Power on</a>', "", "")
+                args = ("offline", "#ef4444", '<form method=post action=/wake><button class=b>Power on</button></form>', "", "")
             state, color, action, note, refresh = args
             return self.reply(200, PAGE.format(name=NAME, state=state, color=color,
                                                action=action, note=note, refresh=refresh))
