@@ -19,7 +19,7 @@ last_sent = 0.0
 
 def is_up():
     try:
-        with socket.create_connection((HOST, CHECK_PORT), timeout=1.5):
+        with socket.create_connection((HOST, CHECK_PORT), timeout=1.0):
             return True
     except OSError:
         return False
@@ -77,6 +77,8 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         global last_sent
         path = self.path.split("?")[0]
+        if path == "/healthz":
+            return self.reply(200, "ok", "text/plain")
         if path == "/status":
             return self.reply(200, json.dumps({"up": is_up()}), "application/json")
         if path == "/":

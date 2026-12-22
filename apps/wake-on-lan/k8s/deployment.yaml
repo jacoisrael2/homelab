@@ -26,7 +26,8 @@ spec:
             # WOL_MAC, WOL_HOST, WOL_BROADCAST: created out of band, see README
             - secretRef: {name: wol-target}
           readinessProbe:
-            httpGet: {path: /status, port: 8765}
+            httpGet: {path: /healthz, port: 8765}
+            timeoutSeconds: 3
           resources:
             requests: {cpu: 10m, memory: 24Mi}
             limits: {memory: 64Mi}
