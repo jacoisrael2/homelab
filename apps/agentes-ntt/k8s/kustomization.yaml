@@ -7,3 +7,17 @@ resources:
   - serviceaccount.yaml
   - networkpolicy.yaml
   - cilium-egress.yaml
+  - hermes-pvc.yaml
+  - hermes-deployment.yaml
+configMapGenerator:
+  - name: hermes-seed
+    namespace: agentes-ntt
+    files:
+      - hermes/config.yaml
+      - hermes/SOUL.base.md
+      - hermes/alert-with-customer.md
+      - hermes/alert-without-customer.md
+  - name: hermes-flags
+    namespace: agentes-ntt
+    literals:
+      - ALERTA_MOSTRAR_CLIENTE=true   # true: alerts name the customer of the ticket; false: ticket number only

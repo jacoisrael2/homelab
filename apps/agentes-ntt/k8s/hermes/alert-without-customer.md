@@ -1,0 +1,1 @@
+- In alerts, never name the customer. Identify the case by its ticket number only.

@@ -1,0 +1,31 @@
+# PLAN B, not referenced by any kustomization. Use only if the unprivileged start fails.
+# The image starts s6 as root, does usermod/chown on /opt/data and then drops each service to UID 10000.
+# Apply as a strategic-merge patch on hermes-deployment.yaml. Needs Pod Security to stay in warn/audit,
+# because "restricted" forbids root and added capabilities.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hermes
+  namespace: agentes-ntt
+spec:
+  template:
+    spec:
+      securityContext:
+        runAsNonRoot: false
+        runAsUser: 0
+        runAsGroup: 0
+        fsGroup: 10000
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: seed-config
+          securityContext:
+            runAsUser: 10000
+            runAsGroup: 10000
+      containers:
+        - name: hermes
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false   # set back to true only after finding out what s6 writes
+            capabilities:
+              drop: [ALL]
+              add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]

@@ -1,0 +1,15 @@
+# Hermes state (config, sessions, memory, skills, state.db). New volume, separate from the one in the agente-ntt namespace.
+# prune: disabled keeps Flux from deleting the data if this file is ever removed from Git.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hermes-data
+  namespace: agentes-ntt
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 4Gi

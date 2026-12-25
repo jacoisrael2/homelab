@@ -1,5 +1,6 @@
 # Egress allow-list: cluster DNS, and HTTPS to api.anthropic.com and api.telegram.org only.
-# The DNS rule with matchPattern "*" is what lets Cilium learn the IPs behind the FQDN rule below.
+# The DNS rule only answers the two allowed names, so DNS cannot be used as an exfiltration channel;
+# the same answers are what lets Cilium learn the IPs behind the FQDN rule below.
 # Add Microsoft Graph, the TAC portal and the ticket platform as separate rules when their phase starts.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -19,7 +20,8 @@ spec:
             - {port: "53", protocol: TCP}
           rules:
             dns:
-              - matchPattern: "*"
+              - matchName: api.anthropic.com
+              - matchName: api.telegram.org
     - toFQDNs:
         - matchName: api.anthropic.com
         - matchName: api.telegram.org

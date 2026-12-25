@@ -1,0 +1,106 @@
+# Hermes Agent gateway (Nous Research). Outbound only: long polling to Telegram, HTTPS to the Anthropic API.
+# No Service and no Ingress: nothing reaches this pod from the network.
+# Attempt 1: fully unprivileged. The image documents a root start (s6 init does usermod/chown), so this may not boot;
+# the fallback is in apps/agentes-ntt/plan-b/.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hermes
+  namespace: agentes-ntt
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                 # RWO volume and SQLite state: never two pods at once
+  selector:
+    matchLabels:
+      app: hermes
+  template:
+    metadata:
+      labels:
+        app: hermes
+    spec:
+      serviceAccountName: agentes
+      automountServiceAccountToken: false
+      dnsConfig:
+        options:
+          - {name: ndots, value: "1"}   # names with a dot resolve as absolute first; see the FQDN allow-list
+      nodeSelector:
+        kubernetes.io/hostname: talos-01
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        runAsGroup: 10000
+        fsGroup: 10000
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: seed-config
+          image: nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
+          command: ["sh", "-c"]
+          args:
+            - |
+              set -eu
+              cp /seed/config.yaml /opt/data/config.yaml
+              # SOUL.md = base rules + one alert rule picked by the flag. No customer name is ever written here.
+              if [ "$ALERTA_MOSTRAR_CLIENTE" = "true" ]; then extra=alert-with-customer.md; else extra=alert-without-customer.md; fi
+              cat /seed/SOUL.base.md "/seed/$extra" > /opt/data/SOUL.md
+          env:
+            - name: ALERTA_MOSTRAR_CLIENTE
+              valueFrom:
+                configMapKeyRef: {name: hermes-flags, key: ALERTA_MOSTRAR_CLIENTE}
+          resources:
+            requests: {cpu: 10m, memory: 32Mi}
+            limits: {cpu: 100m, memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: data, mountPath: /opt/data}
+            - {name: seed, mountPath: /seed, readOnly: true}
+      containers:
+        - name: hermes
+          image: nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f   # v1.1.1 (manifest list, verified against Docker Hub)
+          args: ["gateway", "run"]
+          env:
+            - {name: HERMES_UID, value: "10000"}
+            - {name: HERMES_GID, value: "10000"}
+            - {name: HERMES_TIMEZONE, value: America/Sao_Paulo}
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: {name: hermes-anthropic, key: ANTHROPIC_API_KEY}
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: hermes-telegram, key: TELEGRAM_BOT_TOKEN}
+            - name: TELEGRAM_ALLOWED_USERS      # numeric Telegram user id; empty means everyone is denied
+              valueFrom:
+                secretKeyRef: {name: hermes-telegram, key: TELEGRAM_ALLOWED_USERS}
+          resources:
+            requests: {cpu: 200m, memory: 768Mi}
+            limits: {cpu: "1", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          # No liveness or startup probe on the first boot: a restart loop would hide the real error.
+          # The image ships no HEALTHCHECK. `hermes gateway status` is the documented CLI check, but its exit
+          # codes are NOT confirmed (docs only mention exit 75 for a degraded gateway and a 60s heartbeat file
+          # whose path is unknown). Readiness is informational only: nothing routes traffic to this pod.
+          readinessProbe:
+            exec: {command: ["hermes", "gateway", "status"]}
+            periodSeconds: 30
+            failureThreshold: 3
+            timeoutSeconds: 15
+          volumeMounts:
+            - {name: data, mountPath: /opt/data}
+            - {name: tmp, mountPath: /tmp}
+            - {name: run-hermes, mountPath: /run/hermes-service}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: hermes-data}
+        - name: tmp
+          emptyDir: {}
+        - name: run-hermes
+          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+        - name: seed
+          configMap:
+            name: hermes-seed
