@@ -1,7 +1,8 @@
 # Hermes Agent gateway (Nous Research). Outbound only: long polling to Telegram, HTTPS to the Anthropic API.
 # No Service and no Ingress: nothing reaches this pod from the network.
-# Attempt 1: fully unprivileged. The image documents a root start (s6 init does usermod/chown), so this may not boot;
-# the fallback is in apps/agentes-ntt/plan-b/.
+# Runs unprivileged: the main container is non-root with a read-only root filesystem and no capabilities.
+# Only the short-lived fix-run init container runs as root (CAP_CHOWN only) to hand the in-memory /run to uid 10000,
+# which the s6-overlay preinit requires. Fallback if this ever stops booting: apps/agentes-ntt/plan-b/.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -33,6 +34,23 @@ spec:
         fsGroup: 10000
         seccompProfile: {type: RuntimeDefault}
       initContainers:
+        # s6-overlay preinit refuses to boot non-root when /run is owned by uid 0. This init container hands the
+        # in-memory /run volume to uid/gid 10000. It is the only container that runs as root, with CHOWN only.
+        - name: fix-run
+          image: nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
+          command: ["sh", "-c", "chmod 0755 /run && chown 10000:10000 /run"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 100m, memory: 32Mi}
+          securityContext:
+            runAsNonRoot: false
+            runAsUser: 0
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL], add: [CHOWN]}
+          volumeMounts:
+            - {name: run, mountPath: /run}
         - name: seed-config
           image: nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f
           command: ["sh", "-c"]
@@ -62,6 +80,7 @@ spec:
           image: nousresearch/hermes-agent@sha256:ddd4943cdf27b97202d3d045490bc4413cddfffd7d91ba7b04f06964b977ec6f   # v1.1.1 (manifest list, verified against Docker Hub)
           args: ["gateway", "run"]
           env:
+            - {name: S6_READ_ONLY_ROOT, value: "1"}   # read-only root: s6 copies its scripts into the tmpfs at /run
             - {name: HERMES_UID, value: "10000"}
             - {name: HERMES_GID, value: "10000"}
             - {name: HERMES_TIMEZONE, value: America/Sao_Paulo}
@@ -93,14 +112,14 @@ spec:
           volumeMounts:
             - {name: data, mountPath: /opt/data}
             - {name: tmp, mountPath: /tmp}
-            - {name: run-hermes, mountPath: /run/hermes-service}
+            - {name: run, mountPath: /run}
       volumes:
         - name: data
           persistentVolumeClaim: {claimName: hermes-data}
         - name: tmp
           emptyDir: {}
-        - name: run-hermes
-          emptyDir: {medium: Memory, sizeLimit: 16Mi}
+        - name: run
+          emptyDir: {medium: Memory, sizeLimit: 64Mi}
         - name: seed
           configMap:
             name: hermes-seed
