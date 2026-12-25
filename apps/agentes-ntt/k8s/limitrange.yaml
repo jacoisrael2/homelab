@@ -1,0 +1,14 @@
+# Defaults for containers that do not declare resources, plus a per-container cap.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: agentes-ntt
+  namespace: agentes-ntt
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 50m, memory: 128Mi}
+      default: {cpu: 500m, memory: 512Mi}
+      max: {cpu: "1", memory: 2Gi}
+    - type: PersistentVolumeClaim
+      max: {storage: 5Gi}

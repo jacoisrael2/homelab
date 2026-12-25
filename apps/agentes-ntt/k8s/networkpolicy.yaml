@@ -1,0 +1,10 @@
+# Default deny for every pod in the namespace, in both directions.
+# Allowed traffic is added one policy at a time (see cilium-egress.yaml).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: agentes-ntt
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]

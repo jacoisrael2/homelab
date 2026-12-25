@@ -1,0 +1,14 @@
+# Namespace for the AI agents that work on the ticket platform data (tickets, Outlook, TAC cases).
+# PSA runs in warn/audit mode only for now; switch to enforce once the first workload is known to pass.
+# prune: disabled keeps Flux from ever deleting the namespace (and the PVCs inside it) if a manifest is removed from Git.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agentes-ntt
+  labels:
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/audit-version: latest
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled

@@ -1,0 +1,28 @@
+# Egress allow-list: cluster DNS, and HTTPS to api.anthropic.com and api.telegram.org only.
+# The DNS rule with matchPattern "*" is what lets Cilium learn the IPs behind the FQDN rule below.
+# Add Microsoft Graph, the TAC portal and the ticket platform as separate rules when their phase starts.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: egress-anthropic
+  namespace: agentes-ntt
+spec:
+  endpointSelector: {}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - {port: "53", protocol: UDP}
+            - {port: "53", protocol: TCP}
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toFQDNs:
+        - matchName: api.anthropic.com
+        - matchName: api.telegram.org
+      toPorts:
+        - ports:
+            - {port: "443", protocol: TCP}

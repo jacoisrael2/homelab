@@ -1,0 +1,17 @@
+# Hard ceiling for everything in the namespace. Sized for a few small agents, not for local models.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: agentes-ntt
+  namespace: agentes-ntt
+spec:
+  hard:
+    pods: "10"
+    requests.cpu: "1"
+    requests.memory: 2Gi
+    limits.cpu: "2"
+    limits.memory: 4Gi
+    persistentvolumeclaims: "3"
+    requests.storage: 10Gi
+    services.nodeports: "0"
+    services.loadbalancers: "0"
