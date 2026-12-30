@@ -1,0 +1,15 @@
+# The Flux default policies in this namespace only allow in-namespace traffic, which blocks the
+# API server from reaching the CloudNativePG admission webhook. Allow it on the webhook port.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-cnpg-webhook
+  namespace: flux-system
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudnative-pg
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - {port: 9443, protocol: TCP}
