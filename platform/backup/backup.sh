@@ -41,6 +41,7 @@ dump(){ local f=db/$1.sql.gz m=$2; shift 2; "$@" | gzip > "$f" && gzip -t "$f" &
 pg(){ K exec -n $1 $2 -- sh -c 'export PGPASSWORD="$POSTGRES_PASSWORD"; exec pg_dumpall -U "${POSTGRES_USER:-postgres}" -h 127.0.0.1'; }
 pg_netbox(){ K exec -n netbox netbox-postgresql-0 -- sh -c 'export PGPASSWORD="$(cat "$POSTGRES_POSTGRES_PASSWORD_FILE")"; exec pg_dumpall -U postgres -h 127.0.0.1'; }
 pg_infrahub(){ K exec -n infrahub infrahub-postgresql-0 -- sh -c 'export PGPASSWORD="$POSTGRES_PASSWORD"; exec pg_dump -h 127.0.0.1 -U "$POSTGRES_USER" --create "$POSTGRES_DATABASE"'; }
+pg_main(){ K exec -n postgres "$(K -n postgres get cluster pg-main -o jsonpath='{.status.currentPrimary}')" -c postgres -- pg_dumpall -U postgres; }
 pg_dci(){ K exec -n dc-insight dc-insight-postgres-1 -c postgres -- pg_dumpall; }
 maria(){ K exec -n zabbix-lab zabbix-db-0 -- sh -c 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" exec mariadb-dump -uroot --all-databases --single-transaction --routines --triggers --events'; }
 ch_q(){ K exec -n flow-lab clickhouse-0 -- clickhouse-client "$@"; }
@@ -66,6 +67,10 @@ gitlab_etc(){ K exec -n gitlab deploy/gitlab -- tar -C /etc/gitlab -cf - . | age
 volume(){ # namespace pvc
   local ns=$1 pvc=$2 p="bkp-$(echo -n $2 | md5sum | cut -c1-8)" f="files/$1-$2.tar.gz" rc=0 t
   K -n $ns delete pod $p --ignore-not-found --wait=true >/dev/null
+  local pv aff=""
+  pv=$(K -n $ns get pvc $pvc -o jsonpath='{.spec.volumeName}' 2>/dev/null)
+  [ -n "$pv" ] && [ -n "$(K get pv $pv -o jsonpath='{.spec.nfs.server}' 2>/dev/null)" ] &&
+    aff='affinity: {nodeAffinity: {requiredDuringSchedulingIgnoredDuringExecution: {nodeSelectorTerms: [{matchExpressions: [{key: kubernetes.io/hostname, operator: NotIn, values: [talos-03]}]}]}}}'
   cat <<Y | K -n $ns apply -f - >/dev/null || return 1
 apiVersion: v1
 kind: Pod
@@ -73,6 +78,7 @@ metadata: {name: $p, labels: {app: backup-leitor}}
 spec:
   restartPolicy: Never
   automountServiceAccountToken: false
+  $aff
   containers: [{name: r, image: "redis:7.4.11-alpine", command: ["sleep","7200"], volumeMounts: [{name: d, mountPath: /d, readOnly: true}]}]
   volumes: [{name: d, persistentVolumeClaim: {claimName: $pvc, readOnly: true}}]
 Y
@@ -136,6 +142,7 @@ diario(){
   run pg-travel-budget dump travel-budget 'dump complete' pg travel-budget travel-postgres-0
   run pg-netbox dump netbox 'dump complete' pg_netbox
   run pg-infrahub dump infrahub 'dump complete' pg_infrahub
+  run pg-main dump pg-main 'dump complete' pg_main
   run pg-dc-insight dump dc-insight 'dump complete' pg_dci
   run mariadb-zabbix dump zabbix 'dump completed' maria
   run clickhouse clickhouse
