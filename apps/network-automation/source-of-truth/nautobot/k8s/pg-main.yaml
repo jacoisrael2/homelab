@@ -10,6 +10,16 @@ metadata:
   namespace: postgres
 spec:
   instances: 3
+  # Tolerate short I/O stalls (replica rebuilds, WAL catch-up) without a failover
+  probes:
+    liveness:
+      failureThreshold: 10
+      periodSeconds: 10
+      timeoutSeconds: 5
+      isolationCheck:
+        enabled: true
+        connectionTimeout: 5000
+        requestTimeout: 5000
   storage:
     size: 20Gi
     storageClass: local-path
